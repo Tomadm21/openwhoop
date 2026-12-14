@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+sdk=${OPENWHOOP_FLUTTER_SDK:-"$HOME/.local/share/openwhoop/flutter-3.41.6"}
+if [ ! -x "$sdk/bin/flutter" ]; then
+  echo "Flutter 3.41.6 fehlt unter $sdk. Siehe guides/MEIN_IPHONE.md." >&2
+  exit 1
+fi
+
+cd "$(dirname "$0")/.."
+export PATH="$sdk/bin:$PATH"
+exec "$sdk/bin/flutter" "$@"

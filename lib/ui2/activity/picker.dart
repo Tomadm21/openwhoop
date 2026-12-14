@@ -1,0 +1,346 @@
+import '../../l10n/display_text.dart';
+import '../../l10n/decimal_text.dart';
+// Choose an activity.
+//
+// Two ways in, because there are two kinds of user: the one who does the same
+// six things (the most-used row, one tap) and the one who did something unusual
+// today (search, then collapsed groups). Both land on the same setup
+// screen, so there is one path to a live session, not two.
+
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../../l10n/app_localizations.dart';
+import '../grammar.dart';
+import '../studio.dart';
+import '../guides/guide_accordion.dart';
+import '../theme.dart';
+import 'catalogue.dart';
+import 'live.dart';
+import 'setup.dart';
+
+class ActivityPicker extends StatefulWidget {
+  /// Body weight for the per-row calorie hint. Null hides it rather than
+  /// inventing a 70 kg default.
+  final double? weightKg;
+
+  /// The app behind the session this picker starts.
+  final ActivityHost host;
+
+  /// The activities this user does most, most-used first. Empty means there
+  /// is no history to show, and the row falls back to [quickStart] under its
+  /// own honest heading.
+  final List<Activity> mostUsed;
+
+  /// Where a chosen activity goes. Defaults to [ActivitySetup].
+  final void Function(BuildContext c, Activity a)? onPick;
+
+  const ActivityPicker({
+    super.key,
+    this.weightKg,
+    this.host = ActivityHost.none,
+    this.mostUsed = const [],
+    this.onPick,
+  });
+
+  @override
+  State<ActivityPicker> createState() => _ActivityPickerState();
+}
+
+class _ActivityPickerState extends State<ActivityPicker> {
+  String q = '';
+  int group = -1;
+
+  /// The group that was open before this one. [AnimatedCrossFade] builds both
+  /// of its children whatever it is showing, so building every group's rows
+  /// unconditionally cost about 960 widgets for the twelve on screen. Only the
+  /// open group is built now, plus this one so its collapse still has
+  /// something to fade out.
+  int closing = -1;
+
+  void _pick(BuildContext c, Activity a) {
+    if (widget.onPick != null) return widget.onPick!(c, a);
+    Navigator.of(c).push(MaterialPageRoute(
+        builder: (_) =>
+            ActivitySetup(a, weightKg: widget.weightKg, host: widget.host)));
+  }
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    final l = AppLocalizations.of(c);
+    final searching = q.trim().isNotEmpty;
+    final needle = q.trim().toLowerCase();
+    final results = searching
+        ? [
+            for (final a in allActivities)
+              if (a.displayName(c).toLowerCase().contains(needle) ||
+                  a.name.toLowerCase().contains(needle))
+                a,
+          ]
+        : const <Activity>[];
+
+    return Scaffold(
+      backgroundColor: p.bg,
+      body: StudioFade.safe(accent: C.domMove,
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: S.x4),
+            child: NavBar(l?.activityPickerTitle ?? 'Choose activity'),
+          ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: S.x4),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: S.tap),
+                padding: const EdgeInsets.symmetric(horizontal: S.x4),
+              decoration:
+                  BoxDecoration(color: p.card2, borderRadius: R.rMd),
+              child: Row(children: [
+                HealthIcon(LucideIcons.search, size: 17, color: p.ink3),
+                const SizedBox(width: S.x2),
+                Expanded(
+                  // Labelled and focused: this screen's entire purpose is the
+                  // search, and a hint-only field announces nothing once a
+                  // character is in it.
+                  child: GuideBox(child: Semantics(
+                    label: l?.activityPickerSearchLabel ?? 'Search activities',
+                    textField: true,
+                    child: TextField(
+                      autofocus: true,
+                      onChanged: (v) => setState(() => q = v),
+                      style: F.body.copyWith(color: p.ink),
+                      cursorColor: p.ink,
+                      decoration: InputDecoration.collapsed(
+                          hintText: l?.activityPickerSearchHint(
+                                  allActivities.length) ??
+                              'Search ${allActivities.length} activities',
+                          hintStyle: F.body.copyWith(color: p.ink3)),
+                    ),
+                  )),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: S.x4),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(S.x4, 0, S.x4, S.x10),
+                children: [
+                  if (searching)
+                    if (results.isEmpty)
+                      // No `fix`: the 'Custom activity' row it pointed at is
+                      // gone (it carried an invented MET), and a fix string
+                      // paints a call to action that cannot be tapped.
+                    StatusCard(
+                      l?.activityPickerNoMatchTitle ??
+                          'No activity matches that',
+                      l?.activityPickerNoMatchBody ??
+                          'The catalogue covers about seventy activities '
+                              'with a published energy cost. Pick the '
+                              'closest one.',
+                      icon: LucideIcons.search,
+                    )
+                  else
+                    Surface(
+                      pad: const EdgeInsets.symmetric(horizontal: S.x4),
+                      child: Column(children: [
+                        for (var i = 0; i < results.length; i++) ...[
+                          ActivityRow(results[i],
+                              weightKg: widget.weightKg,
+                              onTap: () => _pick(c, results[i])),
+                          if (i < results.length - 1)
+                            Divider(color: p.line, height: 1),
+                        ],
+                      ]),
+                    )
+                else ...[
+                  // "MOST DONE" over a fixed six-item constant would be the
+                  // same lie "RECENT" was. The heading follows the data.
+                  Text(
+                      widget.mostUsed.isEmpty
+                          ? (l?.activityPickerQuickStart ?? 'QUICK START')
+                          : (l?.activityPickerMostDone ?? 'MOST DONE'),
+                      style: F.over.copyWith(color: p.ink3)),
+                  const SizedBox(height: S.x3),
+                  Builder(builder: (_) {
+                    final row = widget.mostUsed.isEmpty
+                        ? quickStart
+                        : widget.mostUsed;
+                    return SizedBox(
+                      height: 96,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: row.length,
+                        separatorBuilder: (_, _) => const SizedBox(width: S.x3),
+                        itemBuilder: (_, i) =>
+                            _Quick(row[i], () => _pick(c, row[i])),
+                      ),
+                    );
+                  }),
+                  const SizedBox(height: S.x5),
+                  for (var gi = 0; gi < activityLibrary.length; gi++) ...[
+                    GuideNavigationHeader(child: Pressable(
+                      onTap: () => setState(() {
+                        closing = group;
+                        group = group == gi ? -1 : gi;
+                      }),
+                      child: Padding(
+                        padding:
+                            const EdgeInsets.symmetric(vertical: S.x3),
+                        child: Row(children: [
+                          HealthIcon(activityLibrary[gi].icon,
+                              size: 18, color: p.ink2),
+                              const SizedBox(width: S.x3),
+                              Expanded(
+                                child: Text(
+                                  activityLibrary[gi].displayName(c),
+                                  style: F.head.copyWith(color: p.ink),
+                                ),
+                              ),
+                          Text('${activityLibrary[gi].items.length}',
+                              style: F.cap.copyWith(color: p.ink3)),
+                          const SizedBox(width: S.x2),
+                          AnimatedRotation(
+                            turns: group == gi ? .25 : 0,
+                            duration: motion(c, Motion.base),
+                            child: HealthIcon(LucideIcons.chevronRight,
+                                size: 18, color: p.ink3),
+                          ),
+                            ],
+                          ),
+                        ),
+                      )),
+                    AnimatedCrossFade(
+                      duration: motion(c, Motion.base),
+                      crossFadeState: group == gi
+                          ? CrossFadeState.showFirst
+                          : CrossFadeState.showSecond,
+                      firstChild: group == gi || closing == gi
+                          ? Surface(
+                              pad: const EdgeInsets.symmetric(
+                                  horizontal: S.x4),
+                              child: Column(children: [
+                                for (var i = 0;
+                                    i < activityLibrary[gi].items.length;
+                                    i++) ...[
+                                  ActivityRow(activityLibrary[gi].items[i],
+                                      weightKg: widget.weightKg,
+                                      onTap: () => _pick(
+                                          c, activityLibrary[gi].items[i])),
+                                  if (i <
+                                      activityLibrary[gi].items.length - 1)
+                                    Divider(color: p.line, height: 1),
+                                ],
+                              ]),
+                            )
+                          : const SizedBox(width: double.infinity),
+                      secondChild: const SizedBox(width: double.infinity),
+                    ),
+                    Divider(color: p.line, height: 1),
+                  ],
+                  if (widget.weightKg != null) ...[
+                    const SizedBox(height: S.x5),
+                    StatusCard(
+                      l?.activityPickerCalorieEstimatesTitle ??
+                          'Calorie figures are estimates',
+                        uiText(c, kCalorieWhy),
+                        icon: LucideIcons.flame,
+                      ),
+                    ],
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The activity's energy cost relative to rest is comparable without weight.
+/// A known body weight also permits a 30-minute calorie estimate.
+class ActivityRow extends StatelessWidget {
+  final Activity a;
+  final double? weightKg;
+  final VoidCallback? onTap;
+  const ActivityRow(this.a, {super.key, this.weightKg, this.onTap});
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    final l = AppLocalizations.of(c);
+    final weight = weightKg;
+    final kcal = weight != null && weight.isFinite ? a.kcal(weight, 30) : null;
+    final met = a.met;
+    final relativeCost = met == null ? null : displayFixed(met,
+        met == met.roundToDouble() ? 0 : 1, locale: l?.localeName);
+    return Pressable(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: S.x3),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            HealthIcon(a.icon, size: 18, color: p.ink),
+            const SizedBox(width: S.x3),
+            Expanded(child: Text(a.displayName(c), style: F.head.copyWith(color: p.ink))),
+            if (a.private) HealthIcon(LucideIcons.lock, size: 12, color: p.ink3),
+            if (a.gps) HealthIcon(LucideIcons.mapPin, size: 12, color: p.ink3),
+            const SizedBox(width: S.x2),
+            HealthIcon(LucideIcons.chevronRight, size: 16, color: p.ink2),
+          ]),
+          if (relativeCost != null || kcal != null)
+            Padding(padding: const EdgeInsetsDirectional.only(start: 18 + S.x3, top: S.x1),
+              child: Wrap(spacing: S.x3, children: [
+                if (relativeCost != null)
+                  Text(l?.activityPickerMetValue(relativeCost) ?? '$relativeCost× resting',
+                      style: F.cap.copyWith(color: p.ink2)),
+                if (kcal != null)
+                  Text(l?.activityPickerKcalPer30(kcal) ?? '≈ $kcal kcal / 30 min',
+                      style: F.cap.copyWith(color: p.ink2)),
+              ]),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Quick extends StatelessWidget {
+  final Activity a;
+  final VoidCallback onTap;
+  const _Quick(this.a, this.onTap);
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: a.displayName(c),
+      child: Container(
+        width: 84,
+        decoration: BoxDecoration(
+            color: p.card, borderRadius: R.rLg, boxShadow: p.el(1)),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Container(
+            width: 38,
+            height: 38,
+            decoration:
+                BoxDecoration(color: p.card2, borderRadius: R.rMd),
+            child: HealthIcon(a.icon, size: 18, color: p.ink),
+          ),
+            const SizedBox(height: S.x2),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: S.x1),
+              child: Text(
+                a.displayName(c),
+                style: F.over.copyWith(color: p.ink2),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis),
+          ),
+        ]),
+      ),
+    );
+  }
+}

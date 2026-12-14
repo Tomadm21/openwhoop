@@ -1,0 +1,382 @@
+// Main navigation. Keep the existing domain indices stable for links and guides.
+import 'system_controls.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../l10n/app_localizations.dart';
+import 'grammar.dart';
+import 'theme.dart';
+
+/// Persisted destination identifiers. Visual order is independent of these indices.
+enum ShellDomain {
+  today(
+    'Today',
+    'list.bullet.rectangle.fill',
+    CupertinoIcons.square_grid_2x2_fill,
+    C.domHome,
+  ),
+  sleep('Sleep', 'bed.double.fill', CupertinoIcons.bed_double_fill, C.domSleep),
+  activity(
+    'Activity',
+    'figure.strengthtraining.traditional',
+    LucideIcons.dumbbell,
+    C.domMove,
+  ),
+  health('Health', 'heart.fill', CupertinoIcons.heart_fill, C.domHealth),
+  nutrition('Nutrition', 'fork.knife', LucideIcons.utensils, C.domFood),
+  statistics('Statistics', 'chart.bar.fill', CupertinoIcons.chart_bar_fill, C.domHome);
+
+  const ShellDomain(this.label, this.symbol, this.icon, this.accent);
+
+  static const tabOrder = [today, activity, nutrition, sleep, health];
+
+  final String label, symbol;
+  final IconData icon;
+
+  /// [label] in the user's language. Own keys rather than the screen titles,
+  /// so two tabs can never end up with the same translated word.
+  String title(BuildContext c) {
+    final l = AppLocalizations.of(c);
+    return switch (this) {
+          ShellDomain.today => l?.tabToday,
+          ShellDomain.sleep => l?.tabSleep,
+          ShellDomain.activity => l?.tabActivity,
+          ShellDomain.health => l?.tabHealth,
+          ShellDomain.statistics => Localizations.localeOf(c).languageCode == 'de' ? 'Statistiken' : 'Statistics',
+          ShellDomain.nutrition => l?.nutritionTitle,
+        } ??
+        label;
+  }
+
+  /// The domain's pigment. Use `P.of(context).on(accent)` for text and
+  /// `.fill(accent)` for a filled surface — the raw value is not AA-safe.
+  final Color accent;
+}
+
+// There is no `Domain` InheritedWidget. There was one, promising that a screen
+// "and anything it pushes" could pick up its accent without threading it — but
+// nothing ever read it, and a pushed route could not have: `MaterialApp.home`
+// is the gate, so `Navigator.of` pushes above the shell entirely. Screens take
+// their accent as a parameter, which is honest about where it comes from.
+
+class AppShell extends StatefulWidget {
+  /// Builds the body of one domain. Called lazily — a tab is not built until
+  /// it is first selected, then kept alive by the [IndexedStack].
+  final Widget Function(BuildContext context, ShellDomain domain) builder;
+
+  final ShellDomain initial;
+  final bool compactNavigation;
+
+  /// Notified on every tab change, including a re-tap of the current tab
+  /// (which domains conventionally use to scroll to top) and a return via Back.
+  final void Function(ShellDomain domain)? onSelect;
+
+  /// Pinned between the domain and the tab bar, above every tab. This is not
+  /// a general slot — it exists for state that is RUNNING and is not on
+  /// screen, which today means a minimised workout. A domain's own content
+  /// belongs inside the domain.
+  final Widget? banner;
+
+  /// External selection control. When provided, the shell follows changes to
+  /// it and switches tabs WITHOUT being recreated, so a programmatic jump
+  /// (a notification deep link) keeps every visited tab's state — scroll
+  /// position included — alive in the [IndexedStack].
+  final ValueNotifier<ShellDomain>? selection;
+
+  const AppShell({
+    super.key,
+    required this.builder,
+    this.initial = ShellDomain.today,
+    this.compactNavigation = false,
+    this.onSelect,
+    this.banner,
+    this.selection,
+  });
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  late ShellDomain _current = widget.initial;
+  late final Set<ShellDomain> _built = {widget.initial};
+  // Tabs are kept alive, not pushed onto the Navigator. Keep their history
+  // here so Android Back can return to the previous tab. A restored tab or
+  // cold-launch deep link has Today as its way back into the app.
+  late final List<ShellDomain> _history = [
+    if (widget.initial != ShellDomain.today) ShellDomain.today,
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    widget.selection?.addListener(_followSelection);
+  }
+
+  @override
+  void didUpdateWidget(covariant AppShell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.selection != oldWidget.selection) {
+      oldWidget.selection?.removeListener(_followSelection);
+      widget.selection?.addListener(_followSelection);
+      // Reconcile with the new notifier's current value. didUpdateWidget
+      // runs during the build phase, so the onSelect callback is deferred
+      // to after the frame — it may setState on the parent.
+      final s = widget.selection;
+      if (s != null && s.value != _current) {
+        final d = s.value;
+        _select(d, notify: false);
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          // Discard the callback if the shell was unmounted, the notifier
+          // was swapped, or the selection moved on since scheduling —
+          // reporting the stale domain would write it back via onSelect.
+          if (mounted && widget.selection == s && s.value == d) {
+            widget.onSelect?.call(d);
+          }
+        });
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.selection?.removeListener(_followSelection);
+    super.dispose();
+  }
+
+  void _followSelection() {
+    final s = widget.selection;
+    if (s == null) return;
+    if (s.value != _current) _select(s.value);
+  }
+
+  void _select(ShellDomain d, {bool notify = true}) {
+    setState(() {
+      // Each tab at most once, most recent last, so switching back and forth
+      // between two tabs does not add a Back press per switch. Today stays in
+      // as the way back into the app even while it is the tab on screen.
+      if (d != _current) {
+        _history.remove(_current);
+        // Leaving Today puts it back at the bottom, never on top: it is the
+        // last stop before Back leaves the app.
+        if (_current == ShellDomain.today) {
+          _history.insert(0, _current);
+        } else {
+          _history.add(_current);
+        }
+        if (d != ShellDomain.today) _history.remove(d);
+      }
+      _current = d;
+      _built.add(d);
+    });
+    if (notify) widget.onSelect?.call(d);
+  }
+
+  void _back() {
+    if (_history.isEmpty) return;
+    setState(() {
+      _current = _history.removeLast();
+      _built.add(_current);
+    });
+    widget.onSelect?.call(_current);
+  }
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    return PopScope<Object?>(
+      canPop: _history.isEmpty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _back();
+      },
+      child: Scaffold(
+        backgroundColor: p.bg,
+        // With a live player, reserve the tab bar's actual laid-out height.
+        // A fixed inset leaves the player under the tabs at large text sizes.
+        extendBody: widget.banner == null,
+        body: Column(
+          children: [
+            Expanded(
+              child: IndexedStack(
+                index: _current.index,
+                children: [
+                  // An unvisited tab is an empty box, not a built screen — the
+                  // old shell built all forty screens' worth of state on launch.
+                  for (final d in ShellDomain.values)
+                    if (_built.contains(d))
+                      widget.builder(c, d)
+                    else
+                      const SizedBox.shrink(),
+                ],
+              ),
+            ),
+            ?widget.banner,
+          ],
+        ),
+        bottomNavigationBar: widget.compactNavigation || _current == ShellDomain.statistics
+          ? _Dock(current: _current, onTap: _select)
+          : _TabBar(current: _current, onTap: _select),
+      ),
+    );
+  }
+}
+
+class _TabBar extends StatelessWidget {
+  final ShellDomain current;
+  final ValueChanged<ShellDomain> onTap;
+
+  const _TabBar({required this.current, required this.onTap});
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    if (SystemControls.enabled(c)) {
+      final bottom = MediaQuery.viewPaddingOf(c).bottom;
+      return SizedBox(
+        height: 60 + bottom,
+        child: SystemControl.tabs(
+          titles: [for (final domain in ShellDomain.tabOrder) domain.title(c)],
+          symbols: [for (final domain in ShellDomain.tabOrder) domain.symbol],
+          index: ShellDomain.tabOrder.indexOf(current),
+          onActivate: (index) {
+            if (index != null &&
+                index >= 0 &&
+                index < ShellDomain.tabOrder.length) {
+              onTap(ShellDomain.tabOrder[index]);
+            }
+          },
+        ),
+      );
+    }
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(S.x3, S.x1, S.x3, S.x2),
+      child: appleGlass(c,
+        padding: const EdgeInsets.all(5),
+        child: LayoutBuilder(builder: (context, bounds) {
+          final order = ShellDomain.tabOrder;
+          final intrinsic = [
+            for (final domain in order) _labelWidth(context, domain.title(context)),
+          ];
+          final sum = intrinsic.fold<double>(0, (a, b) => a + b);
+          final free = bounds.maxWidth - sum;
+          final widths = [
+            for (final width in intrinsic)
+              free >= 0 ? width + free / order.length : width * bounds.maxWidth / sum,
+          ];
+          final selected = order.indexOf(current);
+          return Stack(children: [
+            AnimatedPositionedDirectional(
+              duration: motion(c, Motion.base),
+              curve: Curves.easeOutCubic,
+              start: widths.take(selected).fold<double>(0, (a, b) => a + b),
+              width: widths[selected],
+              top: 0,
+              bottom: 0,
+              child: DecoratedBox(decoration: BoxDecoration(color: p.segTrack, borderRadius: R.rPill)),
+            ),
+            IntrinsicHeight(child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (index, domain) in order.indexed)
+                  SizedBox(width: widths[index], child: _Tab(
+                    key: ValueKey(domain),
+                    domain: domain,
+                    on: domain == current,
+                    onTap: () => onTap(domain),
+                  )),
+              ],
+            )),
+          ]);
+        }),
+      ),
+    );
+  }
+  double _labelWidth(BuildContext context, String label) {
+    final text = TextPainter(
+      text: TextSpan(text: label, style: F.over.copyWith(letterSpacing: 0)),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final width = (text.width.ceilToDouble() + S.x2).clamp(S.tap.toDouble(), double.infinity);
+    text.dispose();
+    return width;
+  }
+
+}
+
+class _Tab extends StatelessWidget {
+  final ShellDomain domain;
+  final bool on;
+  final VoidCallback onTap;
+
+  const _Tab({super.key, required this.domain, required this.on, required this.onTap});
+
+  @override
+  Widget build(BuildContext c) {
+    final p = P.of(c);
+    final ink = on ? p.on(C.blue) : p.ink;
+    final label = domain.title(c);
+    return Semantics(
+      selected: on,
+      child: Pressable(
+        onTap: onTap,
+        semanticLabel: label,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: S.x1),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SystemSymbol(domain.symbol, domain.icon, size: 24, color: ink),
+              Tooltip(message: label, excludeFromSemantics: true,
+                child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, child: Text(
+                  label, textAlign: TextAlign.center,
+                  style: F.over.copyWith(letterSpacing: 0, color: ink,
+                    fontWeight: on ? FontWeight.w600 : FontWeight.w500),
+                )))),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+/// Guides retain their five individually addressable destinations. In the
+/// everyday dock Sleep and Health are reached from Home and Statistics.
+class _Dock extends StatelessWidget {
+  const _Dock({required this.current, required this.onTap});
+  final ShellDomain current;
+  final ValueChanged<ShellDomain> onTap;
+  static const order = [ShellDomain.today, ShellDomain.activity,
+    ShellDomain.nutrition, ShellDomain.statistics];
+
+  @override
+  Widget build(BuildContext context) {
+    final p = P.of(context);
+    final selected = order.contains(current) ? current : ShellDomain.statistics;
+    return SafeArea(top:false, minimum: const EdgeInsets.fromLTRB(19, 4, 19, 14),
+      child: Container(
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(color: p.bg.withValues(alpha:.97),
+          borderRadius:R.rPill, border: Border.all(color:p.line), boxShadow:p.el(3)),
+        child: Row(children: [
+          for(final d in order) Expanded(child: Semantics(
+            selected: d == selected, child: Pressable(
+              key: ValueKey(d), semanticLabel:d.title(context), onTap:()=>onTap(d),
+              child: Tooltip(message:d.title(context), excludeFromSemantics:true,
+                child: AnimatedContainer(duration: motion(context,Motion.base), height:54,
+                  alignment:Alignment.center,
+                  decoration:BoxDecoration(
+                    borderRadius:R.rPill,
+                    color: d==selected ? p.track : null,
+                    border: d==selected ? Border.all(color:p.glassEdge) : null),
+                  child: HealthIcon(d==ShellDomain.today ? CupertinoIcons.house_fill : d.icon,
+                    color:d==selected ? p.ink : p.ink2, size:22))),
+            ))),
+        ]),
+      ));
+  }
+}

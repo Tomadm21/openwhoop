@@ -1,0 +1,715 @@
+// The token boundary. Nothing below this file defines a colour, a size, a
+// radius or a duration — everything else in lib/ui2 spends what is declared
+// here, and `test/ui2_tokens_test.dart` fails the build if it doesn't.
+//
+// Three things this file owns that the previous design system did not:
+//
+//   1. CONTRAST IS SOLVED, NOT ASSERTED. Muted ink and every accent used as
+//      text or as a fill are pushed to a WCAG AA (4.5:1) floor by `P.on` /
+//      `P.fill`, against the worst surface they can legally land on. The old
+//      caption token measured 2.20–2.71:1 across 223 call sites; a token that
+//      *can* be misused eventually is. `test/ui2_contrast_test.dart` proves
+//      the floor holds in both themes for every accent.
+//   2. MOTION IS GATED ONCE. `motion()` and `animate()` are the only way to
+//      get a non-zero duration, and they return `Duration.zero` when the
+//      platform asks for reduced motion. No call site can opt out, and the
+//      tokens test forbids `.repeat(` anywhere in lib/ui2 so an infinite loop
+//      can never survive the gate. That gate reaches the NAVIGATOR too:
+//      `buildTheme` installs a `pageTransitionsTheme` that returns the page
+//      unanimated (22 routes were sliding at full duration under Reduce
+//      Motion), and `sheetMotion()` does the same for the four modal sheets,
+//      which do not consult a theme at all. Dialogs still use Flutter's own
+//      fade-and-scale — small, centred, and the least nauseogenic of the
+//      three — so they are deliberately left alone.
+//   3. BOTH THEMES ARE DESIGNED. Every colour is defined for light and dark in
+//      the same expression. There is no token that exists only inside a
+//      dark-mode branch.
+
+import 'dart:math' as math;
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart' show CupertinoThemeData;
+
+/// ── COLOUR ────────────────────────────────────────────────────────────────
+///
+/// Raw pigment. These are *not* safe to paint text with directly — most of
+/// them fail AA on white. Run them through [P.on] (accent as text) or
+/// [P.fill] (accent as a filled surface under [P.inkOnFill]) first.
+class C {
+  // primary
+  static const green = Color(0xFF34C759);
+  static const greenD = Color(0xFF248A3D);
+  static const blue = Color(0xFF007AFF);
+  static const purple = Color(0xFFAF52DE);
+
+  // secondary
+  static const orange = Color(0xFFFF9500);
+  static const red = Color(0xFFFF3B30);
+  static const teal = Color(0xFF30B0C7);
+  static const yellow = Color(0xFFFFCC00);
+  static const pink = Color(0xFFFF2D55);
+  static const indigo = Color(0xFF5856D6);
+
+  /// Two light blues the ramps need and nothing else does: the light-sleep
+  /// lane sits between REM and deep, and zone 1 sits below `blue`. They live
+  /// here rather than inside the painters because a palette that is partly in
+  /// theme.dart and partly in charts.dart is two palettes.
+  static const sky = Color(0xFF7DD3FC);
+  static const blueSoft = Color(0xFF93C5FD);
+
+  /// The route ramp, and only the route ramp.
+  ///
+  /// Brighter and more saturated than the UI accents on purpose: this is the
+  /// one mark in the app that is drawn over an arbitrary photograph and a
+  /// darkened basemap rather than over a known surface, and the UI greens and
+  /// reds — tuned to clear 4.5:1 as TEXT on a card — go muddy there.
+  ///
+  /// Deliberately NOT in [all]. `all` is the set the contrast sweep measures
+  /// as ink and as fill, and these are neither: they are a line on a picture.
+  /// Putting them in would be asking the wrong question of them.
+  ///
+  /// Slow to fast it runs blue, sky, amber, orange: the same direction as the
+  /// in-app route (blue slower, orange faster), and no red against green for
+  /// a colour-blind reader to lose.
+  static const routeFast = Color(0xFFFF8A30);
+  static const routeMid = Color(0xFFFFC83D);
+  static const routeHard = Color(0xFF7DD3FC);
+  static const routeSlow = Color(0xFF3D9BFF);
+
+  /// The basemap's two ends, which is the whole of the map's styling: every
+  /// tile pixel is mapped onto the line between them by `_themeFilter`.
+  ///
+  /// What makes the map READABLE is the distance between these two, not how
+  /// low either one is. Both ends have been wrong once:
+  ///
+  ///   · ceiling `#4A5568` — OSM's land polygon is near-white and lands on
+  ///     the ceiling, so the whole card became a mid-grey slab.
+  ///   · ceiling `#232B39` — dark enough that land, water and roads all
+  ///     collapsed into each other and the map vanished entirely. On a card
+  ///     with no photo the map IS the content, so that is worse.
+  ///
+  /// This pair keeps the card unmistakably dark while leaving enough range
+  /// between water, land and roads to read as a place. It is also the only
+  /// lever there is on the labels and street names, which are rendered into
+  /// the raster and cannot be asked for separately — they sit near the
+  /// ceiling, so a ceiling this far down leaves them as texture, not type.
+  static const mapFloor = Color(0xFF0A1018);
+  static const mapCeil = Color(0xFF44536D);
+
+  // neutrals
+  static const n900 = Color(0xFF000000);
+  static const n800 = Color(0xFF1C1C1E);
+  static const n600 = Color(0xFF48484A);
+  static const n500 = Color(0xFF636366);
+  static const n400 = Color(0xFFAEAEB2);
+  static const n300 = Color(0xFFC7C7CC);
+  static const n200 = Color(0xFFD1D1D6);
+  static const n100 = Color(0xFFEFEFF4);
+  static const n50 = Color(0xFFF2F2F7);
+
+  static const white = Color(0xFFFFFFFF);
+
+  // Section accents are independent of clinical warnings and signal colours.
+  static const domHome = cardio;
+  static const domSleep = blue;
+  static const domHealth = teal;
+  static const domRecovery = green;
+  static const domFood = Color(0xFF49C45D);
+  static const domMove = Color(0xFFF27642);
+  static const cardio = Color(0xFFAB86FC);
+  static const nightSky = Color(0xFF193261);
+  static const domMind = blue;
+
+  /// Every accent the contrast test sweeps. Adding a colour above without
+  /// adding it here means it ships unverified.
+  /// Apple's dark-appearance variants of the system colours: brighter, so
+  /// they stay saturated on black instead of being washed toward white.
+  static Color darkVariant(Color c) => _dark[c.toARGB32()] ?? c;
+  static const _dark = <int, Color>{
+    0xFF34C759: Color(0xFF30D158),
+    0xFF007AFF: Color(0xFF0A84FF),
+    0xFFAF52DE: Color(0xFFBF5AF2),
+    0xFFFF9500: Color(0xFFFF9F0A),
+    0xFFFF3B30: Color(0xFFFF453A),
+    0xFF30B0C7: Color(0xFF40C8E0),
+    0xFFFFCC00: Color(0xFFFFD60A),
+    0xFFFF2D55: Color(0xFFFF375F),
+    0xFF5856D6: Color(0xFF7D7AFF),
+  };
+
+  static const all = <Color>[
+    green, greenD, blue, purple, orange, red, teal, yellow, pink, indigo,
+    sky, blueSoft, domFood, domMove, cardio,
+  ];
+}
+
+/// ── SURFACES + LEGIBLE INK ────────────────────────────────────────────────
+///
+/// Brightness-resolved. `P.of(context)` in every build method.
+class P {
+  final bool dark;
+  final bool highContrast;
+  const P(this.dark, {this.highContrast = false});
+
+  static P of(BuildContext c) => P(Theme.of(c).brightness == Brightness.dark,
+      highContrast: MediaQuery.maybeHighContrastOf(c) ?? false);
+
+  Color get bg => dark ? const Color(0xFF0E0E0E) : C.n50;
+  Color get card => dark ? const Color(0xFF1B1B1B) : C.white;
+  Color get card2 => dark ? const Color(0xFF292929) : C.n100;
+  Color get line => highContrast ? (dark ? C.n400 : C.n500) : dark ? const Color(0xFF404040) : C.n200;
+  Color get track => dark ? const Color(0xFF404040) : C.n200;
+
+  /// Apple iOS 26 Liquid Glass & grouped-surface material tokens.
+  Color get glass => dark ? const Color(0xB82C2C2E) : const Color(0xD1FFFFFF);
+  Color get glassEdge => dark ? const Color(0x3DFFFFFF) : const Color(0x1F000000);
+  Color get glassBar => dark ? const Color(0xC2000000) : const Color(0xD4F2F2F7);
+  Color get calendarGlass => highContrast ? bg : bg.withValues(alpha: dark ? .34 : .58);
+  Color get cardEdge => highContrast ? line : dark ? const Color(0xFF343434) : C.n200;
+  Color get graphite => dark ? const Color(0xFF262626) : C.white;
+  Color get inset => dark ? const Color(0xFF111111) : C.n100;
+  LinearGradient get panel => LinearGradient(begin: Alignment.topCenter,
+    end: Alignment.bottomCenter, colors: [graphite, card]);
+  Color get segTrack => dark ? const Color(0x3D767680) : const Color(0x1F767680);
+  Color get segThumb => dark ? const Color(0xFF636366) : const Color(0xFFFFFFFF);
+  Color get segShadow => const Color(0x1F000000);
+  /// Apple Health's account disc: a top-to-bottom grey gradient.
+  Color get avatarTop => const Color(0xFFA5A5AB);
+  Color get avatarBottom => const Color(0xFF6D6D72);
+  Color get chevron => dark ? const Color(0x66EBEBF5) : const Color(0x4D3C3C43);
+
+  /// The colour an elevated surface casts. Black in the dark theme: a navy
+  /// shadow is lighter than the dark page and reads as a glow, not a shadow.
+  Color get shadow => dark ? const Color(0xFF000000) : C.n900;
+
+  Color get ink => dark ? C.white : C.n900;
+  /// Text and glyphs on a solid label-colour surface.
+  Color get onInk => dark ? C.n900 : C.white;
+  Color get ink2 => highContrast ? ink : dark ? const Color(0xFFAEAEB2) : C.n600;
+
+  /// The muted caption ink. Hand-solved to clear 4.5:1 on [card2], the darkest
+  /// (light theme) / lightest (dark theme) surface it can sit on — so it is
+  /// legible on every surface, not just the one it was eyeballed against.
+  /// The values it replaces measured 4.34:1 and 3.21:1 respectively.
+  Color get ink3 => highContrast ? (dark ? C.n200 : C.n600) : dark ? const Color(0xFFAEAEB2) : const Color(0xFF636366);
+
+  /// The ink that goes on top of a [fill]. White by construction — [fill]
+  /// darkens the accent until white clears AA on it.
+  Color get inkOnFill => C.white;
+
+  /// [accent] rendered as TEXT on one of this brightness' surfaces, nudged
+  /// toward the page ink until it clears [_aa] against the worst legal
+  /// surface ([card2]). `C.green` on white measures 2.28:1 raw; `on(C.green)`
+  /// measures 4.53:1 and still reads unmistakably green.
+  ///
+  /// Solved TWICE, against the two worst surfaces it can land on. `card2` is
+  /// the flat one; the other is `wash(accent)` over it — the Pill and the
+  /// active SubTabs chip put this ink on a tinted background nothing was
+  /// solving against, and five of six accents measured 4.30–4.49 there. The
+  /// solver only ever nudges toward the page ink, so clearing the second
+  /// surface cannot un-clear the first.
+  Color on(Color accent) {
+    if (dark) accent = C.darkVariant(accent);
+    final toward = dark ? ink : C.n900;
+    final flat = _solve(accent, toward, card2, dark);
+    return _solve(flat, toward, Color.alphaBlend(wash(accent), card2), dark);
+  }
+
+  /// [accent] rendered as a FILLED surface under [inkOnFill], darkened until
+  /// white text on it clears [_aa]. Buttons, chips, CTA badges.
+  Color fill(Color accent) => _solve(accent, const Color(0xFF000000), C.white, false);
+
+  /// System colour for graphical marks that do not carry text.
+  Color tile(Color accent) => dark ? C.darkVariant(accent) : accent;
+
+  /// A tinted wash of [accent] — the InsightCard / Pill / active-tab
+  /// background. Never carries text of its own colour; pair it with [on].
+  ///
+  /// [strength] is capped at 1: full strength is the tint [on] and [ink3] were
+  /// solved against, and a caller asking for 1.6 was pushing muted ink to
+  /// 2.99:1 on its own card. A wash darker than a wash is a fill.
+  Color wash(Color accent, {double strength = 1}) =>
+      accent.withValues(alpha: (dark ? .18 : .11) * strength.clamp(0.0, 1.0));
+
+  List<BoxShadow> el(int level) {
+    if (level <= 0) return const [];
+    if (dark) {
+      return [
+        BoxShadow(
+          color: const Color(0xFF000000).withValues(alpha: .32 + level * .06),
+          blurRadius: 6.0 * level,
+          offset: Offset(0, level.toDouble()),
+        ),
+      ];
+    }
+    return [
+      BoxShadow(
+        color: C.n900.withValues(alpha: .04 + level * .015),
+        blurRadius: 5.0 * level,
+        offset: Offset(0, level * 1.2),
+      ),
+    ];
+  }
+
+  // ── the solver ──────────────────────────────────────────────────────────
+  // WCAG 2.1 AA for body text. Non-text UI is allowed 3:1, but a caption that
+  // is "technically an indicator" is how the 2.20:1 tokens got shipped, so
+  // there is one floor here and it is the strict one.
+  static const _aa = 4.5;
+
+  static final _cache = <int, Color>{};
+
+  /// Binary-search the lerp from [c] toward [toward] for the first colour that
+  /// clears [_aa] against [against]. 24 steps is well past 8-bit resolution.
+  static Color _solve(Color c, Color toward, Color against, bool dark) {
+    final key = Object.hash(c.toARGB32(), toward.toARGB32(),
+        against.toARGB32(), dark);
+    final hit = _cache[key];
+    if (hit != null) return hit;
+    var out = c;
+    if (contrast(c, against) < _aa) {
+      var lo = 0.0, hi = 1.0;
+      for (var i = 0; i < 24; i++) {
+        final mid = (lo + hi) / 2;
+        if (contrast(Color.lerp(c, toward, mid)!, against) >= _aa) {
+          hi = mid;
+        } else {
+          lo = mid;
+        }
+      }
+      out = Color.lerp(c, toward, hi)!;
+    }
+    // Bounded: one entry per (accent, brightness) pair actually used, and the
+    // accent set is a compile-time constant.
+    _cache[key] = out;
+    return out;
+  }
+
+  /// WCAG 2.1 contrast ratio, 1.0 … 21.0. Public so the contrast test and any
+  /// future palette work measure with exactly the same function the tokens do.
+  /// Luminance is `Color.computeLuminance()` — same WCAG formula, no need to
+  /// carry our own copy of it.
+  static double contrast(Color a, Color b) {
+    final la = a.computeLuminance(), lb = b.computeLuminance();
+    final hi = math.max(la, lb), lo = math.min(la, lb);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+}
+
+/// ── TYPE ── 7 steps, 3 weights, tabular figures on anything that changes ──
+///
+/// The family is the platform's own text face where it exists, falling back to
+/// the bundled Manrope (assets/fonts/Manrope) everywhere else — so Android and
+/// the golden tests render the same shapes the design was drawn in rather than
+/// silently landing on Roboto.
+class F {
+  static const _f = 'Manrope';
+  static const _fb = ['CupertinoSystemText'];
+  static const _tab = [FontFeature.tabularFigures()];
+
+  static const masthead = TextStyle(fontFamily: _f, fontFamilyFallback: _fb,
+      fontSize: 20, fontWeight: FontWeight.w800, height: 1.25, letterSpacing: .1);
+  // The 7 steps.
+  static const display = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 34,
+      height: 41 / 34,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -.4);
+  static const t1 = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 28,
+      height: 34 / 28,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -.4);
+  static const t2 = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 22,
+      height: 28 / 22,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -.3);
+  static const head = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 17,
+      height: 22 / 17,
+      fontWeight: FontWeight.w600,
+      letterSpacing: -.3);
+  static const subhead = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 15,
+      height: 20 / 15,
+      fontWeight: FontWeight.w600,
+      letterSpacing: -.2);
+  static const body = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 17,
+      height: 22 / 17,
+      letterSpacing: -.2);
+  static const cap = TextStyle(
+      fontFamily: _f, fontFamilyFallback: _fb, fontSize: 13, height: 18 / 13);
+  static const over = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 11,
+      height: 14 / 11,
+      fontWeight: FontWeight.w600,
+      letterSpacing: .4);
+
+  // Tabular numerals keep the value stable during live updates.
+  static const n48 = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 48,
+      height: 1,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -1.4,
+      fontFeatures: _tab);
+  static const n34 = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 34,
+      height: 1.05,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -.9,
+      fontFeatures: _tab);
+  static const n24 = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 24,
+      height: 1.08,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -.5,
+      fontFeatures: _tab);
+  static const n17 = TextStyle(
+      fontFamily: _f,
+      fontFamilyFallback: _fb,
+      fontSize: 17,
+      height: 1,
+      fontWeight: FontWeight.w600,
+      letterSpacing: -.3,
+      fontFeatures: _tab);
+}
+
+/// ── SPACING ── 4pt base ───────────────────────────────────────────────────
+class S {
+  static const x1 = 4.0;
+  static const x2 = 8.0;
+  static const x3 = 12.0;
+  static const x4 = 16.0;
+  static const x5 = 20.0;
+  static const x6 = 24.0;
+  static const x8 = 32.0;
+  static const x10 = 40.0;
+  static const x12 = 48.0;
+  static const x16 = 64.0;
+
+  /// The minimum comfortable target, enforced inside `Pressable`. Apple HIG
+  /// and WCAG 2.5.5 both land here.
+  static const tap = 44.0;
+}
+
+/// ── RADII ─────────────────────────────────────────────────────────────────
+class R {
+  static const sm = 10.0;
+  static const md = 14.0;
+  static const lg = 22.0;
+  static const xl = 26.0;
+  static const xxl = 32.0;
+  static const pill = 999.0;
+
+  static const rDot = BorderRadius.all(Radius.circular(3));
+  static const rSm = BorderRadius.all(Radius.circular(sm));
+  static const rMd = BorderRadius.all(Radius.circular(md));
+  static const rLg = BorderRadius.all(Radius.circular(lg));
+  static const rXl = BorderRadius.all(Radius.circular(xl));
+  static const rXxl = BorderRadius.all(Radius.circular(xxl));
+  static const rPill = BorderRadius.all(Radius.circular(pill));
+}
+
+/// ── MOTION ── one gate, no exceptions ─────────────────────────────────────
+///
+/// The audit found zero reduced-motion support and 13 infinite `.repeat()`
+/// loops. Both are structural problems, so both get structural answers: these
+/// are the only durations in the system, and `test/ui2_tokens_test.dart`
+/// forbids `.repeat(` in lib/ui2 outright. Ambient motion that genuinely needs
+/// to loop takes its phase from a caller-owned value (see `BreathRing.t`), so
+/// the screen owns the ticker and the same gate stops it.
+class Motion {
+  /// True when the platform is NOT asking for reduced motion.
+  static bool enabled(BuildContext c) =>
+      MediaQuery.maybeDisableAnimationsOf(c) != true;
+
+  static const fast = Duration(milliseconds: 120);
+  static const base = Duration(milliseconds: 180);
+  static const slow = Duration(milliseconds: 280);
+
+  /// One live-guide step's dim fading in, linearly (owner, 2026-11-14: 800 ms). The
+  /// placeholders are there at once; only the dim ramps. Gated by reduced motion
+  /// like the rest (the guide then shows the finished state at once).
+  static const reveal = Duration(milliseconds: 800);
+
+  /// Minimum interval between live-guide plans during page animations.
+  /// Reduced motion removes the throttle as well as the reveal animation.
+  static const guidePulse = Duration(milliseconds: 1600);
+  static void configureGuidePulse(AnimationController clock, {required bool enabled}) {
+    clock.duration = guidePulse;
+    if (enabled) {
+      if (!clock.isAnimating) clock.repeat();
+    } else {
+      clock.stop();
+      clock.value = .25; // value 1, without a visible pulse
+    }
+  }
+
+  static const guidePlanInterval = Duration(milliseconds: 50);
+
+  /// The guide's auto-scroll to a target that is off screen (owner, round 4: ~600 ms,
+  /// ease-in-out). Passed through [motion], so reduced motion jumps.
+  static const guideScroll = Duration(milliseconds: 600);
+
+  static const guideOpenSettle = Duration(milliseconds: 380);
+
+  /// The longest a pulse-only frame (nothing but the placeholder pulse asked for it) goes
+  /// without the guide re-reading the page. Anything the guide hears about (a scroll, a
+  /// pointer, a run or route change, another animation) re-reads at once; this only
+  /// bounds how late a silent change (late data landing) is noticed while the pulse runs.
+  static const guidePulsePlanInterval = Duration(milliseconds: 150);
+
+  /// The session clock. A live workout counts REAL seconds, so this is the one
+  /// duration that must NOT pass through [motion] — reduced motion silences
+  /// animation, it does not stop time. It lives here because theme.dart is the
+  /// only file allowed to write a `Duration(…)`, and a screen inventing its own
+  /// tick is how thirteen ungated tickers happened last time.
+  static const tick = Duration(seconds: 1);
+
+  /// One full breath cycle for the paced-breathing ring — 5 s in, 5 s out is
+  /// the pace the breathing session already uses. The PHASE is still owned by
+  /// the screen (see `BreathRing.t`); this is only how long a cycle lasts, and
+  /// the screen must not start it at all when [enabled] is false.
+  static const breath = Duration(seconds: 5);
+
+  /// One pulse of the ECG capture screen's contact rings. Phase is owned by
+  /// the screen (like [breath]); nothing runs when [enabled] is false.
+  static const ecgPulse = Duration(seconds: 2);
+
+  /// The ECG live-preview repaint cadence: incoming packets only mark the
+  /// ring dirty, and the screen's clock repaints at most this often.
+  static const ecgPreviewTick = Duration(milliseconds: 100);
+}
+
+/// Collapse [d] to zero when the user has asked for reduced motion. Every
+/// `AnimatedFoo`, `AnimationController` and implicit transition in lib/ui2
+/// takes its duration from here.
+Duration motion(BuildContext c, Duration d) =>
+    Motion.enabled(c) ? d : Duration.zero;
+
+/// The animated-progress form: returns `1` (finished) instead of `t` when
+/// motion is off, so a chart that draws itself in still ends up fully drawn.
+double animate(BuildContext c, double t) => Motion.enabled(c) ? t : 1;
+
+/// The motion gate for `showModalBottomSheet`, which takes an [AnimationStyle]
+/// rather than reading [ThemeData.pageTransitionsTheme] like a route does.
+/// Null keeps the platform default; [AnimationStyle.noAnimation] cuts straight
+/// to the open sheet.
+AnimationStyle? sheetMotion(BuildContext c) =>
+    Motion.enabled(c) ? null : AnimationStyle.noAnimation;
+
+/// True once the user's text scale has passed the point where a card's header
+/// can no longer be one line. The number is not a device class — it is where
+/// `label · value · unit` stops fitting a phone's width — and it is shared so
+/// that every card that has to restack does it at the same moment.
+bool bigText(BuildContext c) => MediaQuery.textScalerOf(c).scale(1) > 1.3;
+
+/// Reduced motion has to reach the NAVIGATOR, not only the widgets inside it.
+/// `TransitionRoute` builds its controller straight from `transitionDuration`
+/// and never asks whether animations are disabled, so before this every push
+/// slid at full duration for exactly the people who turned the setting on —
+/// and a full-screen slide is the most nauseogenic thing the app does.
+///
+/// Sheets and dialogs do not consult a theme at all; those pass
+/// `AnimationStyle.noAnimation` at their call sites.
+class _Gated extends PageTransitionsBuilder {
+  /// Whatever the SDK ships for this platform — taken from the default theme
+  /// rather than named here, so the app keeps the native transition and this
+  /// gate does not quietly become a second opinion about what it should be.
+  final PageTransitionsBuilder inner;
+  const _Gated(this.inner);
+
+  @override
+  Duration get transitionDuration => inner.transitionDuration;
+  @override
+  Duration get reverseTransitionDuration => inner.reverseTransitionDuration;
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition {
+    // Keep the underlying route stationary on iOS so AppShell's native UITabBar
+    // platform view is never horizontally shifted during a push, which caused
+    // half-screen black Impeller overlay clipping on iOS 26.
+    if (inner is CupertinoPageTransitionsBuilder) return null;
+    final transition = inner.delegatedTransition;
+    if (transition == null) return null;
+    return (context, animation, secondary, allowSnapshotting, child) =>
+        Motion.enabled(context) ? transition(context, animation, secondary, allowSnapshotting, child) : child;
+  }
+
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext c,
+      Animation<double> animation, Animation<double> secondary, Widget child) {
+    final surface = ColoredBox(color: P.of(c).bg, child: child);
+    if (!Motion.enabled(c)) {
+      if (inner is CupertinoPageTransitionsBuilder) {
+        // Keep Cupertino's interactive edge detector attached to the live route.
+        return inner.buildTransitions(route, c, kAlwaysCompleteAnimation,
+            kAlwaysDismissedAnimation, surface);
+      }
+      return surface;
+    }
+    if (inner is CupertinoPageTransitionsBuilder) {
+      return inner.buildTransitions(route, c, animation, kAlwaysDismissedAnimation, surface);
+    }
+    return inner.buildTransitions(route, c, animation, secondary, surface);
+  }
+}
+
+ThemeData buildTheme(Brightness b, {bool highContrast = false}) {
+  final p = P(b == Brightness.dark, highContrast: highContrast);
+  final tint = p.on(C.blue);
+  final scheme = ColorScheme.fromSeed(seedColor: C.blue, brightness: b).copyWith(
+    primary: tint, onPrimary: p.inkOnFill, secondary: tint,
+    surface: p.card, onSurface: p.ink, onSurfaceVariant: p.ink2,
+    surfaceContainerLowest: p.bg, surfaceContainerLow: p.card,
+    surfaceContainer: p.card, surfaceContainerHigh: p.card2,
+    surfaceContainerHighest: p.card2, outline: p.ink3, outlineVariant: p.line,
+    surfaceTint: Colors.transparent,
+  );
+  return ThemeData(
+    brightness: b,
+    scaffoldBackgroundColor: p.bg,
+    colorScheme: scheme,
+    fontFamily: F._f,
+    fontFamilyFallback: F._fb,
+    cupertinoOverrideTheme: CupertinoThemeData(brightness: b, primaryColor: tint,
+      scaffoldBackgroundColor: p.bg, barBackgroundColor: p.glassBar),
+    appBarTheme: AppBarTheme(backgroundColor: p.bg, foregroundColor: tint,
+      elevation: 0, scrolledUnderElevation: 0, centerTitle: true,
+      titleTextStyle: F.head.copyWith(color: p.ink)),
+    menuTheme: MenuThemeData(style: MenuStyle(
+      backgroundColor: WidgetStatePropertyAll(p.card),
+      surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
+      shape: const WidgetStatePropertyAll(RoundedSuperellipseBorder(borderRadius: R.rLg)),
+    )),
+    menuButtonTheme: MenuButtonThemeData(style: ButtonStyle(
+      textStyle: const WidgetStatePropertyAll(F.body),
+      foregroundColor: WidgetStatePropertyAll(p.ink),
+      minimumSize: const WidgetStatePropertyAll(Size(0, S.tap)),
+    )),
+    expansionTileTheme: ExpansionTileThemeData(
+      textColor: p.ink, collapsedTextColor: p.ink, iconColor: p.ink, collapsedIconColor: p.ink2,
+      shape: const Border(), collapsedShape: const Border(),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: p.inset, selectedColor: p.segThumb,
+      labelStyle: F.cap.copyWith(color: p.ink), checkmarkColor: p.ink,
+      shape: const StadiumBorder(), side: BorderSide.none,
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(style: ButtonStyle(
+      backgroundColor: WidgetStateProperty.resolveWith((states) =>
+          states.contains(WidgetState.selected) ? p.segThumb : p.segTrack),
+      foregroundColor: WidgetStatePropertyAll(p.ink),
+      textStyle: const WidgetStatePropertyAll(F.cap),
+      side: const WidgetStatePropertyAll(BorderSide.none),
+      shape: const WidgetStatePropertyAll(RoundedSuperellipseBorder(borderRadius: R.rMd)),
+    )),
+    dividerTheme: DividerThemeData(color: p.line, thickness: 0.5, space: 1),
+    listTileTheme: ListTileThemeData(
+      textColor: p.ink,
+      iconColor: p.ink,
+      contentPadding: const EdgeInsets.symmetric(horizontal: S.x4, vertical: S.x1),
+      titleTextStyle: F.body.copyWith(color: p.ink),
+      subtitleTextStyle: F.cap.copyWith(color: p.ink2),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: p.card,
+      elevation: 0,
+      shape: const RoundedSuperellipseBorder(borderRadius: R.rXl),
+      titleTextStyle: F.head.copyWith(color: p.ink),
+      contentTextStyle: F.body.copyWith(color: p.ink2),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: p.card,
+      modalBackgroundColor: p.card,
+      showDragHandle: true,
+      dragHandleColor: p.line,
+      shape: const RoundedSuperellipseBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(R.xl)),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating,
+      backgroundColor: p.card, elevation: 3,
+      contentTextStyle: F.body.copyWith(color: p.ink), actionTextColor: tint,
+      shape: RoundedSuperellipseBorder(borderRadius: R.rLg, side: BorderSide(color: p.cardEdge, width: .75))),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: p.inset,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      border: const OutlineInputBorder(borderRadius: R.rMd, borderSide: BorderSide.none),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: R.rMd,
+        borderSide: BorderSide(color: p.cardEdge, width: 0.5),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: R.rMd,
+        borderSide: BorderSide(color: tint, width: 1.5),
+      ),
+      hintStyle: F.body.copyWith(color: p.ink3),
+      labelStyle: F.cap.copyWith(color: p.ink2),
+    ),
+    filledButtonTheme: FilledButtonThemeData(style: FilledButton.styleFrom(
+      backgroundColor: p.ink, foregroundColor: p.onInk, textStyle: F.head,
+      minimumSize: const Size(0, S.tap), shape: const StadiumBorder())),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(
+      foregroundColor: p.ink,
+      backgroundColor: p.inset,
+      textStyle: F.subhead,
+      minimumSize: const Size(0, S.tap),
+      side: BorderSide(color: p.line, width: 0.75),
+      shape: const StadiumBorder(),
+    )),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(
+      foregroundColor: p.ink, textStyle: F.subhead, minimumSize: const Size(0, S.tap))),
+    switchTheme: SwitchThemeData(
+      thumbColor: const WidgetStatePropertyAll(C.white),
+      trackColor: WidgetStateProperty.resolveWith((states) =>
+          states.contains(WidgetState.selected) ? tint : p.track),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
+    sliderTheme: SliderThemeData(
+      activeTrackColor: tint,
+      inactiveTrackColor: p.track,
+      thumbColor: C.white,
+      trackHeight: 4,
+      overlayColor: p.wash(C.blue),
+    ),
+    splashFactory: NoSplash.splashFactory,
+    highlightColor: const Color(0x00000000),
+    pageTransitionsTheme: PageTransitionsTheme(builders: {
+      for (final e in const PageTransitionsTheme().builders.entries)
+        e.key: _Gated(e.value),
+    }),
+  );
+}
+
+/// Scales a platform widget's text style when that control disables ambient
+/// text scaling (for example, CupertinoDatePicker wheels).
+TextStyle scalePlatformStyle(
+  TextStyle style,
+  TextScaler scaler, {
+  double fallback = 21,
+}) => style.copyWith(fontSize: scaler.scale(style.fontSize ?? fallback));
+
+/// Non-motion display lifetime for transient command feedback banners.
+const kNoticeHold = Duration(seconds: 4);
