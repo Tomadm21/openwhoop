@@ -1,22 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-label="OpenWhoop">
   <defs>
-    <linearGradient id="sleep" x2="0" y2="1">
-      <stop stop-color="#b79aff"/>
-      <stop offset="1" stop-color="#7957be"/>
+    <linearGradient id="back" x2="0.35" y2="1">
+      <stop stop-color="#b497ff"/>
+      <stop offset="1" stop-color="#5932b1"/>
     </linearGradient>
-    <linearGradient id="recovery" x2="0" y2="1">
-      <stop stop-color="#27af4e"/>
-      <stop offset="1" stop-color="#56da73"/>
-    </linearGradient>
-    <linearGradient id="strain" x2="0" y2="1">
-      <stop stop-color="#ce7046"/>
-      <stop offset="1" stop-color="#ffa479"/>
+    <linearGradient id="face" x1="0" y1="1" x2="0.7" y2="0">
+      <stop stop-color="#9872ff"/>
+      <stop offset="1" stop-color="#e0d4ff"/>
     </linearGradient>
   </defs>
   <rect width="256" height="256" fill="#0e0e0e"/>
-  <g fill="none" stroke-width="23" stroke-linecap="round">
-    <path d="M128 37a91 91 0 1 1-71.71 34.97" stroke="url(#sleep)"/>
-    <path d="M128 68a60 60 0 1 1-58.69 72.47" stroke="url(#recovery)"/>
-    <path d="M128 99a29 29 0 0 1 9.92 56.25" stroke="url(#strain)"/>
+  <g fill="url(#back)">
+    <path d="M25 81Q23 75 30 75H49Q63 75 67 89L92 175L83 189Q63 189 55 173L54 170Z"/>
+    <path d="M109 105L130 89Q143 89 150 103L152 108L171 174L163 189Q143 189 135 173L134 170Z"/>
+    <g fill="url(#face)">
+      <path d="M55 173Q65 184 75 164L104 106Q111 89 130 89Q143 89 150 103Q139 97 131 116L104 175Q98 189 83 189Q63 189 55 173Z"/>
+      <path d="M135 173Q146 184 155 160L188 74Q193 61 207 61H229Q235 61 232 68L190 172Q183 189 163 189Q143 189 135 173Z"/>
+    </g>
   </g>
 </svg>
