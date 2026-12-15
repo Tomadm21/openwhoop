@@ -1,10 +1,10 @@
-# OpenWhoop
+# <img src="docs/brand/openwhoop.svg" width="40" height="40" align="absmiddle" alt=""> OpenWhoop
 
 **Deine WHOOP-Daten auf deinem Smartphone.** OpenWhoop synchronisiert dein Band per Bluetooth und berechnet Schlaf, Erholung und Belastung direkt auf Android oder iPhone. Für die Grundfunktionen brauchst du kein OpenWhoop-Konto.
 
 [Installation](guides/MEIN_IPHONE.md) · [English](README.md) · [Datenschutz](PRIVACY.md) · [Mitmachen](CONTRIBUTING.md)
 
-![OpenWhoop mit Tagesübersicht und Belastungsverlauf anhand von Demodaten](docs/brand/openwhoop.png)
+![Heute, Training, Ernährung und Statistiken in OpenWhoop mit Demodaten](docs/brand/dashboard-de.png)
 
 > [!IMPORTANT]
 > **Prüfe vor dem Koppeln die Firmware.** Bei WHOOP 5.0 und MG mit 50.43.1.0 oder 50.43.2.0 wurden fehlende Verlaufsdaten oder Live-Messungen gemeldet. Die offizielle App kann Updates automatisch installieren. [Details zu den betroffenen Versionen](README.md#whoop-firmware-compatibility)

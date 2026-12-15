@@ -1,10 +1,10 @@
-# OpenWhoop
+# <img src="docs/brand/openwhoop.svg" width="40" height="40" align="absmiddle" alt=""> OpenWhoop
 
 **An open-source companion for WHOOP on Android and iPhone.** Sync over Bluetooth, see how you slept and plan your next workout. Your phone computes the metrics and stores the history locally.
 
 [Get started](#get-started) · [Deutsch](README.de.md) · [Device compatibility](#whoop-firmware-compatibility) · [Privacy](PRIVACY.md) · [Contribute](#help-improve-openwhoop)
 
-![OpenWhoop showing the Today and Day strain screens with demo data](docs/brand/openwhoop.png)
+![Today, Activity, Nutrition and Statistics in OpenWhoop with demo data](docs/brand/dashboard-en.png)
 
 > [!IMPORTANT]
 > **Check your firmware before pairing.** Users report missing history or live readings on some WHOOP 5.0 and MG bands running 50.43.1.0 or 50.43.2.0. The official app can install updates automatically. [Read the evidence and limitations](#whoop-firmware-compatibility).

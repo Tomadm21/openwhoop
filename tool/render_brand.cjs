@@ -12,7 +12,25 @@ async function render(path, size, svg = source) {
   if (svg !== adaptive) img.removeAlpha();
   await img.png().toFile(path);
 }
+// Keep the full Flutter captures, including the floating navigation dock.
+async function gallery(language, path, {width, height, screenWidth, gap, left, top}) {
+  const names = ['today', 'activity', 'nutrition', 'statistics'];
+  const screens = await Promise.all(names.map(async (name, i) => {
+    const input = await sharp(`docs/brand/dashboard/${language}-${name}.png`)
+      .resize(screenWidth).png().toBuffer();
+    return {input, left: left + i * (screenWidth + gap), top};
+  }));
+  await sharp({create: {width, height, channels: 3, background: '#000000'}})
+    .composite(screens).png().toFile('docs/brand/' + path);
+}
 async function main() {
+  const readme = {width: 1092, height: 580, screenWidth: 266, gap: 7, left: 0, top: 0};
+  for (const language of ['en', 'de']) {
+    await gallery(language, `dashboard-${language}.png`, readme);
+  }
+  await gallery('en', 'openwhoop.png', {
+    width: 1280, height: 640, screenWidth: 288, gap: 12, left: 46, top: 7,
+  });
   await render('assets/images/icon.png', 1024);
   await render('assets/images/icon_bw.png', 1024, mono);
   await render('assets/launcher/icon_adaptive.png', 1024, adaptive);
