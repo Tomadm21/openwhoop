@@ -65,7 +65,7 @@ void main() {
       await _pump(t, const WearableCell('resting_hr', _rhr, device: _device));
       expect(find.text('Resting heart rate'), findsOneWidget);
       expect(find.textContaining('52'), findsOneWidget);
-      expect(find.text('Calculated by OpenStrap from Garmin watch · 1-min heart rate'),
+      expect(find.text('Calculated by OpenWhoop from Garmin watch · 1-min heart rate'),
           findsOneWidget);
       expect(find.textContaining('54'), findsNothing,
           reason: "the device's value waits behind the tap");
@@ -136,7 +136,7 @@ void main() {
           t,
           const WearableCell('resting_hr', _rhr,
               device: _device, sideBySide: true));
-      expect(find.text('OpenStrap'), findsOneWidget);
+      expect(find.text('OpenWhoop'), findsOneWidget);
       expect(find.text(_device), findsOneWidget);
       expect(find.textContaining('52'), findsOneWidget);
       expect(find.textContaining('54'), findsOneWidget);
@@ -149,7 +149,7 @@ void main() {
               device: _device, sideBySide: true));
       await t.tap(find.text('Resting heart rate'));
       await t.pumpAndSettle();
-      expect(find.textContaining('Calculated by OpenStrap from Garmin watch'), findsOneWidget);
+      expect(find.textContaining('Calculated by OpenWhoop from Garmin watch'), findsOneWidget);
     });
 
     testWidgets('a device-only row leaves ours not available', (t) async {
@@ -175,7 +175,7 @@ void main() {
           const WearableCell('readiness', cell, device: 'Ultrahuman ring'));
       expect(find.text('Provisional'), findsOneWidget);
       expect(
-          find.text('Calculated by OpenStrap from Ultrahuman ring · resting heart rate and skin '
+          find.text('Calculated by OpenWhoop from Ultrahuman ring · resting heart rate and skin '
               'temperature only (partial)'),
           findsOneWidget);
     });
@@ -328,7 +328,7 @@ void main() {
               scores: {'body_battery': (value: 71, unit: null)},
             ),
           ));
-      expect(find.text("Your Garmin watch's own scores"), findsOneWidget);
+      expect(find.text("Your Garmin watch's own scores".toUpperCase()), findsOneWidget);
       expect(find.text('Body battery'), findsOneWidget,
           reason: 'worded, never the raw key');
       expect(find.text('body_battery'), findsNothing);
@@ -345,7 +345,7 @@ void main() {
       Prefs.setBool(Prefs.devMode, true);
       addTearDown(() => Prefs.setBool(Prefs.devMode, false));
       await _pump(t, const WearableUnlocks('garmin'));
-      expect(find.text('What this wearable unlocks'), findsOneWidget);
+      expect(find.text('What this wearable unlocks'.toUpperCase()), findsOneWidget);
       final caps = capabilities(kGarminColumn);
       final l = lookupAppLocalizations(const Locale('en'));
       bool strap(String r) => kGarminColumn[r]!.reason == Why.needsStrap;
@@ -401,12 +401,12 @@ void main() {
       await Prefs.ensureLoaded();
       Prefs.setBool(Prefs.devMode, false);
       await _pump(t, const WearableUnlocks('garmin'));
-      expect(find.text('What this wearable unlocks'), findsNothing);
+      expect(find.text('What this wearable unlocks'.toUpperCase()), findsNothing);
     });
 
     testWidgets('nothing for a device with no column', (t) async {
       await _pump(t, const WearableUnlocks('gen5'));
-      expect(find.text('What this wearable unlocks'), findsNothing);
+      expect(find.text('What this wearable unlocks'.toUpperCase()), findsNothing);
     });
   });
   test('the confidence line quotes the measured band in the row unit', () {
@@ -509,7 +509,7 @@ void main() {
           t,
           const WearableCellsCard(
               device: _device, rows: kHomeWearableRows, cells: cells));
-      expect(find.text(_device), findsOneWidget);
+      expect(find.text(_device.toUpperCase()), findsOneWidget);
       // Home's rows only, in Home's order; a row the day lacks is skipped.
       final labels = [
         for (final w in t.widgetList<WearableCell>(find.byType(WearableCell)))
@@ -517,7 +517,7 @@ void main() {
       ];
       expect(labels, ['readiness', 'resting_hr', 'steps']);
       expect(find.text('Estimated'), findsOneWidget);
-      expect(find.text('Calculated by OpenStrap from Garmin watch · 1-min heart rate'),
+      expect(find.text('Calculated by OpenWhoop from Garmin watch · 1-min heart rate'),
           findsOneWidget);
       expect(find.text("Device value"), findsOneWidget);
     });
@@ -532,7 +532,7 @@ void main() {
               cells: cells,
               sideBySide: true,
               showEstimates: false));
-      expect(find.text('OpenStrap'), findsWidgets);
+      expect(find.text('OpenWhoop'), findsWidgets);
       expect(find.text('Only an estimate is available. Hidden in Settings.'), findsOneWidget);
     });
 
@@ -551,7 +551,7 @@ void main() {
           t,
           const WearableCellsCard(
               device: _device, rows: kHealthWearableRows, cells: {}));
-      expect(find.text(_device), findsNothing);
+      expect(find.text(_device.toUpperCase()), findsNothing);
     });
   });
 
@@ -577,7 +577,7 @@ void main() {
       Prefs.setBool(Prefs.devMode, true);
       addTearDown(() => Prefs.setBool(Prefs.devMode, false));
       await _pump(t, const WearableUnlocks(kMiBandFamily));
-      expect(find.text('What this wearable unlocks'), findsOneWidget);
+      expect(find.text('What this wearable unlocks'.toUpperCase()), findsOneWidget);
       expect(find.text('Measured by us'), findsOneWidget);
       expect(find.text('Estimated, labelled'), findsOneWidget);
     });
@@ -618,7 +618,7 @@ void main() {
           t,
           WearableCellsCard(
               device: band, rows: kHomeWearableRows, cells: cells));
-      expect(find.text(band), findsOneWidget);
+      expect(find.text(band.toUpperCase()), findsOneWidget);
       expect(find.text('1-min heart rate'),
           findsWidgets);
       expect(find.text('Steps'), findsOneWidget);
@@ -746,7 +746,7 @@ void main() {
           const SizedBox(
               height: 3000,
               child: MoreSettingsView(version: '1', devMode: true)));
-      expect(find.text('Wearable numbers'), findsOneWidget);
+      expect(find.text('Wearable numbers'.toUpperCase()), findsOneWidget);
       expect(find.text('Garmin watch'), findsOneWidget);
       expect(find.text('Active'), findsOneWidget);
       expect(find.text('Chest strap'), findsOneWidget);
@@ -760,7 +760,7 @@ void main() {
           const SizedBox(
               height: 2200,
               child: MoreSettingsView(version: '1', devMode: false)));
-      expect(find.text('Wearable numbers'), findsNothing);
+      expect(find.text('Wearable numbers'.toUpperCase()), findsNothing);
       expect(find.text('Chest strap'), findsNothing);
     });
   });

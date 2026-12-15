@@ -169,13 +169,13 @@ void main() {
       ));
       // `_load()`'s own real DB read (fired from `initState`, unawaited)
       // needs the same real-async escape to ever resolve under this zone.
-      for (var i = 0; i < 60 && find.text('Paired').evaluate().isEmpty; i++) {
+      for (var i = 0; i < 60 && find.text('Paired'.toUpperCase()).evaluate().isEmpty; i++) {
         await t.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 20)));
         await t.pump();
       }
 
-      expect(find.text('Paired'), findsOneWidget);
+      expect(find.text('Paired'.toUpperCase()), findsOneWidget);
       expect(find.text('R02_1234'), findsOneWidget);
       expect(find.text('Forget this sensor'), findsOneWidget);
     });
@@ -199,12 +199,12 @@ void main() {
       addTearDown(key.dispose);
       await _pump(t, PairSensorView(
           entryLabel: 'Amazfit Helio Strap', keyController: key, keyRequired: true));
-      expect(find.text('Device key'), findsOneWidget);
+      expect(find.text('Device key'.toUpperCase()), findsOneWidget);
       expect(find.text('32 hex digits'), findsOneWidget);
       expect(find.textContaining('Leave it empty'), findsNothing);
       expect(find.textContaining('Oura'), findsNothing);
       await _pump(t, PairSensorView(entryLabel: 'Oura Ring', keyController: key));
-      expect(find.text('Already set up elsewhere?'), findsOneWidget);
+      expect(find.text('Already set up elsewhere?'.toUpperCase()), findsOneWidget);
       expect(find.textContaining('Leave it empty'), findsOneWidget);
     });
 
@@ -224,7 +224,7 @@ void main() {
     });
 
     // #538: iOS removes AccessorySetupKit pairings for every app when
-    // OpenStrap is deleted. Say so before pairing, and only on iOS.
+    // OpenWhoop is deleted. Say so before pairing, and only on iOS.
     for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
       testWidgets('the uninstall-unpairs warning on ${platform.name}',
           (t) async {
@@ -232,7 +232,7 @@ void main() {
         await _pump(t,
             const PairSensorView(entryLabel: 'Bluetooth heart rate sensor'));
         expect(
-          find.textContaining('deleting OpenStrap also unpairs'),
+          find.textContaining('deleting OpenWhoop also unpairs'),
           platform == TargetPlatform.iOS ? findsOneWidget : findsNothing,
         );
         debugDefaultTargetPlatformOverride = null;

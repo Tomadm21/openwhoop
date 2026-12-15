@@ -5,6 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
+        **Public issue.** Do not include health data, backups, logs, serial numbers or diagnostic archives.
+
         Worth saying up front, so nobody wastes time: **OpenWhoop's numbers are
         not meant to match the device maker's app.** Different algorithms, published methods,
         computed on your phone from the device's raw data. "It doesn't match the

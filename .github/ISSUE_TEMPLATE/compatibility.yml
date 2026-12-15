@@ -1,0 +1,43 @@
+name: Device compatibility
+description: Share a successful or unsuccessful sync on a specific device and firmware.
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Omit health data, serial numbers, Bluetooth addresses, screenshots, backups and logs.
+        Report only what you already tested. Please do not update your firmware to fill out this form.
+  - type: input
+    id: device
+    attributes:
+      label: Band model and firmware
+      placeholder: WHOOP 4.0, firmware unknown
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Phone OS and OpenWhoop version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: pairing
+    attributes:
+      label: Bluetooth pairing
+      options: [Worked, Failed, Not tested]
+    validations:
+      required: true
+  - type: dropdown
+    id: history
+    attributes:
+      label: History sync
+      options: [Worked, Partial, Failed, Not tested]
+    validations:
+      required: true
+  - type: dropdown
+    id: live
+    attributes:
+      label: Live heart rate
+      options: [Worked, Intermittent, Failed, Not tested]
+    validations:
+      required: true

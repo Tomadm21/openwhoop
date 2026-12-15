@@ -252,7 +252,7 @@ void main() {
     expect(
         sourceLine(lookupAppLocalizations(const Locale('en')), MetricClass.ours,
             kStrapReadinessMethod, 'Pebble'),
-        "Calculated by OpenStrap from Pebble · resting heart rate and a strap's "
+        "Calculated by OpenWhoop from Pebble · resting heart rate and a strap's "
         'beat-to-beat intervals');
   });
 

@@ -138,13 +138,20 @@ void main() {
   );
 
   test(
-    'a draft needs four comparable visits, persists only after confirmation and undoes once',
+    'trend changes need four comparable visits, persists only after confirmation and undoes once',
     () async {
       final store = GymProgramStore.read();
       final rows = _history(now);
+      // Two short sessions independently trigger a volume suggestion.
+      // Give each visit the full three sets to isolate the trend gate.
+      final short = GrowthCycle.fromRows(now, rows.take(6).toList());
+      expect(short.changes(store.current, GymFocus.balanced, 2), {
+        'leg_press': GymChange.shorter,
+        'bench_press': GymChange.shorter,
+      });
       final thin = GrowthCycle.fromRows(
         now,
-        rows.take(6).toList(),
+        [for (final row in rows.take(6)) ...[row, row, row]],
       ).suggest(store.current, GymFocus.balanced, 2);
       expect(thin.swaps, isEmpty);
       expect(thin.reduced, isEmpty);
@@ -359,6 +366,10 @@ void main() {
         expect(targets()['bench_press'], 3);
         await _tap(t, settings);
         await _tap(t, open);
+        // Schedule only. Leave the suggested substitutions out of this preview.
+        await _tap(t, find.byKey(const ValueKey('cycle-pick-bench_press')));
+        await _tap(t, find.byKey(const ValueKey('cycle-pick-leg_press')));
+        await _tap(t, find.byKey(const ValueKey('gym-phases')));
         await _tap(
           t,
           find.text(de ? 'Sechs Wochen ab heute' : 'Six weeks from today'),

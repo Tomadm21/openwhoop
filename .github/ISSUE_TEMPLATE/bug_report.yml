@@ -5,6 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
+        **Public issue.** Do not include health data, backups, logs, serial numbers or diagnostic archives.
+
         Thanks for reporting. A couple of things make bugs much faster to fix:
         the app version, and whether the number is *wrong* or *missing* — those
         are usually different causes.

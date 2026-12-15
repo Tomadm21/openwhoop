@@ -6,13 +6,9 @@
 // `loading`. Shown once per launch; it latches itself off afterwards so a later
 // rebuild never re-covers a running app.
 //
-// The cover is a glyph and a word on the page background — nothing to decode,
-// nothing to buffer, no frame the launch waits on. It used to be a bundled
-// video, which put an asset load and a codec on the critical path of the one
-// moment the app is already slowest.
+// Reserve the logo dimensions before the first image frame arrives.
 
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../ui2.dart';
 
@@ -82,7 +78,11 @@ class _Cover extends StatelessWidget {
       color: p.bg,
       child: Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          HealthIcon(LucideIcons.activity, size: 44, color: p.ink),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: Image.asset('assets/images/icon.png',
+                width: 80, height: 80, cacheWidth: 240, excludeFromSemantics: true),
+          ),
           const SizedBox(height: S.x4),
           Text('OpenWhoop', style: F.t2.copyWith(color: p.ink)),
         ]),

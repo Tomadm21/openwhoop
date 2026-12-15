@@ -4,7 +4,7 @@ Everything below is computed and stored on your phone.
 
 ## Devices
 
-- **WHOOP 4.0, 5.0 and MG:** full support. Every metric below is computed from these.
+- **WHOOP 4.0, 5.0 and MG:** see [firmware limitations](../README.md#whoop-firmware-compatibility). Available metrics depend on sensor data and baseline coverage.
 - **Any standard Bluetooth heart-rate strap:** pairs for workout tracking (heart rate
   and beat timing, stored and shown). Feeding it into recovery and strain is planned.
 - **Oura Ring:** experimental. Pairs and syncs the ring's history to the phone; that
