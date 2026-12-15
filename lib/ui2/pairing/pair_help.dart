@@ -1,6 +1,6 @@
 // "Trouble connecting?", an always-open card where the pairing screens
 // list their ways out: each band's official pairing-mode page and the
-// project's Discord. Nothing expands, so nothing shifts. Links open in the
+// project's GitHub Issues. Nothing expands, so nothing shifts. Links open in the
 // user's own browser, never inside the app.
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -39,7 +39,7 @@ String? officialHelpUrl(BandEntry? e) => e?.resetSteps?.officialUrl;
 
 class TroubleConnectingCard extends StatelessWidget {
   /// The devices whose maker pages to offer, in order; an entry with no
-  /// official page is left out. Empty offers Discord only.
+  /// official page is left out. Empty offers GitHub Issues only.
   final List<BandEntry> entries;
   final PairLinkOpener openLink;
 
@@ -92,11 +92,11 @@ class TroubleConnectingCard extends StatelessWidget {
             ),
         ],
         _LinkRow(
-          key: const ValueKey('trouble-link-discord'),
+          key: const ValueKey('trouble-link-issues'),
           icon: LucideIcons.messagesSquare,
-          title: l.pairTroubleDiscord,
-          sub: l.pairTroubleDiscordSub,
-          onTap: () => openOrSay(c, openLink, kDiscordUrl),
+          title: 'GitHub Issues',
+          sub: 'Tomadm21/openwhoop',
+          onTap: () => openOrSay(c, openLink, kIssuesUrl),
         ),
       ]),
     );

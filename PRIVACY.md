@@ -1,15 +1,12 @@
-# Privacy Policy — Edge / OpenStrap
+# Privacy Policy — OpenWhoop
 
-_Last updated: October 11, 2026_
+_Last updated: December 15, 2026_
 
-Edge ("the App") is an independent, open-source project. It is not affiliated
+OpenWhoop ("the App") is an independent, open-source project. It is not affiliated
 with, sponsored by, or endorsed by WHOOP, Inc.
 
 **How the App is distributed**
-There is currently one distribution channel: GitHub Releases. There is no App
-Store or Play Store build of the App today, and nothing in this policy depends
-on which channel you installed from. If that changes, this policy changes with
-it.
+OpenWhoop is available as [source code](https://github.com/Tomadm21/openwhoop).
 
 **We do not collect your health data**
 Your health information is processed and stored entirely on your device. We do
@@ -51,43 +48,24 @@ built or operate ourselves — see Google's Firebase privacy & security
 documentation: https://firebase.google.com/support/privacy.
 
 **Issue reports**
-Settings › Privacy › "Report an issue" lets you send us a problem report. Nothing
-is sent until you tap Create ticket, and the screen lists every file in the report
-before you do. A report holds your title and description, the app and phone
-details (app version, phone model, system version, language, time zone and a
-random install ID), your paired band and sensors with their battery and last
-sync, the app's recent sync log and error records, and a screenshot if you add
-one. It contains no health data unless you switch on "Include the last 2 weeks
-of health data" or the screenshot you add shows some. That option is off every time and attaches a copy of your database
-cut down to the last 14 days of health data (your sleep, heart rate and other
-health data), plus your daily scores and settings. If that would make the
-report too big to upload (the limit is 95 MB), the second-by-second data
-covers fewer days (7, 3 or 1) and everything else keeps 14. A separate switch, "Full
-health database (share locally only)", also off every time, puts your whole
-database in the report instead; it turns Create ticket off, so the full
-database is never uploaded and only goes where you send it with "Share
-locally".
+Settings › Privacy › "Report an issue" builds an **unencrypted ZIP** locally.
+The archive includes your description, device and app details, install ID,
+paired sensors, recent logs and any screenshot you add. The last 14 days of
+health data with daily scores and settings or the entire database can be
+included explicitly. Both switches start off. OpenWhoop does not upload this
+file. The system share sheet lets you select a destination, which may upload
+or retain it. Never attach the archive to a public issue.
 
-The report is encrypted on your phone before it leaves, with a key only the
-maintainers hold, so the service that stores it cannot read it. It is stored
-on Cloudflare. A report is deleted after 30 days, or after 14 days if it
-includes health data. The report's ID, your install ID, category, title, description, app version,
-platform, system version, phone model, and whether a database or screenshot is
-attached (and how many days of second-by-second data the database covers) are kept unencrypted so we can track it, and that record is deleted
-after 90 days. You can delete a report sooner at any time from "My reports" on the same
-screen. "Share locally" hands the report to your phone's share sheet and uploads nothing; that ZIP is not encrypted.
+**Project links**
+Opening project links launches GitHub in your browser or another external app.
+GitHub receives ordinary connection information such as your IP address.
+No diagnostic files are attached. GitHub Issues are public.
 
 **Update checks**
-Because the App is distributed outside an app store, it can check our release
-server for a newer version and for any urgent notice we need to show you. That
-check is a plain request for a small file: it carries no health data, no
-account and no identifier, but like any network request it discloses your IP
-address (and therefore your approximate location) and the time you opened the
-App. It runs when the App starts and when you bring it back to the foreground.
-
-You can turn it off in Settings › Privacy › "Check for updates", and then the
-App makes no network request of its own accord at all. It is on by default
-because a sideloaded app has no store to tell you a security fix exists.
+Standard builds have automatic update checks disabled. A build explicitly
+configured for sideload updates with a companion URL can request the version
+and announcements on startup and foregrounding. This reveals the IP address
+and request time to that server. These builds include a switch under Privacy.
 
 **Optional WHOOP screenshot entry on iOS**
 
@@ -316,4 +294,4 @@ We may update this policy; material changes will be reflected here with an
 updated date.
 
 **Contact**
-Questions about this policy: abdulsaheel81@gmail.com.
+For general questions, use [GitHub Issues](https://github.com/Tomadm21/openwhoop/issues). Do not post personal data.

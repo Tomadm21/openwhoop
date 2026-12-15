@@ -189,7 +189,7 @@ void main() {
       expect(find.text('Need a hand pairing?'), findsNothing);
     });
 
-    testWidgets('the Trouble connecting card is always there, with a link per WHOOP and Discord', (t) async {
+    testWidgets('the Trouble connecting card is always there, with a link per WHOOP and GitHub Issues', (t) async {
       final links = _Links();
       await pumpPair(t, view(links: links), size: const Size(412, 2400));
       expect(find.byKey(const ValueKey('trouble-connecting')), findsOneWidget);
@@ -197,8 +197,8 @@ void main() {
       for (final e in firstRunBandEntries()) {
         expect(find.byKey(ValueKey('trouble-link-${e.id}')), findsOneWidget, reason: e.id);
       }
-      await t.tap(find.byKey(const ValueKey('trouble-link-discord')));
-      expect(links.opened, [kDiscordUrl]);
+      await t.tap(find.byKey(const ValueKey('trouble-link-issues')));
+      expect(links.opened, [kIssuesUrl]);
     });
 
     testWidgets('the card stays, unchanged, after trying a device; its links open each model’s page', (t) async {

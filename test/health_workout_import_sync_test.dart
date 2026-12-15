@@ -173,7 +173,7 @@ void main() {
   });
 
   test('our own exported workouts are not imported back', () async {
-    const app = 'wtf.openstrap.openstrap_edge';
+    const app = 'de.tomadm.openwhoop';
     PackageInfo.setMockInitialValues(
       appName: 'OpenStrap',
       packageName: app,

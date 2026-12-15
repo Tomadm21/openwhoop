@@ -207,32 +207,24 @@ void main() {
     expect(find.text(full), findsOneWidget);
     expect(sw(0).value, isFalse);
     expect(sw(1).value, isFalse);
-    expect(find.text('Create ticket'), findsOneWidget);
+    expect(find.text('Create ticket'), findsNothing);
     expect(find.text('Share locally'), findsOneWidget);
     for (final path in reportPaths()) {
       expect(find.text(path), findsOneWidget, reason: path);
     }
     expect(find.text('database.db.gz'), findsNothing);
 
-    BigButton ticket() => tester.widget<BigButton>(
-        find.ancestor(of: find.text('Create ticket'), matching: find.byType(BigButton)));
-    const noUpload =
-        'The full database is too big to upload. Use Share locally and send the file to us.';
-
     await tester.tap(find.text(slice));
     await tester.pumpAndSettle();
     expect(sw(0).value, isTrue);
     expect(find.text('database_14d.db.gz'), findsOneWidget);
     expect(find.text('database.db.gz'), findsNothing);
-    expect(ticket().onTap, isNotNull);
+    expect(find.text('Create ticket'), findsNothing);
 
-    // Full on: Create ticket is off, the 2-week switch is covered, and the
-    // list shows the full file instead of the slice.
     await tester.tap(find.text(full));
     await tester.pumpAndSettle();
     expect(sw(1).value, isTrue);
-    expect(ticket().onTap, isNull);
-    expect(find.text(noUpload), findsOneWidget);
+    expect(find.text('Create ticket'), findsNothing);
     expect(sw(0).value, isTrue);
     expect(sw(0).onChanged, isNull);
     expect(find.text('database.db.gz'), findsOneWidget);
@@ -240,32 +232,7 @@ void main() {
 
     await tester.tap(find.text(full));
     await tester.pumpAndSettle();
-    expect(ticket().onTap, isNotNull);
-    expect(find.text(noUpload), findsNothing);
-  });
-
-  testWidgets('tapping a sent report asks before deleting it', (tester) async {
-    final exp = DateTime.now().add(const Duration(days: 7)).toUtc();
-    SharedPreferences.setMockInitialValues({
-      'issue_reports_sent': jsonEncode([
-        {'id': 'r-abc123', 'deleteToken': 't', 'expiresAt': exp.toIso8601String()}
-      ]),
-    });
-    tester.view.physicalSize = const Size(390 * 3, 3000 * 3);
-    tester.view.devicePixelRatio = 3;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(MaterialApp(
-        theme: buildTheme(Brightness.light),
-        home: const ReportIssueScreen()));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('r-abc123'));
-    await tester.pumpAndSettle();
-    expect(find.text('Delete report r-abc123?'), findsOneWidget);
-    await tester.tap(find.text('Keep it'));
-    await tester.pumpAndSettle();
-    expect(find.text('Delete report r-abc123?'), findsNothing);
-    expect(find.text('r-abc123'), findsOneWidget);
-    expect((await loadSentReports()).map((r) => r.id), ['r-abc123']);
+    expect(find.text('Create ticket'), findsNothing);
   });
 
   test('local path has no size cap: a gzip past the upload limit builds a zip',

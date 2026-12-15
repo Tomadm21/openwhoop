@@ -64,8 +64,6 @@ const _dynamicReads = <String, List<String>>{
     'health_weight_trimmed:d1',
   ],
   'app_state.dart|key|bool': ['band.hr_broadcast.AA:BB'],
-  'nudges.dart|_dismissedKey(a|bool': ['nudge.pairing.dismissed'],
-  'nudges.dart|_lastShownKey(a|int': ['nudge.pairing.last_shown_ms'],
   // The typed wrappers; each caller passes a literal or a const that is
   // scanned like any other read.
   'prefs.dart|key|int': [],

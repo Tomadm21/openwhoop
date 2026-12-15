@@ -38,7 +38,7 @@ const _tokenUrl = '$kChatGptIssuer/api/accounts/oauth/token';
 const _revokeUrl = '$kChatGptIssuer/api/accounts/oauth/revoke';
 const _scopes =
     'openid profile email offline_access resource.invoke $kChatGptPlanScope';
-const _agentName = 'OpenStrap Edge';
+const _agentName = 'OpenWhoop';
 
 /// True for the iOS/macOS errSecDuplicateItem shape the plugin surfaces when
 /// its own check-then-act (containsKey -> update, else add) still lands on
@@ -278,7 +278,7 @@ Map<String, dynamic> chatGptRequest(Map<String, dynamic> body) {
           {
             'type': 'namespace',
             'name': kChatGptToolNamespace,
-            'description': 'Read and present this person\'s OpenStrap health data.',
+            'description': 'Read and present this person\'s OpenWhoop health data.',
             'tools': functions,
           },
         ...others,
@@ -627,7 +627,7 @@ class ChatGptAuth extends ChangeNotifier {
         ..write(ours
             ? '<!doctype html><meta name="viewport" content="width=device-width">'
                 '<p style="font:16px system-ui;margin:2em">Done. You can close '
-                'this page and go back to OpenStrap.</p>'
+                'this page and go back to OpenWhoop.</p>'
             : 'Bad request');
       await req.response.close();
       if (ours) return q;

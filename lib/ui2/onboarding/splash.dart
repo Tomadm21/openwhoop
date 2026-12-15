@@ -84,7 +84,7 @@ class _Cover extends StatelessWidget {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           HealthIcon(LucideIcons.activity, size: 44, color: p.ink),
           const SizedBox(height: S.x4),
-          Text('OpenStrap', style: F.t2.copyWith(color: p.ink)),
+          Text('OpenWhoop', style: F.t2.copyWith(color: p.ink)),
         ]),
       ),
     );

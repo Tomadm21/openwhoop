@@ -44,7 +44,7 @@ class BandDayDetails extends StatelessWidget {
         unit == 'min'
             ? _minutes(reading.value, l)
             : '${displayFixed(reading.value, decimals, locale: l?.localeName)}$unit',
-        reading.whoop ? 'WHOOP' : 'Edge',
+        reading.whoop ? 'WHOOP' : 'OpenWhoop',
       ));
     }
 

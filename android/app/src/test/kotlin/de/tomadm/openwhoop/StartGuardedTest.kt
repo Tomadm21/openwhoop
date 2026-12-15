@@ -1,4 +1,4 @@
-package wtf.openstrap.openstrap_edge
+package de.tomadm.openwhoop
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

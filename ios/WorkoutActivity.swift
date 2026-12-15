@@ -84,7 +84,7 @@ private enum StrengthActionError: LocalizedError {
   case expired
   var errorDescription: String? {
     Locale.current.language.languageCode?.identifier == "de"
-        ? "Öffne Edge und prüfe den aktuellen Satz."
-        : "Open Edge to review the current set."
+        ? "Öffne OpenWhoop und prüfe den aktuellen Satz."
+        : "Open OpenWhoop to review the current set."
   }
 }

@@ -1,6 +1,6 @@
 # Development
 
-How to build and run OpenStrap Edge from source, and how the pieces fit together.
+How to build and run OpenWhoop from source, and how the pieces fit together.
 For which repo a change belongs in, and tests, see
 [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -11,29 +11,22 @@ supported yet). The `protocol` and `analytics` packages are pulled from git, pin
 to exact commits in `pubspec.yaml`, so `pub get` fetches them for you.
 
 ```bash
-git clone https://github.com/OpenStrap/edge.git
-cd edge
-cp .env.example .env
-flutter pub get
-flutter run --dart-define-from-file=.env
+git clone https://github.com/Tomadm21/openwhoop.git
+cd openwhoop
+flutter pub get --enforce-lockfile
+flutter run
 ```
 
 Close the device maker's own app before you pair. Bluetooth only lets one app own a
 device at a time.
 
 iOS signing and the App Group setup for the widget and Live Activity take a few more
-steps; see [guides/IOS_INSTALLATION.md](../guides/IOS_INSTALLATION.md). To sideload the
-unsigned IPA instead of using TestFlight, see
-[guides/IOS_SIDELOAD.md](../guides/IOS_SIDELOAD.md).
+steps. See the [installation guide](../guides/MEIN_IPHONE.md).
 
-## Install channels
-
-- **iOS:** public TestFlight beta. TestFlight gets new builds first.
-- **Android:** APK on [GitHub Releases](https://github.com/OpenStrap/edge/releases/latest).
-  Cut less often, so it can trail TestFlight by a version or two.
-- **F-Droid:** not listed yet. A build recipe that swaps out the Google-backed pieces
-  (Firebase, ML Kit barcode scanning, Play Services location) is drafted in
-  [docs/fdroid/](fdroid/).
+The protocol package lives on the separate [protocol branch](https://github.com/Tomadm21/openwhoop/tree/protocol).
+Keep this branch available. The app fetches its exact commit through Git.
+The Dart package name `openstrap_edge` remains internal. Both platforms use
+`de.tomadm.openwhoop` by default, with local signing overrides on iOS.
 
 ## How it works
 
@@ -41,9 +34,9 @@ unsigned IPA instead of using TestFlight, see
 wearable -> Bluetooth -> protocol decoder -> local storage -> analytics -> UI
 ```
 
-- [`openstrap_protocol`](https://github.com/OpenStrap/protocol) turns bytes from the
+- [`openstrap_protocol`](https://github.com/Tomadm21/openwhoop/tree/protocol) turns bytes from the
   device into records.
-- [`openstrap_analytics`](https://github.com/OpenStrap/analytics) turns those records
+- [`openstrap_analytics`](https://github.com/Tomadm21/analytics) turns those records
   into metrics, each with its own confidence score. Nothing gets filled in when the
   data isn't there.
 - This repo is the glue: Bluetooth reliability, local storage (versioned, so an

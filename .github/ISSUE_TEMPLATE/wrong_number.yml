@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Worth saying up front, so nobody wastes time: **OpenStrap's numbers are
+        Worth saying up front, so nobody wastes time: **OpenWhoop's numbers are
         not meant to match the device maker's app.** Different algorithms, published methods,
         computed on your phone from the device's raw data. "It doesn't match the
         other app" on its own isn't a bug.

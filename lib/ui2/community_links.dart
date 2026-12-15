@@ -1,20 +1,13 @@
-// The project's public links — one place, shared by the profile screen's
-// Community rows and the Home nudge (nudges.dart) that points at two of
-// these.
+// Project links shared by profile, pairing help and the gallery.
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const kGithubUrl = 'https://github.com/OpenStrap/edge';
-const kRedditUrl = 'https://www.reddit.com/r/OpenStrap/';
-const kDiscordUrl = 'https://discord.gg/dUXds5MWkd';
-const kSponsorUrl = 'https://github.com/sponsors/abdulsaheel';
+const kGithubUrl = 'https://github.com/Tomadm21/openwhoop';
+const kIssuesUrl = '$kGithubUrl/issues';
 
-/// Every link here is external — the browser/app the platform already picks
-/// for that URL scheme, never a WebView inside this app. Reports whether it
-/// actually opened, so callers that gate a permanent flag on it (nudges.dart)
-/// don't fire that flag when there was nowhere for the link to go.
+/// Open in the user's preferred external app.
 Future<bool> open3rdPartyLink(String url) async {
   try {
     return await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);

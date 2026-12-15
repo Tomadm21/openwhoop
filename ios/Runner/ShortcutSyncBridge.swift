@@ -10,12 +10,12 @@ struct ShortcutSyncFailure: LocalizedError {
     switch code {
     case "bluetoothUnavailable": return "Bluetooth is unavailable."
     case "bandUnreachable": return "The paired band could not be reached."
-    case "permissionDenied": return "Allow Edge to use Bluetooth in Settings."
-    case "notPaired": return "Open Edge and pair your band first."
-    case "setupRequired": return "Finish accessory setup in Edge before syncing."
-    case "timedOut": return "Edge did not finish the sync before its execution deadline."
+    case "permissionDenied": return "Allow OpenWhoop to use Bluetooth in Settings."
+    case "notPaired": return "Open OpenWhoop and pair your band first."
+    case "setupRequired": return "Finish accessory setup in OpenWhoop before syncing."
+    case "timedOut": return "OpenWhoop did not finish the sync before its execution deadline."
     case "cancelled": return "Sync was cancelled."
-    default: return "Edge could not complete the sync. Open Edge to check the connection and storage."
+    default: return "OpenWhoop could not complete the sync. Open OpenWhoop to check the connection and storage."
     }
   }
 }
@@ -40,7 +40,7 @@ struct ShortcutSyncReply {
   var message: String {
     switch status {
     case "complete": return "Band data synchronized."
-    case "partial": return "Sync is incomplete. Saved data is retained; run Sync Data again or open Edge to catch up."
+    case "partial": return "Sync is incomplete. Saved data is retained; run Sync Data again or open OpenWhoop to catch up."
     default: return "A sync request is already active; no second sync was started."
     }
   }
@@ -52,9 +52,9 @@ enum ShortcutBuzzReply: String {
   var message: String {
     switch self {
     case .buzzed: return "Band buzzed."
-    case .notConnected: return "Not buzzed: Edge isn't connected to your band right now."
-    case .failed: return "Not buzzed: Edge could not send the buzz."
-    case .timedOut: return "Not buzzed: Edge did not answer in time."
+    case .notConnected: return "Not buzzed: OpenWhoop isn't connected to your band right now."
+    case .failed: return "Not buzzed: OpenWhoop could not send the buzz."
+    case .timedOut: return "Not buzzed: OpenWhoop did not answer in time."
     }
   }
 }

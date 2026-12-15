@@ -196,10 +196,10 @@ jobs:
           body: |
             ## Which file?
 
-            - Most phones: `openstrap-edge-${{ github.ref_name }}-arm64-v8a.apk`.
-            - Older 32-bit phones: `openstrap-edge-${{ github.ref_name }}-armeabi-v7a.apk`.
-            - Emulators and Chromebooks: `openstrap-edge-${{ github.ref_name }}-x86_64.apk`.
-            - Portable: `openstrap-edge-${{ github.ref_name }}.apk` works on all three CPU types.
+            - Most phones: `openwhoop-${{ github.ref_name }}-arm64-v8a.apk`.
+            - Older 32-bit phones: `openwhoop-${{ github.ref_name }}-armeabi-v7a.apk`.
+            - Emulators and Chromebooks: `openwhoop-${{ github.ref_name }}-x86_64.apk`.
+            - Portable: `openwhoop-${{ github.ref_name }}.apk` works on all three CPU types.
             - The unsigned `.ipa` is for iOS sideloading.
 
   android:
@@ -316,13 +316,13 @@ jobs:
           APK_SUFFIX: ${{ matrix.suffix }}
         run: |
           mkdir -p dist
-          apk="dist/openstrap-edge-${GITHUB_REF_NAME}${APK_SUFFIX}.apk"
+          apk="dist/openwhoop-${GITHUB_REF_NAME}${APK_SUFFIX}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$apk"
           echo "apk=$apk" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: openstrap-edge-apk-${{ matrix.variant }}
+          name: openwhoop-apk-${{ matrix.variant }}
           path: ${{ steps.rename.outputs.apk }}
 
       # Publish a Release with the signed APK attached so people download a real
@@ -471,13 +471,13 @@ jobs:
           cd build/ios/iphoneos
           mkdir -p Payload
           cp -R Runner.app Payload/Runner.app
-          IPA="$GITHUB_WORKSPACE/openstrap-edge-${GITHUB_REF_NAME}-unsigned.ipa"
+          IPA="$GITHUB_WORKSPACE/openwhoop-${GITHUB_REF_NAME}-unsigned.ipa"
           zip -qr -y "$IPA" Payload
-          echo "ipa=openstrap-edge-${GITHUB_REF_NAME}-unsigned.ipa" >> "$GITHUB_OUTPUT"
+          echo "ipa=openwhoop-${GITHUB_REF_NAME}-unsigned.ipa" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: openstrap-edge-ipa
+          name: openwhoop-ipa
           path: ${{ steps.ipa.outputs.ipa }}
 
       # AltStore source (apps.json) so sideload users get update notifications

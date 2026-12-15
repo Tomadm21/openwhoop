@@ -86,8 +86,8 @@ class _WhoopTransferState extends State<WhoopTransfer> {
       step(
         de ? 'Konto verwalten' : 'Manage account',
         de
-            ? 'Melde dich nur bei WHOOP an. Edge erhält keine Zugangsdaten und verbindet sich nicht mit deinem Konto.'
-            : 'Sign in only at WHOOP. Edge receives no credentials and does not connect to your account.',
+            ? 'Melde dich nur bei WHOOP an. OpenWhoop erhält keine Zugangsdaten und verbindet sich nicht mit deinem Konto.'
+            : 'Sign in only at WHOOP. OpenWhoop receives no credentials and does not connect to your account.',
         link(
           de
               ? 'app.whoop.com im Browser öffnen'

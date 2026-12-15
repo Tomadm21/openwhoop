@@ -1736,7 +1736,7 @@ class _LiveStrengthState extends State<LiveStrength> {
     return {
       'exercise': String.fromCharCodes(title.runes.take(64)),
       'muscle': [
-        if (muscle != null) muscle,
+        ?muscle,
         if (side != null) sideLabel(side, de),
       ].join(' · '),
       'set': empty ? '—' : goal == null || n > goal ? '$n' : '$n/$goal',
@@ -1756,7 +1756,9 @@ class _LiveStrengthState extends State<LiveStrength> {
   Future<void> _publishStrength() async {
     final draft = _session;
     if (!mounted || _ending || widget.private || draft == null || draft.private == true ||
-        !identical(LiveDraft.current, draft)) return;
+        !identical(LiveDraft.current, draft)) {
+      return;
+    }
     final frame = _panel(context);
     final lift = plan.isEmpty ? null : key;
     final sequence = logged.length;
@@ -1766,7 +1768,9 @@ class _LiveStrengthState extends State<LiveStrength> {
       if (!mounted || _ending || !identical(LiveDraft.current, draft) ||
           ModalRoute.of(context)?.isCurrent != true ||
           lift != (plan.isEmpty ? null : key) || sequence != logged.length ||
-          intendedLoad != kg || intendedSide != (plan.isEmpty ? null : _side)) return false;
+          intendedLoad != kg || intendedSide != (plan.isEmpty ? null : _side)) {
+        return false;
+      }
       if (action == 'edit') {
         if (plan.isEmpty) {
           unawaited(addExercise());
@@ -1782,7 +1786,9 @@ class _LiveStrengthState extends State<LiveStrength> {
         return true;
       }
       if (draft.pausedAt != null || frame['canLog'] != true ||
-          !mapEquals(frame, _panel(context))) return false;
+          !mapEquals(frame, _panel(context))) {
+        return false;
+      }
       final end = _restEnds;
       if (restLeft.value > 0 && (end == null || end > DateTime.now().millisecondsSinceEpoch)) {
         await _publishStrength();

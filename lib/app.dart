@@ -218,7 +218,7 @@ class _OpenStrapAppState extends State<OpenStrapApp> with WidgetsBindingObserver
       child: GuideDimScope(controller: _guideRunner.dim, child: MaterialApp(
       scrollBehavior: const GuideScrollBehavior(),
       navigatorKey: _navigatorKey,
-      title: 'OpenStrap',
+      title: 'OpenWhoop',
       debugShowCheckedModeBanner: false,
       // The palette is the design system's, the CHOICE is still the user's.
       theme: buildTheme(Brightness.light),
@@ -430,7 +430,7 @@ class _InitFailed extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('OpenStrap could not start',
+                Text('OpenWhoop could not start',
                     style: F.t2.copyWith(color: p.ink)),
                 const SizedBox(height: 8),
                 Text(
@@ -640,7 +640,9 @@ class _ShellState extends State<AppMainShell> implements GuideShellLink {
 
   void _openStrength() {
     if (!mounted || _openingStrength || LiveDraft.current == null ||
-        _LiveSessionBar._activityFor(_app!)?.track != Track.sets) return;
+        _LiveSessionBar._activityFor(_app!)?.track != Track.sets) {
+      return;
+    }
     _openingStrength = true;
     unawaited(const _LiveSessionBar()._resume(context, _app)
         .whenComplete(() => _openingStrength = false));

@@ -1028,7 +1028,7 @@ class MoreSettingsView extends StatelessWidget {
                   SetRow(LucideIcons.messageSquareWarning, C.orange,
                       l?.settingsReportIssueRowTitle ?? 'Report an issue',
                       sub: l?.settingsReportIssueRowSub ??
-                          'Sends what you choose to the maintainers, encrypted',
+                          'Share locally',
                       onTap: () => goto(c, const ReportIssueScreen())),
                   // The food log's one outbound call. Named by what it sends,
                   // not by the feature it powers — a scan is the only thing
@@ -1106,7 +1106,7 @@ class MoreSettingsView extends StatelessWidget {
                           'Who this app is not, and whose data it uses',
                       onTap: () => launchUrl(
                           Uri.parse(
-                              'https://openstrap.github.io/edge/notice.html'),
+                              'https://github.com/Tomadm21/openwhoop/blob/main/NOTICE.md'),
                           mode: LaunchMode.externalApplication)),
                 ]),
                 if (devMode)
@@ -2135,7 +2135,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                           if (android) ...[
                             const SizedBox(height: S.x3),
                             SelectableText(
-                              'wtf.openstrap.openstrap_edge.SYNC_COMPLETE',
+                              'de.tomadm.openwhoop.SYNC_COMPLETE',
                               style: F.cap.copyWith(color: p.ink),
                             ),
                             const SizedBox(height: S.x1),
@@ -2170,7 +2170,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                             android
                                 ? (l?.settingsBuzzFromShortcutAndroidBody ??
                                     'Send '
-                                        'wtf.openstrap.openstrap_edge.BUZZ_STRAP '
+                                        'de.tomadm.openwhoop.BUZZ_STRAP '
                                         'with this token as the “token” string '
                                         'extra. Without it any app on the phone '
                                         'could buzz your band.')

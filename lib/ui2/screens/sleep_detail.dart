@@ -1095,7 +1095,7 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
         const SizedBox(height: S.x3),
         if (d.deviceNights.isNotEmpty) ...[
           DeviceFilter(
-            allLabel: 'OpenStrap',
+            allLabel: 'OpenWhoop',
             showWithOne: true,
             options: [
               for (final dn in d.deviceNights)

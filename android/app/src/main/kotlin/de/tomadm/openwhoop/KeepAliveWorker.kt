@@ -1,4 +1,4 @@
-package wtf.openstrap.openstrap_edge
+package de.tomadm.openwhoop
 
 import android.content.Context
 import android.util.Log

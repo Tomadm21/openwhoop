@@ -118,7 +118,7 @@ void main() {
         addTearDown(t.view.reset);
         final fixtures = galleryCases();
         await _show(t, fixtures['community_nudge']!, scale);
-        _whole(t, find.text(de.nudgeDiscordTitle));
+        _whole(t, find.text('GitHub Issues'));
         expect(find.text(de.nudgeDonateTitle), findsNothing);
 
         await _show(t, fixtures['source_row']!, scale);

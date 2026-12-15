@@ -62,14 +62,13 @@ const _mustTravel = {
   'health_import_profile_at', 'health_import_workouts_at',
   'health_workout_import_deleted', 'health_routeless_workout_uuids',
   'phone_steps_healthstore_purged',
-  'whoop_import_deleted_workouts', 'issue_reports_sent',
+  'whoop_import_deleted_workouts',
   'device_alerts.last_charge_event_ts', 'device_alerts.last_charge_wall_sec',
   'device_alerts.charge_shown_day',
   // One concrete member of each dynamic family below.
   'notif_fired:2026-09-21:low_read',
   'notif_osid:health:2026-09-21:low_read', 'notif_osslot:health:0',
   'notif_osnext:health', 'ui.metric_tab.sleep',
-  'nudge.discord.dismissed', 'nudge.discord.last_shown_ms',
   'nudge.telemetry.dismissed',
   'ai.briefing.morning',
   'workout.equipment.bench_press',
@@ -124,8 +123,6 @@ const _dynamicExamples = {
   r'$_kOwner$cat:$slot': 'notif_osslot:health:0',
   r'$_kNext$cat': 'notif_osnext:health',
   r'ui.metric_tab.$metric': 'ui.metric_tab.sleep',
-  r'nudge.${a.name}.dismissed': 'nudge.discord.dismissed',
-  r'nudge.${a.name}.last_shown_ms': 'nudge.discord.last_shown_ms',
 };
 
 // Runtime arguments and aliased constants the literal scanner cannot resolve.
@@ -153,9 +150,6 @@ const _indirectKeys = <String, List<String>>{
     'paired_remote_id', 'paired_serial', 'paired_generation'],
   'lib/ui2/onboarding/pairing.dart:key': [
     'onboard.skipped_pairing', 'onboard.saw_profile_setup'],
-  'lib/ui2/nudges.dart:_lastShownKey(a)': ['nudge.discord.last_shown_ms'],
-  'lib/ui2/nudges.dart:_lastShownKey(_asks.first)': ['nudge.discord.last_shown_ms'],
-  'lib/ui2/nudges.dart:_dismissedKey(a)': ['nudge.discord.dismissed'],
   'lib/health/health_export.dart:kHealthWeightPermAskedPref': [
     'health_weight_perm_asked'],
   'lib/health/health_weight_export.dart:healthWeightExportedKey(id)': [
@@ -213,7 +207,7 @@ void main() {
     }
     expect(indirect, _indirectKeys.keys.toSet(), reason: 'stale indirect-key audit');
     expect(keys, containsAll(['theme_choice', 'backup.cadence', 'coach_model',
-      'local_profile_json', 'consent_chosen', 'nudge.discord.dismissed']),
+      'local_profile_json', 'consent_chosen', 'nudge.telemetry.dismissed']),
         reason: 'scanner positive control');
     expect(keys.difference({..._mustTravel, ..._mustStay}), isEmpty,
         reason: 'new preference needs a policy decision in this test');

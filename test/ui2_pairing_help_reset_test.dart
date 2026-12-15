@@ -118,7 +118,7 @@ void main() {
     Widget card(List<BandEntry> entries, [PairLinkOpener? links]) => _scroll(
         TroubleConnectingCard(entries: entries, openLink: links ?? _Links()));
 
-    testWidgets('always open: title, body, a link per model, and Discord, with no tap',
+    testWidgets('always open: title, body, a link per model, and GitHub Issues, with no tap',
         (t) async {
       await pumpPair(t, card([kWhoopGen4, kWhoopGen5]));
       expect(find.byKey(const ValueKey('trouble-connecting')), findsOneWidget);
@@ -127,9 +127,9 @@ void main() {
           findsOneWidget);
       expect(find.byKey(ValueKey('trouble-link-${kWhoopGen4.id}')), findsOneWidget);
       expect(find.byKey(ValueKey('trouble-link-${kWhoopGen5.id}')), findsOneWidget);
-      expect(find.byKey(const ValueKey('trouble-link-discord')), findsOneWidget);
-      expect(find.text('Ask on Discord'), findsOneWidget);
-      expect(find.text('The OpenStrap community'), findsOneWidget);
+      expect(find.byKey(const ValueKey('trouble-link-issues')), findsOneWidget);
+      expect(find.text('GitHub Issues'), findsOneWidget);
+      expect(find.text('Tomadm21/openwhoop'), findsOneWidget);
       expect(find.byType(Dialog), findsNothing);
     });
 
@@ -139,11 +139,11 @@ void main() {
       expect(find.text(Uri.parse(kWhoopGen5.resetSteps!.officialUrl!).host), findsOneWidget);
     });
 
-    testWidgets('model links come in entry order, Discord last', (t) async {
+    testWidgets('model links come in entry order, GitHub Issues last', (t) async {
       await pumpPair(t, card([kWhoopGen5, kWhoopGen4]));
       double y(String id) => t.getTopLeft(find.byKey(ValueKey('trouble-link-$id'))).dy;
       expect(y(kWhoopGen5.id), lessThan(y(kWhoopGen4.id)));
-      expect(y(kWhoopGen4.id), lessThan(y('discord')));
+      expect(y(kWhoopGen4.id), lessThan(y('issues')));
       await pumpPair(t, card([kWhoopGen4, kWhoopGen5]));
       expect(y(kWhoopGen4.id), lessThan(y(kWhoopGen5.id)));
     });
@@ -165,11 +165,11 @@ void main() {
       expect(links.opened, [kColmi.resetSteps!.officialUrl]);
     });
 
-    testWidgets('the Discord link opens the community link', (t) async {
+    testWidgets('the GitHub Issues link opens the community link', (t) async {
       final links = _Links();
       await pumpPair(t, card([kWhoopGen5], links));
-      await t.tap(find.byKey(const ValueKey('trouble-link-discord')));
-      expect(links.opened, [kDiscordUrl]);
+      await t.tap(find.byKey(const ValueKey('trouble-link-issues')));
+      expect(links.opened, [kIssuesUrl]);
       expect(find.byType(Dialog), findsNothing);
     });
 
@@ -178,13 +178,13 @@ void main() {
       // tap did nothing visible and the user had no way to the page.
       // Control first: an opened link says nothing.
       await pumpPair(t, card([kWhoopGen5], _Links()));
-      await t.tap(find.byKey(const ValueKey('trouble-link-discord')));
+      await t.tap(find.byKey(const ValueKey('trouble-link-issues')));
       await t.pump();
       expect(find.textContaining('Could not open the link'), findsNothing);
       await pumpPair(t, card([kWhoopGen5], _Links(false)));
-      await t.tap(find.byKey(const ValueKey('trouble-link-discord')));
+      await t.tap(find.byKey(const ValueKey('trouble-link-issues')));
       await t.pump();
-      expect(find.text('Could not open the link. The address is $kDiscordUrl'),
+      expect(find.text('Could not open the link. The address is $kIssuesUrl'),
           findsOneWidget);
     });
 
@@ -199,15 +199,15 @@ void main() {
       expect(find.byType(Dialog), findsNothing);
     });
 
-    testWidgets('a device with no official site is left out: Discord only', (t) async {
+    testWidgets('a device with no official site is left out: GitHub Issues only', (t) async {
       await pumpPair(t, card([kBleHrs]));
       expect(find.byKey(ValueKey('trouble-link-${kBleHrs.id}')), findsNothing);
-      expect(find.byKey(const ValueKey('trouble-link-discord')), findsOneWidget);
+      expect(find.byKey(const ValueKey('trouble-link-issues')), findsOneWidget);
     });
 
-    testWidgets('no entries: Discord only', (t) async {
+    testWidgets('no entries: GitHub Issues only', (t) async {
       await pumpPair(t, card(const []));
-      expect(find.text('Ask on Discord'), findsOneWidget);
+      expect(find.text('GitHub Issues'), findsOneWidget);
       expect(find.textContaining('pairing mode'), findsOneWidget); // the body line
     });
 
@@ -217,12 +217,12 @@ void main() {
       UrlLauncherPlatform.instance = fake;
       addTearDown(() => UrlLauncherPlatform.instance = before);
       await pumpPair(t, _scroll(TroubleConnectingCard(entries: [kWhoopGen5])));
-      await t.tap(find.byKey(const ValueKey('trouble-link-discord')));
+      await t.tap(find.byKey(const ValueKey('trouble-link-issues')));
       await t.pump();
       await t.tap(find.byKey(ValueKey('trouble-link-${kWhoopGen5.id}')));
       await t.pump();
       expect(fake.calls, [
-        (kDiscordUrl, PreferredLaunchMode.externalApplication),
+        (kIssuesUrl, PreferredLaunchMode.externalApplication),
         (kWhoopGen5.resetSteps!.officialUrl!, PreferredLaunchMode.externalApplication),
       ]);
     });
@@ -232,7 +232,7 @@ void main() {
           locale: const Locale('de'), textScale: 2, size: const Size(360, 900));
       expect(t.takeException(), isNull);
       expect(find.text('Probleme beim Verbinden?'), findsOneWidget);
-      expect(find.text('Auf Discord fragen'), findsOneWidget);
+      expect(find.text('GitHub Issues'), findsOneWidget);
     });
   });
 
@@ -436,20 +436,20 @@ void main() {
           size: const Size(412, 1400));
       expect(find.byKey(const ValueKey('trouble-connecting')), findsOneWidget);
       expect(find.byKey(ValueKey('trouble-link-${kWhoopGen5.id}')), findsOneWidget);
-      expect(find.byKey(const ValueKey('trouble-link-discord')), findsOneWidget);
+      expect(find.byKey(const ValueKey('trouble-link-issues')), findsOneWidget);
       await t.tap(find.byKey(ValueKey('trouble-link-${kWhoopGen5.id}')));
       expect(links.opened, [kWhoopGen5.resetSteps!.officialUrl]);
-      await t.tap(find.byKey(const ValueKey('trouble-link-discord')));
-      expect(links.opened.last, kDiscordUrl);
+      await t.tap(find.byKey(const ValueKey('trouble-link-issues')));
+      expect(links.opened.last, kIssuesUrl);
       expect(find.byType(Dialog), findsNothing);
     });
 
-    testWidgets('unless the steps already show it: an unverified device’s card is Discord only',
+    testWidgets('unless the steps already show it: an unverified device’s card is GitHub Issues only',
         (t) async {
       await pumpPair(t, view(PairPhase.bondRefused, entry: kColmi), size: const Size(412, 1400));
       expect(find.byKey(const ValueKey('trouble-connecting')), findsOneWidget);
       expect(find.byKey(ValueKey('trouble-link-${kColmi.id}')), findsNothing);
-      expect(find.byKey(const ValueKey('trouble-link-discord')), findsOneWidget);
+      expect(find.byKey(const ValueKey('trouble-link-issues')), findsOneWidget);
       // The maker row in the steps is the one way to the page.
       expect(find.text('Open the maker’s help page'), findsOneWidget);
     });

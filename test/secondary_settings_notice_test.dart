@@ -76,28 +76,10 @@ void main() {
     },
   );
 
-  testWidgets('community requests each start their cooldown only when shown', (
-    t,
-  ) async {
-    SharedPreferences.setMockInitialValues({});
-    await Prefs.ensureLoaded();
-    await Prefs.reload();
+  testWidgets('community link points to OpenWhoop issues', (t) async {
     await t.pumpWidget(_host(const Scaffold(body: CommunityNudge())));
-    await t.pumpAndSettle();
-    final l = lookupAppLocalizations(const Locale('de'));
-    expect(find.text(l.nudgeDiscordTitle), findsOneWidget);
-    expect(find.text(l.nudgeDonateTitle), findsNothing);
-    expect(Prefs.getInt('nudge.donate.last_shown_ms', 0), 0);
-    await t.tap(find.text(l.nudgeDontShowAgain));
-    await t.pumpAndSettle();
-    expect(find.text(l.nudgeDonateTitle), findsNothing);
-    expect(Prefs.getInt('nudge.donate.last_shown_ms', 0), 0);
-    await t.pumpWidget(const SizedBox.shrink());
-    await t.pumpWidget(_host(const Scaffold(body: CommunityNudge())));
-    await t.pumpAndSettle();
-    expect(find.text(l.nudgeDonateTitle), findsOneWidget);
-    expect(Prefs.getInt('nudge.donate.last_shown_ms', 0), greaterThan(0));
-    expect(Prefs.getBool('nudge.discord.dismissed', false), isTrue);
+    expect(find.text('GitHub Issues'), findsOneWidget);
+    expect(kIssuesUrl, 'https://github.com/Tomadm21/openwhoop/issues');
   });
 
   testWidgets('the German diagnostics notice exposes an immediate opt-out', (

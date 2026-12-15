@@ -1,4 +1,4 @@
-# AGENTS.md — OpenStrap `edge`
+# AGENTS.md — OpenWhoop
 
 Reviewer context. This doc drifts from code between edits — check
 `kAlgoVersion` (`lib/compute/derivation_engine.dart`), `schemaVersion`
@@ -24,10 +24,10 @@ discovery lookup, and the OpenRouter sign-in.
 Every network call must have its own paragraph in `PRIVACY.md`; a new one
 lands in the same change as its disclosure.
 
-Three sibling repos, strict separation — push work to the right one:
-- `OpenStrap/protocol` — bytes: GATT, framing, CRC, opcodes, record decode.
-- `OpenStrap/analytics` — metrics: HRV, sleep staging, readiness, strain.
-- `OpenStrap/edge` (**this repo**) — flows, BLE link management, storage, UI.
+Keep the three packages separate. The protocol branch holds an independent Git history and must remain reachable for pinned builds.
+- `Tomadm21/openwhoop @ protocol` — bytes: GATT, framing, CRC, opcodes, record decode.
+- `Tomadm21/analytics` — metrics: HRV, sleep staging, readiness, strain.
+- `Tomadm21/openwhoop` (**this repo**) — flows, BLE link management, storage, UI.
 
 New opcode/record → protocol. New metric → analytics. New screen/flow/table →
 edge. A PR implementing a metric inside `edge/lib/compute` is in the wrong repo

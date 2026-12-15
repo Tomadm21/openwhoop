@@ -32,7 +32,7 @@ typedef NightTile = ({
 /// deliberately have different captions. An optical dip index is never SpO2.
 class NightDashboard {
   /// A WHOOP reading is compared exclusively with earlier WHOOP readings.
-  /// The range is computed by Edge, never attributed to the export.
+  /// The range is computed by OpenWhoop, never attributed to the export.
   static Map<String, UsualRange> importedRanges(
     Map<String, Map<String, double>> history,
     String day,
@@ -346,8 +346,8 @@ Future<Set<NightSignal>?> editNightSignals(
                 if (tiles.any((t) => t.importRange))
                   Text(
                     de
-                        ? 'Edge vergleicht importierte Werte mit mindestens 14 Messungen der vorherigen 28 Tage aus WHOOP.'
-                        : 'Edge compares imported readings with at least 14 WHOOP readings from the preceding 28 days.',
+                        ? 'OpenWhoop vergleicht importierte Werte mit mindestens 14 Messungen der vorherigen 28 Tage aus WHOOP.'
+                        : 'OpenWhoop compares imported readings with at least 14 WHOOP readings from the preceding 28 days.',
                     style: F.cap.copyWith(color: p.ink2),
                   ),
                 const SizedBox(height: S.x3),

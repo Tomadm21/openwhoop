@@ -1,4 +1,4 @@
-package wtf.openstrap.openstrap_edge
+package de.tomadm.openwhoop
 
 import android.provider.DocumentsContract
 import org.junit.Assert.assertFalse

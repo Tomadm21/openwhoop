@@ -139,48 +139,48 @@
         }
       }
     },
-    "Open OpenStrap on your iPhone and sync your band.": {
+    "Open OpenWhoop on your iPhone and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Band am iPhone abgleichen. Dazu OpenStrap öffnen."
+            "value": "Band am iPhone abgleichen. Dazu OpenWhoop öffnen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre OpenStrap en tu iPhone y sincroniza tu banda."
+            "value": "Abre OpenWhoop en tu iPhone y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez OpenStrap sur votre iPhone et synchronisez votre bracelet."
+            "value": "Ouvrez OpenWhoop sur votre iPhone et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपने iPhone पर OpenStrap खोलें और अपना बैंड सिंक करें।"
+            "value": "अपने iPhone पर OpenWhoop खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте OpenStrap на iPhone и синхронизируйте браслет."
+            "value": "Откройте OpenWhoop на iPhone и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด OpenStrap บน iPhone แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด OpenWhoop บน iPhone แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 iPhone 上打开 OpenStrap 并同步你的手环。"
+            "value": "在 iPhone 上打开 OpenWhoop 并同步你的手环。"
           }
         }
       }
@@ -461,48 +461,48 @@
         }
       }
     },
-    "Keep iPhone nearby, turn on Bluetooth, and open OpenStrap.": {
+    "Keep iPhone nearby, turn on Bluetooth, and open OpenWhoop.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone in der Nähe halten, Bluetooth aktivieren und OpenStrap öffnen."
+            "value": "iPhone in der Nähe halten, Bluetooth aktivieren und OpenWhoop öffnen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantén el iPhone cerca, activa Bluetooth y abre OpenStrap."
+            "value": "Mantén el iPhone cerca, activa Bluetooth y abre OpenWhoop."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garde l’iPhone à proximité, active le Bluetooth et ouvre OpenStrap."
+            "value": "Garde l’iPhone à proximité, active le Bluetooth et ouvre OpenWhoop."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone पास रखें, Bluetooth चालू करें और OpenStrap खोलें।"
+            "value": "iPhone पास रखें, Bluetooth चालू करें और OpenWhoop खोलें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Держите iPhone рядом, включите Bluetooth и откройте OpenStrap."
+            "value": "Держите iPhone рядом, включите Bluetooth и откройте OpenWhoop."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "วาง iPhone ไว้ใกล้ๆ เปิด Bluetooth แล้วเปิด OpenStrap"
+            "value": "วาง iPhone ไว้ใกล้ๆ เปิด Bluetooth แล้วเปิด OpenWhoop"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将 iPhone 放在附近，开启蓝牙并打开 OpenStrap。"
+            "value": "将 iPhone 放在附近，开启蓝牙并打开 OpenWhoop。"
           }
         }
       }

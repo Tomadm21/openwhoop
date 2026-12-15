@@ -1106,140 +1106,140 @@
         }
       }
     },
-    "Open OpenStrap and sync your band.": {
+    "Open OpenWhoop and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne OpenStrap und synchronisiere dein Band."
+            "value": "Öffne OpenWhoop und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre OpenStrap y sincroniza tu banda."
+            "value": "Abre OpenWhoop y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez OpenStrap et synchronisez votre bracelet."
+            "value": "Ouvrez OpenWhoop et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap खोलें और अपना बैंड सिंक करें।"
+            "value": "OpenWhoop खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте OpenStrap и синхронизируйте браслет."
+            "value": "Откройте OpenWhoop и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด OpenStrap แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด OpenWhoop แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 OpenStrap 并同步你的手环。"
+            "value": "打开 OpenWhoop 并同步你的手环。"
           }
         }
       }
     },
-    "OpenStrap · HRV not measured": {
+    "OpenWhoop · HRV not measured": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · HRV nicht gemessen"
+            "value": "OpenWhoop · HRV nicht gemessen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · VFC no medida"
+            "value": "OpenWhoop · VFC no medida"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · VFC non mesurée"
+            "value": "OpenWhoop · VFC non mesurée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · HRV नहीं मापा गया"
+            "value": "OpenWhoop · HRV नहीं मापा गया"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · ВСР не измерена"
+            "value": "OpenWhoop · ВСР не измерена"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · ยังไม่ได้วัด HRV"
+            "value": "OpenWhoop · ยังไม่ได้วัด HRV"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · 未测量 HRV"
+            "value": "OpenWhoop · 未测量 HRV"
           }
         }
       }
     },
-    "OpenStrap · no recent data": {
+    "OpenWhoop · no recent data": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · keine aktuellen Daten"
+            "value": "OpenWhoop · keine aktuellen Daten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · sin datos recientes"
+            "value": "OpenWhoop · sin datos recientes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · aucune donnée récente"
+            "value": "OpenWhoop · aucune donnée récente"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · हाल का कोई डेटा नहीं"
+            "value": "OpenWhoop · हाल का कोई डेटा नहीं"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · нет свежих данных"
+            "value": "OpenWhoop · нет свежих данных"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · ไม่มีข้อมูลล่าสุด"
+            "value": "OpenWhoop · ไม่มีข้อมูลล่าสุด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenStrap · 暂无最新数据"
+            "value": "OpenWhoop · 暂无最新数据"
           }
         }
       }

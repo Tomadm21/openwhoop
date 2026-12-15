@@ -1,6 +1,6 @@
 # Eigene Version installieren
 
-Die Download-Links im ursprünglichen README führen zum Originalprojekt. Für diese Version benötigst du den Quellcode, Flutter **3.41.6** und ein eigenes Gerät. Firebase und eine .env-Datei sind für die lokale Nutzung entbehrlich.
+Für diese Version benötigst du den Quellcode, Flutter **3.41.6** und ein eigenes Gerät. Firebase und eine .env-Datei sind für die lokale Nutzung entbehrlich.
 
 ## Vorbereitung
 

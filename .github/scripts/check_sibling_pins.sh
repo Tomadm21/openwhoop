@@ -42,11 +42,21 @@ fi
 
 for pkg in openstrap_protocol openstrap_analytics; do
   case "$pkg" in
-    openstrap_protocol) repo="OpenStrap/protocol"; branch="main" ;;
-    openstrap_analytics) repo="Tomadm21/analytics"; branch="edge-estimates" ;;
+    openstrap_protocol) repo="Tomadm21/openwhoop"; branch="protocol" ;;
+    openstrap_analytics) repo="Tomadm21/analytics"; branch="main" ;;
   esac
 
   block=$(awk -v p="  $pkg:" '$0==p{f=1;next} /^  [a-z_]+:/{f=0} f' pubspec.lock)
+
+  # Both manifests must point at the project-owned copy, even when a
+  # different remote happens to contain the same commit.
+  expected="https://github.com/$repo.git"
+  declared=$(awk -v p="  $pkg:" '$0==p{f=1;next} f && $1=="url:"{print $2;exit} /^  [a-z_]+:/{f=0}' pubspec.yaml | tr -d '"')
+  resolved=$(printf '%s' "$block" | awk '$1=="url:"{print $2;exit}' | tr -d '"')
+  if [ "$declared" != "$expected" ] || [ "$resolved" != "$expected" ]; then
+    echo "::error::$pkg must use $expected in both pubspec.yaml and pubspec.lock."
+    fail=1
+  fi
 
   if printf '%s' "$block" | grep -qE '^\s+source: path'; then
     echo "::error::pubspec.lock resolves $pkg from a local path."

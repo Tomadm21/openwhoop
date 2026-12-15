@@ -54,18 +54,18 @@ cp ios/Config/Signing.xcconfig.example ios/Config/Signing.xcconfig
 Edit `ios/Config/Signing.xcconfig`:
 
 ```text
-APP_BUNDLE_IDENTIFIER = com.yourname.openstrapEdge
-APP_WIDGET_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).OpenStrapWidget
-APP_GROUP_IDENTIFIER = group.com.yourname.openstrap
+APP_BUNDLE_IDENTIFIER = com.yourname.openwhoop
+APP_WIDGET_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).OpenWhoopWidget
+APP_GROUP_IDENTIFIER = group.com.yourname.openwhoop
 APPLE_DEVELOPMENT_TEAM = YOURTEAMID
 ```
 
 Default committed values live in `ios/Config/Signing.defaults.xcconfig`:
 
 ```text
-APP_BUNDLE_IDENTIFIER = com.example.openstrapEdge
-APP_WIDGET_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).OpenStrapWidget
-APP_GROUP_IDENTIFIER = group.com.example.openstrap
+APP_BUNDLE_IDENTIFIER = de.tomadm.openwhoop
+APP_WIDGET_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).OpenWhoopWidget
+APP_GROUP_IDENTIFIER = group.de.tomadm.openwhoop
 APPLE_DEVELOPMENT_TEAM =
 ```
 

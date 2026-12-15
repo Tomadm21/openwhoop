@@ -38,7 +38,7 @@ from datetime import datetime, timezone
 # a revision every week — the churn the fail-closed/no-change guards exist to
 # prevent.
 REPOS = [r.strip() for r in
-         os.environ.get("STAR_HISTORY_REPOS", "OpenStrap/edge").split(",")
+         os.environ.get("STAR_HISTORY_REPOS", "Tomadm21/openwhoop").split(",")
          if r.strip()]
 OUT = "docs/star-history.svg"
 

@@ -47,13 +47,13 @@ def main() -> None:
     date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT00:00:00Z")
 
     source = {
-        "name": "OpenStrap Edge",
+        "name": "OpenWhoop",
         "identifier": f"{bundle_id}.altstore-source",
         "apps": [
             {
-                "name": "OpenStrap Edge",
+                "name": "OpenWhoop",
                 "bundleIdentifier": bundle_id,
-                "developerName": "OpenStrap",
+                "developerName": "Tomadm21",
                 "subtitle": "A health app for your wearables",
                 "localizedDescription": (
                     "Open-source, local-first health app for your wearables. "
@@ -66,7 +66,7 @@ def main() -> None:
                     {
                         "version": version,
                         "date": date,
-                        "localizedDescription": f"OpenStrap Edge {version}. See the GitHub release notes for details.",
+                        "localizedDescription": f"OpenWhoop {version}. See the GitHub release notes for details.",
                         "downloadURL": download_url,
                         "size": size,
                         "minOSVersion": min_os,

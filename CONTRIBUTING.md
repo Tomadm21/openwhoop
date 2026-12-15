@@ -5,13 +5,13 @@ Thanks for looking. This is a small project and PRs genuinely get read.
 ## Which repo does my change go in?
 
 This is the one thing worth getting right before you start, because it decides
-where the code lives. OpenStrap is three packages and the split is strict:
+where the code lives. OpenWhoop is three packages and the split is strict:
 
 | Your change | Repo |
 |---|---|
-| A new record type, opcode, event, or anything about the bytes on the wire | [**protocol**](https://github.com/OpenStrap/protocol) |
-| A new metric, or a change to how an existing number is computed | [**analytics**](https://github.com/OpenStrap/analytics) |
-| Bluetooth reliability, storage, background sync, UI, anything app-shaped | [**edge**](https://github.com/OpenStrap/edge) (here) |
+| A new record type, opcode, event, or anything about the bytes on the wire | [**protocol**](https://github.com/Tomadm21/openwhoop/tree/protocol) |
+| A new metric, or a change to how an existing number is computed | [**analytics**](https://github.com/Tomadm21/analytics) |
+| Bluetooth reliability, storage, background sync, UI, anything app-shaped | [**OpenWhoop**](https://github.com/Tomadm21/openwhoop) (here) |
 
 If you're not sure, open an issue first and ask — it's cheaper than moving code
 between repos afterwards.
@@ -83,11 +83,10 @@ files by ownership. Build steps and how the pieces fit together are in
 ## Running it
 
 ```bash
-git clone https://github.com/OpenStrap/edge.git
-cd edge
-cp .env.example .env
-flutter pub get
-flutter run --dart-define-from-file=.env
+git clone https://github.com/Tomadm21/openwhoop.git
+cd openwhoop
+flutter pub get --enforce-lockfile
+flutter run
 ```
 
 Quit the official WHOOP app before pairing — Bluetooth only lets one app own the
@@ -199,7 +198,7 @@ Open a PR.
 
 If you've worked out a field, an opcode, or an event we don't decode yet, that's
 one of the most valuable things you can contribute. Open an issue in
-[protocol](https://github.com/OpenStrap/protocol/issues) with the raw bytes, what
+[protocol](https://github.com/Tomadm21/openwhoop/issues) with the raw bytes, what
 you think the field is, and how you convinced yourself. A lot of the current
 event table is empirical guesswork by one person — more eyes genuinely helps.
 
@@ -213,7 +212,7 @@ Facts about a protocol are fine. Someone else's source code is not.
 
 ## License
 
-OpenStrap is licensed under AGPL-3.0 (see [LICENSE](LICENSE)). By contributing, you
+OpenWhoop is licensed under AGPL-3.0 (see [LICENSE](LICENSE)). By contributing, you
 agree that your contributions are licensed under the same AGPL-3.0 terms. You keep the
 copyright in your work.
 

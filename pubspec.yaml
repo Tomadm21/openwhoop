@@ -28,9 +28,7 @@ dependencies:
   # glyph the design names.
   lucide_icons_flutter: ^3.1.15
 
-  # Renders the three community brand marks (assets/icons/) as tinted SVG —
-  # GitHub/Discord/Reddit have their own logos, not a Lucide glyph standing
-  # in for them. Nowhere else: every other icon in the app is still Lucide.
+  # GitHub mark on the project link.
   flutter_svg: ^2.0.10+1
 
   # Local pure-Dart packages — the protocol byte codecs and the metric/analytics
@@ -44,12 +42,11 @@ dependencies:
   # 0.9.13/0.9.14 with no edge change and shipped the main-thread staging ANRs).
   # Bump these SHAs deliberately, as part of a reviewed edge change. Local dev
   # still builds against ../analytics and ../protocol via pubspec_overrides.yaml.
-  # NOTE: this is the multiband branch, so protocol is pinned at the gen5 work
-  # rather than plain `main`. Prefer merge commits on `main` over PR-branch
-  # heads where possible — a deleted branch can orphan a PR-branch SHA.
+  # The independent protocol history lives on this repository's protocol
+  # branch. Keep its commit reachable and use the exact SHA below.
   openstrap_protocol:
     git:
-      url: https://github.com/OpenStrap/protocol.git
+      url: https://github.com/Tomadm21/openwhoop.git
       # protocol PR #27 head. main deliberately stays on a pre-gen5 SHA so the
       # multiband surface doesn't ride in as a side effect of unrelated work —
       # that is the right call THERE. This is the branch that wants it.

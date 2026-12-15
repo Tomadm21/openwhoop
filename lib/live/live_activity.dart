@@ -32,7 +32,9 @@ class LiveActivity {
   static Future<bool> _handle(MethodCall call) async {
     final args = call.arguments;
     if (call.method != 'strengthAction' || args is! Map ||
-        _token == null || args['token'] != _token) return false;
+        _token == null || args['token'] != _token) {
+      return false;
+    }
     final action = args['action'];
     if (action == 'edit' && _action == null && resumeStrength != null) {
       resumeStrength!();

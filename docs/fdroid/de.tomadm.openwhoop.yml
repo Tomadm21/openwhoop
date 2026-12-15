@@ -1,4 +1,4 @@
-# fdroiddata recipe draft. Copy to metadata/wtf.openstrap.openstrap_edge.yml in
+# fdroiddata recipe draft. Copy to metadata/de.tomadm.openwhoop.yml in
 # https://gitlab.com/fdroid/fdroiddata when opening the inclusion MR.
 #
 # prebuild swaps the two google-backed seams for their floss stand-ins in
@@ -9,13 +9,13 @@
 Categories:
   - Sports & Health
 License: AGPL-3.0-only
-SourceCode: https://github.com/OpenStrap/edge
-IssueTracker: https://github.com/OpenStrap/edge/issues
+SourceCode: https://github.com/Tomadm21/openwhoop
+IssueTracker: https://github.com/Tomadm21/openwhoop/issues
 
-AutoName: OpenStrap
+AutoName: OpenWhoop
 
 RepoType: git
-Repo: https://github.com/OpenStrap/edge.git
+Repo: https://github.com/Tomadm21/openwhoop.git
 
 Builds:
   - versionName: 0.10.0

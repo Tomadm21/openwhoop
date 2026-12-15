@@ -333,16 +333,16 @@ enum SW {
       case .accessoryRectangular:
         VStack(alignment: .leading, spacing: 2) {
           status.font(.caption.bold()).widgetAccentable()
-          Text("Open OpenStrap and sync your band.")
+          Text("Open OpenWhoop and sync your band.")
             .font(.caption).foregroundStyle(.secondary).lineLimit(2)
         }
       case .accessoryInline:
-        if hasSnapshot { Text("OpenStrap · no recent data") } else { status }
+        if hasSnapshot { Text("OpenWhoop · no recent data") } else { status }
       default:
         let compact = family == .systemSmall && typeSize.isAccessibilitySize && !hasSnapshot
         let title = (compact ? Text("No data") : status)
           .font(.subheadline.weight(.semibold)).foregroundStyle(p.ink)
-        let hint = Text("Open OpenStrap and sync your band.")
+        let hint = Text("Open OpenWhoop and sync your band.")
         ViewThatFits(in: .vertical) {
           VStack(spacing: 4) {
             Image(systemName: hasSnapshot ? "clock" : "bolt.heart").foregroundStyle(p.ink3)
