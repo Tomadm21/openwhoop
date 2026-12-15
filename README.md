@@ -4,7 +4,7 @@
 
 [Get started](#get-started) · [Deutsch](README.de.md) · [Device compatibility](#whoop-firmware-compatibility) · [Privacy](PRIVACY.md) · [Contribute](#help-improve-openwhoop)
 
-![OpenWhoop showing the daily dashboard and sleep stages](docs/brand/openwhoop.png)
+![OpenWhoop showing the Today and Day strain screens with demo data](docs/brand/openwhoop.png)
 
 > [!IMPORTANT]
 > **Check your firmware before pairing.** Users report missing history or live readings on some WHOOP 5.0 and MG bands running 50.43.1.0 or 50.43.2.0. The official app can install updates automatically. [Read the evidence and limitations](#whoop-firmware-compatibility).
@@ -16,7 +16,7 @@
 - **Record a workout.** Follow heart-rate zones, log sets or record an outdoor route and export it as GPX.
 - **Keep control of your data.** Core tracking works without an OpenWhoop account. Export a backup or use optional integrations described in the [privacy policy](PRIVACY.md).
 
-OpenWhoop is maintained by [Tomadm21](https://github.com/Tomadm21) and builds on [OpenStrap Edge](https://github.com/OpenStrap/edge). This version focuses on German localization, strength planning and local coaching. The screenshots illustrate the interface. Details vary by version and device.
+OpenWhoop is maintained by [Tomadm21](https://github.com/Tomadm21) and builds on [OpenStrap Edge](https://github.com/OpenStrap/edge). This version focuses on German localization, strength planning and local coaching. The preview shows actual Flutter screens rendered with demo data.
 
 ## Get started
 

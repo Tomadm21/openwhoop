@@ -737,7 +737,7 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   # The icon's own plate, so the ring the mask leaves around the artwork is the
   # same colour as the artwork's edge rather than the old cream.
-  adaptive_icon_background: "#08151F"
+  adaptive_icon_background: "#0E0E0E"
   adaptive_icon_foreground: "assets/launcher/icon_adaptive.png"
 
 flutter:

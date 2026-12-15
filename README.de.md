@@ -4,7 +4,7 @@
 
 [Installation](guides/MEIN_IPHONE.md) · [English](README.md) · [Datenschutz](PRIVACY.md) · [Mitmachen](CONTRIBUTING.md)
 
-![OpenWhoop mit Tagesübersicht und Schlafphasen](docs/brand/openwhoop.png)
+![OpenWhoop mit Tagesübersicht und Belastungsverlauf anhand von Demodaten](docs/brand/openwhoop.png)
 
 > [!IMPORTANT]
 > **Prüfe vor dem Koppeln die Firmware.** Bei WHOOP 5.0 und MG mit 50.43.1.0 oder 50.43.2.0 wurden fehlende Verlaufsdaten oder Live-Messungen gemeldet. Die offizielle App kann Updates automatisch installieren. [Details zu den betroffenen Versionen](README.md#whoop-firmware-compatibility)

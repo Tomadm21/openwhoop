@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const sharp = require('sharp');
 const source = fs.readFileSync('docs/brand/openwhoop.svg', 'utf8');
-const mono = source.replaceAll(/#[a-f0-9]{6}/g, color => color === '#08151f' ? '#000000' : '#ffffff');
+const mono = source.replaceAll(/#[a-f0-9]{6}/g, color => color === '#0e0e0e' ? '#000000' : '#ffffff');
 const adaptive = source.replace(/<rect[^>]+\/>/, '')
   .replace('<g fill=', '<g transform="translate(128 128) scale(.666667) translate(-128 -128)"><g fill=')
   .replace('</svg>', '</g></svg>');
