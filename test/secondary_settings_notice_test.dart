@@ -76,10 +76,10 @@ void main() {
     },
   );
 
-  testWidgets('community link points to OpenWhoop issues', (t) async {
+  testWidgets('community link points to Taktlio issues', (t) async {
     await t.pumpWidget(_host(const Scaffold(body: CommunityNudge())));
     expect(find.text('GitHub Issues'), findsOneWidget);
-    expect(kIssuesUrl, 'https://github.com/Tomadm21/openwhoop/issues');
+    expect(kIssuesUrl, 'https://github.com/Tomadm21/taktlio/issues');
   });
 
   testWidgets('the German diagnostics notice exposes an immediate opt-out', (

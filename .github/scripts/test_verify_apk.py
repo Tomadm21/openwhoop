@@ -24,7 +24,7 @@ class VerifyApkTest(unittest.TestCase):
         self.aapt2.chmod(0o755)
         self.badging()
 
-    def badging(self, code="79", package="de.tomadm.openwhoop"):
+    def badging(self, code="79", package="de.tomadm.taktlio"):
         (self.root / "badging").write_text(
             f"package: name='{package}' versionCode='{code}' versionName='1.2.3'\n")
 

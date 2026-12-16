@@ -239,7 +239,7 @@ void main() {
 
     test('native empty request completes before Health Connect availability', () {
       final source = File(
-        'android/app/src/main/kotlin/de/tomadm/openwhoop/HealthConnectHeartRateWriter.kt',
+        'android/app/src/main/kotlin/de/tomadm/taktlio/HealthConnectHeartRateWriter.kt',
       ).readAsStringSync();
       final replace = source.substring(
         source.indexOf('private suspend fun replace'),

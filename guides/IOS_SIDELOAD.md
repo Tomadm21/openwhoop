@@ -4,10 +4,10 @@ The preview is an **unsigned IPA**. You sign it for your device using a Mac or W
 
 ## Download
 
-1. Sign in to GitHub and open [iPhone preview builds](https://github.com/Tomadm21/openwhoop/actions/workflows/iphone.yml?query=branch%3Amain+is%3Asuccess).
-2. Open a successful run on `main`. Under **Artifacts**, download the `OpenWhoop-…-unsigned` ZIP. If the artifact has expired, use a newer successful run or build from source.
+1. Sign in to GitHub and open [iPhone preview builds](https://github.com/Tomadm21/taktlio/actions/workflows/iphone.yml?query=branch%3Amain+is%3Asuccess).
+2. Open a successful run on `main`. Under **Artifacts**, download the `Taktlio-…-unsigned` ZIP. If the artifact has expired, use a newer successful run or build from source.
 3. Extract the ZIP. It contains the IPA and its SHA-256 checksum. On macOS, run `shasum -a 256 -c *.sha256` in the extracted folder.
-4. Back up any existing OpenWhoop data. Use the same Apple account, signing tool and app identifier when updating. Keep your existing installation until you have verified your backup.
+4. Back up any existing Taktlio data. Use the same Apple account, signing tool and app identifier when updating. Keep your existing installation until you have verified your backup.
 
 Use a USB cable and your Apple account for the signing step. Keep account credentials private.
 

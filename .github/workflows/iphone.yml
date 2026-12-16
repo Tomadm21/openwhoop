@@ -38,16 +38,20 @@ jobs:
           version=$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")
           build=$(plutil -extract CFBundleVersion raw "$app/Info.plist")
           grep -Fx "version: $version+$build" pubspec.yaml
+          test "$(plutil -extract CFBundleDisplayName raw "$app/Info.plist")" = Taktlio
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = de.tomadm.taktlio
           test -s "$app/Assets.car"
           test -s "$app/Runner"
           # A personal re-sign changes the phone ID referenced by the Watch app.
           mkdir Payload
           mv "$app" Payload/Runner.app
           rm -rf Payload/Runner.app/Watch
-          name="OpenWhoop-$version-$build-unsigned"
+          name="Taktlio-$version-$build-unsigned"
           zip -qry "$name.ipa" Payload
           unzip -tq "$name.ipa"
           shasum -a 256 "$name.ipa" | tee "$name.sha256" >> "$GITHUB_STEP_SUMMARY"
+          echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA" > SOURCE.txt
+          echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/archive/$GITHUB_SHA.zip" >> SOURCE.txt
           echo "name=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -55,5 +59,9 @@ jobs:
           path: |
             ${{ steps.package.outputs.name }}.ipa
             ${{ steps.package.outputs.name }}.sha256
+            SOURCE.txt
+            LICENSE
+            NOTICE
+            NOTICE.md
           if-no-files-found: error
           compression-level: 0

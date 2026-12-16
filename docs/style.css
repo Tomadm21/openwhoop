@@ -1,4 +1,4 @@
-/* OpenWhoop documentation — minimal, no build step, no framework.
+/* Taktlio documentation — minimal, no build step, no framework.
    Shared by index.html / privacy.html / terms.html / notice.html. */
 
 @font-face {
@@ -82,7 +82,7 @@ header.site {
   content: "";
   width: 36px;
   height: 36px;
-  background: url("brand/openwhoop.svg") center / cover;
+  background: url("brand/taktlio.svg") center / cover;
   border-radius: 10px;
 }
 .brand {

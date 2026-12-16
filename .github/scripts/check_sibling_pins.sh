@@ -42,7 +42,7 @@ fi
 
 for pkg in openstrap_protocol openstrap_analytics; do
   case "$pkg" in
-    openstrap_protocol) repo="Tomadm21/openwhoop"; branch="protocol" ;;
+    openstrap_protocol) repo="Tomadm21/taktlio"; branch="protocol" ;;
     openstrap_analytics) repo="Tomadm21/analytics"; branch="main" ;;
   esac
 

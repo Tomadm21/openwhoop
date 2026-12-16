@@ -153,7 +153,7 @@ class _DataScreenState extends State<DataScreen> {
           : (l?.dataNothingToExportYet ?? 'Nothing to export yet.', false);
     }
     await Share.shareXFiles([for (final p in res.paths) XFile(p)],
-        subject: 'OpenWhoop export', sharePositionOrigin: origin);
+        subject: 'Taktlio export', sharePositionOrigin: origin);
     final n = res.paths.length;
     final failed = res.hasFailures
         ? ' ${l?.dataSetsFailed(res.failed.length, res.failed.join(', ')) ?? '${res.failed.length} set(s) failed: ${res.failed.join(', ')}.'}'
@@ -198,7 +198,7 @@ class _DataScreenState extends State<DataScreen> {
       return (l?.dataNothingToExportYet ?? 'Nothing to export yet.', false);
     }
     await Share.shareXFiles([XFile(path)],
-        subject: 'OpenWhoop heart rate', sharePositionOrigin: origin);
+        subject: 'Taktlio heart rate', sharePositionOrigin: origin);
     return (l?.dataFilesShared(1) ?? '1 file shared.', false);
   }
 
@@ -208,7 +208,7 @@ class _DataScreenState extends State<DataScreen> {
     // VACUUM INTO — a transactionally consistent snapshot, not a file copy.
     final path = await _manualExportCopy();
     await Share.shareXFiles([XFile(path)],
-        subject: 'OpenWhoop database', sharePositionOrigin: origin);
+        subject: 'Taktlio database', sharePositionOrigin: origin);
     return (
       l?.dataDatabaseShared ?? 'Database shared. It is the complete copy.',
       false
@@ -255,7 +255,7 @@ class _DataScreenState extends State<DataScreen> {
       } catch (_) {}
     }
     await Share.shareXFiles([XFile(dest)],
-        subject: 'OpenWhoop encrypted backup', sharePositionOrigin: origin);
+        subject: 'Taktlio encrypted backup', sharePositionOrigin: origin);
     return (
       l?.dataEncryptedBackupShared ??
           'Encrypted backup shared. Without that passphrase nobody can open it — '

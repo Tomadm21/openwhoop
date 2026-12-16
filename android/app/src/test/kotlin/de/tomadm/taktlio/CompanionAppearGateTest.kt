@@ -1,4 +1,4 @@
-package de.tomadm.openwhoop
+package de.tomadm.taktlio
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

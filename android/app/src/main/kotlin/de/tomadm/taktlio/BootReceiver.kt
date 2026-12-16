@@ -1,4 +1,4 @@
-package de.tomadm.openwhoop
+package de.tomadm.taktlio
 
 import android.content.BroadcastReceiver
 import android.content.Context

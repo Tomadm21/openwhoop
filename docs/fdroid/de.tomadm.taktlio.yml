@@ -1,4 +1,4 @@
-# fdroiddata recipe draft. Copy to metadata/de.tomadm.openwhoop.yml in
+# fdroiddata recipe draft. Copy to metadata/de.tomadm.taktlio.yml in
 # https://gitlab.com/fdroid/fdroiddata when opening the inclusion MR.
 #
 # prebuild swaps the two google-backed seams for their floss stand-ins in
@@ -9,13 +9,13 @@
 Categories:
   - Sports & Health
 License: AGPL-3.0-only
-SourceCode: https://github.com/Tomadm21/openwhoop
-IssueTracker: https://github.com/Tomadm21/openwhoop/issues
+SourceCode: https://github.com/Tomadm21/taktlio
+IssueTracker: https://github.com/Tomadm21/taktlio/issues
 
-AutoName: OpenWhoop
+AutoName: Taktlio
 
 RepoType: git
-Repo: https://github.com/Tomadm21/openwhoop.git
+Repo: https://github.com/Tomadm21/taktlio.git
 
 Builds:
   - versionName: 0.10.0

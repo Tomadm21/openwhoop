@@ -972,7 +972,7 @@ packages:
       path: "."
       ref: c0341bc3444388b3c0a489c54cc50e617ebd467c
       resolved-ref: c0341bc3444388b3c0a489c54cc50e617ebd467c
-      url: "https://github.com/Tomadm21/openwhoop.git"
+      url: "https://github.com/Tomadm21/taktlio.git"
     source: git
     version: "1.0.0"
   ota_update:

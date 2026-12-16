@@ -1,6 +1,6 @@
 # iOS Installation
 
-This guide covers the iOS setup needed to build and run OpenWhoop from a public
+This guide covers the iOS setup needed to build and run Taktlio from a public
 checkout. The project uses widgets, Live Activities, and an App Group, so every
 developer needs Apple identifiers that belong to their own Apple Developer
 account.
@@ -46,18 +46,18 @@ cp -n ios/Config/Signing.xcconfig.example ios/Config/Signing.xcconfig
 Edit `ios/Config/Signing.xcconfig`:
 
 ```text
-APP_BUNDLE_IDENTIFIER = com.yourname.openwhoop
-APP_WIDGET_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).OpenWhoopWidget
-APP_GROUP_IDENTIFIER = group.com.yourname.openwhoop
+APP_BUNDLE_IDENTIFIER = com.yourname.taktlio
+APP_WIDGET_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).TaktlioWidget
+APP_GROUP_IDENTIFIER = group.com.yourname.taktlio
 APPLE_DEVELOPMENT_TEAM = YOURTEAMID
 ```
 
 Default committed values live in `ios/Config/Signing.defaults.xcconfig`:
 
 ```text
-APP_BUNDLE_IDENTIFIER = de.tomadm.openwhoop
-APP_WIDGET_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).OpenWhoopWidget
-APP_GROUP_IDENTIFIER = group.de.tomadm.openwhoop
+APP_BUNDLE_IDENTIFIER = de.tomadm.taktlio
+APP_WIDGET_BUNDLE_IDENTIFIER = $(APP_BUNDLE_IDENTIFIER).TaktlioWidget
+APP_GROUP_IDENTIFIER = group.de.tomadm.taktlio
 APPLE_DEVELOPMENT_TEAM =
 ```
 

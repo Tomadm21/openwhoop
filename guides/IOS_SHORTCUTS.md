@@ -2,13 +2,13 @@
 
 ## Sync Data
 
-On iOS 16 and later, add **OpenWhoop → Sync Data** to a shortcut. Pair your band in OpenWhoop and allow Bluetooth first. The action syncs the band without opening the app.
+On iOS 16 and later, add **Taktlio → Sync Data** to a shortcut. Pair your band in Taktlio and allow Bluetooth first. The action syncs the band without opening the app.
 
 **Ignore Connectivity Errors** (off by default): when Bluetooth is off or the band is out of range, the action returns a `Skipped:` result instead of an error. Pairing, permission and other errors are still reported.
 
 For a personal automation, pick a Time of Day trigger and **Run Immediately**. Several triggers a day give several chances to sync; none of them guarantee the band is in range.
 
-The action has about 25 seconds, including app startup. A large backlog can need more than one run, or open OpenWhoop to catch up.
+The action has about 25 seconds, including app startup. A large backlog can need more than one run, or open Taktlio to catch up.
 
 ### Results
 
@@ -19,11 +19,11 @@ The action has about 25 seconds, including app startup. A large backlog can need
 
 ## Sync Data (Long Running)
 
-On iOS 27, builds made with Xcode 27 also expose **Sync Data (Long Running)**. Same sync and **Ignore Connectivity Errors** option as Sync Data, but iOS gives it extended background time. OpenWhoop caps it at ten minutes including startup; iOS may stop it sooner. Cancelling or timing out keeps everything already saved.
+On iOS 27, builds made with Xcode 27 also expose **Sync Data (Long Running)**. Same sync and **Ignore Connectivity Errors** option as Sync Data, but iOS gives it extended background time. Taktlio caps it at ten minutes including startup; iOS may stop it sooner. Cancelling or timing out keeps everything already saved.
 
 iOS shows its own progress Live Activity with a stop button. Progress counts saved batches and stays indeterminate, since the band doesn't report a total up front.
 
-## Open OpenWhoop and Sync
+## Open Taktlio and Sync
 
 Brings the app forward and runs the same sync. Use it interactively, not from locked-phone automations.
 
@@ -35,8 +35,8 @@ cd ios
 xcodebuild -workspace Runner.xcworkspace -scheme Runner \
   -destination "id=$SIMULATOR_ID" -only-testing:RunnerTests \
   BUILD_DIR="$PWD/../build/ios" CODE_SIGNING_ALLOWED=NO \
-  APP_BUNDLE_IDENTIFIER=de.tomadm.openwhoop.shortcuttests \
-  APP_GROUP_IDENTIFIER=group.de.tomadm.openwhoop.shortcuttests test
+  APP_BUNDLE_IDENTIFIER=de.tomadm.taktlio.shortcuttests \
+  APP_GROUP_IDENTIFIER=group.de.tomadm.taktlio.shortcuttests test
 ```
 
 The `ShortcutIntents` scheme runs the system-invocation tests. It needs Xcode 27, an iOS 27 simulator, and a development-signed build.

@@ -1505,7 +1505,7 @@ class _CoachSetupState extends State<CoachSetup> with WidgetsBindingObserver {
       const SizedBox(height: S.x2),
       Text(
         uiText(c,
-            'Complete eligible AI requests in this app with usage included in your ChatGPT plan or credits balance. OpenWhoop never charges for this.'),
+            'Complete eligible AI requests in this app with usage included in your ChatGPT plan or credits balance. Taktlio never charges for this.'),
         style: F.cap.copyWith(color: p.ink3, height: 1.5),
       ),
       const SizedBox(height: S.x4),

@@ -1,9 +1,9 @@
-# OpenWhoop installieren
+# Taktlio installieren
 
 ## iPhone-Vorschau
 
-1. Melde dich auf einem Mac oder Windows-PC bei GitHub an. Öffne die [erfolgreichen iPhone-Builds](https://github.com/Tomadm21/openwhoop/actions/workflows/iphone.yml?query=branch%3Amain+is%3Asuccess) und wähle den neuesten Lauf auf `main` mit verfügbarem Download.
-2. Lade unter **Artifacts** das ZIP `OpenWhoop-…-unsigned` herunter. Entpacke die IPA und die SHA-256-Prüfsumme.
+1. Melde dich auf einem Mac oder Windows-PC bei GitHub an. Öffne die [erfolgreichen iPhone-Builds](https://github.com/Tomadm21/taktlio/actions/workflows/iphone.yml?query=branch%3Amain+is%3Asuccess) und wähle den neuesten Lauf auf `main` mit verfügbarem Download.
+2. Lade unter **Artifacts** das ZIP `Taktlio-…-unsigned` herunter. Entpacke die IPA und die SHA-256-Prüfsumme.
 3. Sichere vorhandene Daten vor dem Update. Behalte deine bisherige Installation. Verwende möglichst dasselbe Apple-Konto, dieselbe App-ID und dasselbe Signierwerkzeug wie zuvor.
 4. Verbinde das iPhone und signiere die IPA mit [Sideloadly oder AltStore](IOS_SIDELOAD.md). Die Vorschau enthält keine Watch-App. Für die Watch und die gemeinsame Datennutzung mit Widgets verwende Xcode.
 
@@ -16,8 +16,8 @@ Für diese Version benötigst du den Quellcode, Flutter **3.41.6** und ein eigen
 Installiere [Flutter 3.41.6](https://docs.flutter.dev/install/archive) und füge dessen bin-Verzeichnis zum PATH hinzu.
 
 ```sh
-git clone https://github.com/Tomadm21/openwhoop.git
-cd openwhoop
+git clone https://github.com/Tomadm21/taktlio.git
+cd taktlio
 flutter doctor
 flutter pub get --enforce-lockfile
 flutter devices

@@ -76,7 +76,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
       await pruneSharedReports(r.zip.parent, current: r.zip);
       _setStep(l.reportStageSharing);
       await Share.shareXFiles([XFile(r.zip.path)],
-          subject: 'OpenWhoop issue report', sharePositionOrigin: origin);
+          subject: 'Taktlio issue report', sharePositionOrigin: origin);
     } catch (_) {
       if (mounted) setState(() => _saveFailed = true);
     } finally {

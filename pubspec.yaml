@@ -6,7 +6,7 @@ publish_to: 'none'
 # Watch App" targets in ios/Runner.xcodeproj/project.pbxproj — they aren't wired
 # to FLUTTER_BUILD_NAME/FLUTTER_BUILD_NUMBER. See guides/IOS_INSTALLATION.md
 # "Version Numbers".
-version: 0.13.0+109
+version: 0.13.0+110
 
 environment:
   sdk: ^3.11.4
@@ -46,7 +46,7 @@ dependencies:
   # branch. Keep its commit reachable and use the exact SHA below.
   openstrap_protocol:
     git:
-      url: https://github.com/Tomadm21/openwhoop.git
+      url: https://github.com/Tomadm21/taktlio.git
       # protocol PR #27 head. main deliberately stays on a pre-gen5 SHA so the
       # multiband surface doesn't ride in as a side effect of unrelated work —
       # that is the right call THERE. This is the branch that wants it.

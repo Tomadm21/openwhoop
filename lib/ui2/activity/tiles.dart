@@ -99,7 +99,7 @@ const _maxZoom = 17;
 /// The policy's first requirement. A generic Dart user-agent is the one thing
 /// guaranteed to get an app blocked.
 const _userAgent =
-    'OpenWhoop/1.0 (+https://github.com/Tomadm21/openwhoop; local-first '
+    'Taktlio/1.0 (+https://github.com/Tomadm21/taktlio; local-first '
     'health app; one map per shared activity card)';
 
 /// A stitched basemap, and the route already projected onto it.

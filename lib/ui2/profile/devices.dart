@@ -1437,7 +1437,7 @@ Future<void> showRestartRequiredSheet(BuildContext c) async {
         child: Text(
           uiText(
             c,
-            'iOS shows the pairing sheet only before the app has used Bluetooth. Close OpenWhoop completely, then reopen it to see the sheet.',
+            'iOS shows the pairing sheet only before the app has used Bluetooth. Close Taktlio completely, then reopen it to see the sheet.',
           ),
           style: F.body.copyWith(color: p.ink),
         ),

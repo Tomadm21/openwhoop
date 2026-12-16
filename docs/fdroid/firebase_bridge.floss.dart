@@ -1,5 +1,5 @@
 // F-Droid stand-in for lib/telemetry/firebase_bridge.dart: same API, no firebase.
-// Copied over the real one by de.tomadm.openwhoop.yml.
+// Copied over the real one by de.tomadm.taktlio.yml.
 
 import 'package:flutter/foundation.dart';
 

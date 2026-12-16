@@ -64,7 +64,7 @@ import FoundationModels
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
-  private func registerEngine(_ registry: FlutterPluginRegistry) {
+  @MainActor private func registerEngine(_ registry: FlutterPluginRegistry) {
     GeneratedPluginRegistrant.register(with: registry)
     // Live Activity MethodChannel (start/update/end the workout activity).
     // LiveActivityBridge lives in LiveActivityBridge.swift (Runner target).

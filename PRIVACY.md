@@ -1,12 +1,12 @@
-# Privacy Policy — OpenWhoop
+# Privacy Policy — Taktlio
 
-_Last updated: December 15, 2026_
+_Last updated: December 16, 2026_
 
-OpenWhoop ("the App") is an independent, open-source project. It is not affiliated
+Taktlio ("the App") is an independent, open-source project. It is not affiliated
 with, sponsored by, or endorsed by WHOOP, Inc.
 
 **How the App is distributed**
-OpenWhoop is available as [source code](https://github.com/Tomadm21/openwhoop).
+Taktlio is available as [source code](https://github.com/Tomadm21/taktlio).
 
 **We do not collect your health data**
 Your health information is processed and stored entirely on your device. We do
@@ -27,7 +27,7 @@ uploaded from that moment. The App will then tell you the date of the last
 upload that did happen, because switching a thing off does not un-send what was
 already sent.
 
-Edge is open source, and this feature sits behind a compile-time flag
+Taktlio is open source, and this feature sits behind a compile-time flag
 (`kHealthDataContributionEnabled`, see `lib/telemetry/health_uploader.dart`).
 An independent developer can enable it in their *own*, separately-built copy
 pointed at a backend of their own choosing. That is their software and their
@@ -52,7 +52,7 @@ Settings › Privacy › "Report an issue" builds an **unencrypted ZIP** locally
 The archive includes your description, device and app details, install ID,
 paired sensors, recent logs and any screenshot you add. The last 14 days of
 health data with daily scores and settings or the entire database can be
-included explicitly. Both switches start off. OpenWhoop does not upload this
+included explicitly. Both switches start off. Taktlio does not upload this
 file. The system share sheet lets you select a destination, which may upload
 or retain it. Never attach the archive to a public issue.
 
@@ -69,11 +69,11 @@ and request time to that server. These builds include a switch under Privacy.
 
 **Optional WHOOP screenshot entry on iOS**
 
-When you tap “Read WHOOP screenshot”, the iOS photo picker gives Edge access to the single image you select. Apple Vision reads text and its position on the device. Edge does not request access to the whole library, upload the image, or retain the image or raw recognition output. Check that the selected day or workout matches the screenshot. Recognized values are editable suggestions. Saving the form records only the confirmed values in the same journal, stress log or workout as manual entry. The normal backup settings for those records apply.
+When you tap “Read WHOOP screenshot”, the iOS photo picker gives Taktlio access to the single image you select. Apple Vision reads text and its position on the device. Taktlio does not request access to the whole library, upload the image, or retain the image or raw recognition output. Check that the selected day or workout matches the screenshot. Recognized values are editable suggestions. Saving the form records only the confirmed values in the same journal, stress log or workout as manual entry. The normal backup settings for those records apply.
 
 **Optional food camera and keyboard dictation on iOS**
 
-When you choose the food camera, the app requests camera access. Apple Vision processes the picture in memory on your iPhone. The app shows possible food names and packaging text for review. It does not save or upload the picture or any unused suggestions. The form can receive your selected text and a portion you confirm. On a plate photo, you can count pieces or mark two areas of the same food and enter the known weight of one portion. Edge estimates the other weight by area only after you confirm comparable thickness and perspective. The image, outlines and reference weight stay in memory. The diary stores the accepted quantity and marks area estimates. When you review amounts written in the text, the app can match foods and units to your own local recipes and foods. You confirm the portions before the app saves them. The app does not infer nutrients from the image. Keyboard dictation follows your keyboard and iOS settings. The app receives the entered text and has no access to the audio.
+When you choose the food camera, the app requests camera access. Apple Vision processes the picture in memory on your iPhone. The app shows possible food names and packaging text for review. It does not save or upload the picture or any unused suggestions. The form can receive your selected text and a portion you confirm. On a plate photo, you can count pieces or mark two areas of the same food and enter the known weight of one portion. Taktlio estimates the other weight by area only after you confirm comparable thickness and perspective. The image, outlines and reference weight stay in memory. The diary stores the accepted quantity and marks area estimates. When you review amounts written in the text, the app can match foods and units to your own local recipes and foods. You confirm the portions before the app saves them. The app does not infer nutrients from the image. Keyboard dictation follows your keyboard and iOS settings. The app receives the entered text and has no access to the audio.
 
 **Barcode lookup for food logging**
 The food log can read a barcode with the camera and fill in the nutrition
@@ -232,7 +232,7 @@ configure:
 
 - **WHOOP account** — only when you tap the account link, the system browser
   opens https://app.whoop.com/. WHOOP receives the browser request, including
-  your IP address and any cookies for its site. Edge never sees your credentials.
+  your IP address and any cookies for its site. Taktlio never sees your credentials.
 - **WHOOP export instructions** — tapping the help link opens
   https://support.whoop.com/s/article/How-to-Export-Your-Data?language=en_US
   in your browser. The browser sends the usual request information to WHOOP.
@@ -294,4 +294,4 @@ We may update this policy; material changes will be reflected here with an
 updated date.
 
 **Contact**
-For general questions, use [GitHub Issues](https://github.com/Tomadm21/openwhoop/issues). Do not post personal data.
+For general questions, use [GitHub Issues](https://github.com/Tomadm21/taktlio/issues). Do not post personal data.

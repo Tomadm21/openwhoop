@@ -40,7 +40,7 @@ final class WatchBridge: NSObject, WCSessionDelegate {
     Bundle.main.object(forInfoDictionaryKey: "OpenStrapAppGroupIdentifier") as? String
       // Same fallback as AppGroup.swift and WidgetService.fallbackAppGroupId —
       // see the note there.
-      ?? "group.de.tomadm.openwhoop"
+      ?? "group.de.tomadm.taktlio"
   }
 
   /// Activate the WCSession. Safe to call once at launch; no-op if unsupported

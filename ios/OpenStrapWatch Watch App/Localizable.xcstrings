@@ -139,48 +139,48 @@
         }
       }
     },
-    "Open OpenWhoop on your iPhone and sync your band.": {
+    "Open Taktlio on your iPhone and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Band am iPhone abgleichen. Dazu OpenWhoop öffnen."
+            "value": "Band am iPhone abgleichen. Dazu Taktlio öffnen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre OpenWhoop en tu iPhone y sincroniza tu banda."
+            "value": "Abre Taktlio en tu iPhone y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez OpenWhoop sur votre iPhone et synchronisez votre bracelet."
+            "value": "Ouvrez Taktlio sur votre iPhone et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपने iPhone पर OpenWhoop खोलें और अपना बैंड सिंक करें।"
+            "value": "अपने iPhone पर Taktlio खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте OpenWhoop на iPhone и синхронизируйте браслет."
+            "value": "Откройте Taktlio на iPhone и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด OpenWhoop บน iPhone แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Taktlio บน iPhone แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 iPhone 上打开 OpenWhoop 并同步你的手环。"
+            "value": "在 iPhone 上打开 Taktlio 并同步你的手环。"
           }
         }
       }
@@ -461,48 +461,48 @@
         }
       }
     },
-    "Keep iPhone nearby, turn on Bluetooth, and open OpenWhoop.": {
+    "Keep iPhone nearby, turn on Bluetooth, and open Taktlio.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone in der Nähe halten, Bluetooth aktivieren und OpenWhoop öffnen."
+            "value": "iPhone in der Nähe halten, Bluetooth aktivieren und Taktlio öffnen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantén el iPhone cerca, activa Bluetooth y abre OpenWhoop."
+            "value": "Mantén el iPhone cerca, activa Bluetooth y abre Taktlio."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garde l’iPhone à proximité, active le Bluetooth et ouvre OpenWhoop."
+            "value": "Garde l’iPhone à proximité, active le Bluetooth et ouvre Taktlio."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone पास रखें, Bluetooth चालू करें और OpenWhoop खोलें।"
+            "value": "iPhone पास रखें, Bluetooth चालू करें और Taktlio खोलें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Держите iPhone рядом, включите Bluetooth и откройте OpenWhoop."
+            "value": "Держите iPhone рядом, включите Bluetooth и откройте Taktlio."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "วาง iPhone ไว้ใกล้ๆ เปิด Bluetooth แล้วเปิด OpenWhoop"
+            "value": "วาง iPhone ไว้ใกล้ๆ เปิด Bluetooth แล้วเปิด Taktlio"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将 iPhone 放在附近，开启蓝牙并打开 OpenWhoop。"
+            "value": "将 iPhone 放在附近，开启蓝牙并打开 Taktlio。"
           }
         }
       }

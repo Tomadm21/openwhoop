@@ -1,12 +1,10 @@
-# Notice
+# Taktlio — notices and modifications
 
-Edge is an independent, open-source project (AGPL-3.0, see `LICENSE`; versions up to
-commit 1140dac1 were MIT, see `NOTICE`). It
-is not affiliated with, sponsored by, or endorsed by WHOOP, Inc. or any of its
-trademarks.
+Taktlio is an independent, modified version of [OpenStrap Edge](https://github.com/OpenStrap/edge), maintained by [Tomadm21](https://github.com/Tomadm21). Changes through **2026-12-16** include the Taktlio name and runner icon, application identifiers, German localization, strength training plans, nutrition tracking and the iPhone preview workflow.
 
-No WHOOP source code, binaries, firmware, or copyrighted assets are included
-in this repository.
+The code is available under the [GNU Affero General Public License, version 3](LICENSE). See the [original copyright notice](NOTICE) and [upstream trademark policy](TRADEMARKS.md). The iPhone preview ZIP includes a link to the exact source revision in `SOURCE.txt`. The pinned protocol and analytics revisions are listed in [pubspec.yaml](pubspec.yaml).
+
+Taktlio is not affiliated with, sponsored by or endorsed by WHOOP, Inc. or OpenStrap. Device names identify compatible hardware. Trademarks belong to their respective owners.
 
 ## wger exercise data
 

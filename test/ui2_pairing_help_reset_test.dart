@@ -129,7 +129,7 @@ void main() {
       expect(find.byKey(ValueKey('trouble-link-${kWhoopGen5.id}')), findsOneWidget);
       expect(find.byKey(const ValueKey('trouble-link-issues')), findsOneWidget);
       expect(find.text('GitHub Issues'), findsOneWidget);
-      expect(find.text('Tomadm21/openwhoop'), findsOneWidget);
+      expect(find.text('Tomadm21/taktlio'), findsOneWidget);
       expect(find.byType(Dialog), findsNothing);
     });
 

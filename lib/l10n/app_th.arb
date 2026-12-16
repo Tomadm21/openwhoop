@@ -59,7 +59,7 @@
   "galleryNeedsAttention": "ต้องตรวจสอบ",
   "sessionMeanPulse": "ชีพจรเฉลี่ย",
   "sessionPulseDrop": "ชีพจรที่ลดลง",
-  "wearableOpenstrapEstimate": "ค่าประมาณจาก OpenWhoop",
+  "wearableOpenstrapEstimate": "ค่าประมาณจาก Taktlio",
   "wearableNoDeviceStrain": "อุปกรณ์ไม่ได้ให้คะแนนความหนักของกิจกรรม",
   "wearableReadinessAdditionalSignal": "การฟื้นตัวต้องใช้สัญญาณเพิ่มอย่างน้อยหนึ่งอย่าง",
   "galleryRelative": "เทียบกับค่าพื้นฐานของคุณ",
@@ -83,7 +83,7 @@
   "coachWaitForChat": "คุณจะเปิดหรือลบแชทได้เมื่อตอบเสร็จแล้ว",
   "coachImagePrivacy": "ซ่อนรูปภาพภายนอกเพื่อความเป็นส่วนตัว",
   "@@locale": "th",
-  "appTitle": "OpenWhoop",
+  "appTitle": "Taktlio",
   "@appTitle": {
     "description": "App name shown in the OS task switcher / MaterialApp title."
   },
@@ -107,14 +107,14 @@
   "coachChatgptUsingPlanShort": "กำลังใช้แพ็กเกจ ChatGPT",
   "coachChatgptSharingNotAllowed": "ลงชื่อเข้าใช้แล้ว แต่ไม่ได้อนุญาตให้ใช้แพ็กเกจ ChatGPT แตะ \"ดำเนินการต่อด้วย ChatGPT\" อีกครั้ง แล้วอนุญาตให้ใช้แพ็กเกจของคุณที่นี่",
   "coachChatgptSignedOut": "ออกจากระบบ ChatGPT แล้ว",
-  "coachChatgptSignOutUnconfirmed": "ออกจากระบบที่นี่แล้ว แต่ ChatGPT ไม่ได้ยืนยัน คุณยังยกเลิกการเชื่อมต่อ OpenWhoop ได้ในการตั้งค่า ChatGPT",
+  "coachChatgptSignOutUnconfirmed": "ออกจากระบบที่นี่แล้ว แต่ ChatGPT ไม่ได้ยืนยัน คุณยังยกเลิกการเชื่อมต่อ Taktlio ได้ในการตั้งค่า ChatGPT",
   "coachChatgptWelcomeTitle": "คุณกำลังใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptWelcomeBody": "การใช้งานที่เข้าเกณฑ์ในแอปนี้จะใช้แพ็กเกจ ChatGPT ของคุณ จัดการการใช้งานได้ในการตั้งค่า ChatGPT",
   "coachChatgptGotIt": "เข้าใจแล้ว",
   "coachChatgptUseTitle": "ใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptUsingTitle": "กำลังใช้แพ็กเกจ ChatGPT ของคุณ",
   "coachChatgptNotAllowedTitle": "ไม่ได้อนุญาตให้ใช้แพ็กเกจ",
-  "coachChatgptBlurb": "ทำคำขอ AI ที่เข้าเกณฑ์ในแอปนี้ด้วยปริมาณการใช้งานที่รวมอยู่ในแพ็กเกจ ChatGPT หรือยอดเครดิตของคุณ OpenWhoop ไม่เคยเรียกเก็บเงินสำหรับส่วนนี้",
+  "coachChatgptBlurb": "ทำคำขอ AI ที่เข้าเกณฑ์ในแอปนี้ด้วยปริมาณการใช้งานที่รวมอยู่ในแพ็กเกจ ChatGPT หรือยอดเครดิตของคุณ Taktlio ไม่เคยเรียกเก็บเงินสำหรับส่วนนี้",
   "coachChatgptCancelSignIn": "ยกเลิกการลงชื่อเข้าใช้",
   "coachChatgptContinue": "ดำเนินการต่อด้วย ChatGPT",
   "coachChatgptManageUsage": "จัดการการใช้งาน",
@@ -633,7 +633,7 @@
   "@dataImportFile": {
     "description": "Row title."
   },
-  "dataImportFileSub": "ข้อมูลสำรอง OpenWhoop, CSV บันทึกประจำวัน, ข้อมูลเซ็นเซอร์ดิบ หรือ CSV จากผู้ผลิต จะไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
+  "dataImportFileSub": "ข้อมูลสำรอง Taktlio, CSV บันทึกประจำวัน, ข้อมูลเซ็นเซอร์ดิบ หรือ CSV จากผู้ผลิต จะไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
   "@dataImportFileSub": {
     "description": "Row sub."
   },
@@ -1093,7 +1093,7 @@
   "devicesFindItByFeel": "หาตำแหน่งจากแรงสั่น",
   "devicesInstallImage": "ติดตั้งอิมเมจ",
   "devicesInstallImageSub": "ใช้ด้วยความเสี่ยงของคุณเอง",
-  "flashWarning": "การติดตั้งอิมเมจที่คุณจัดหามาเองอาจทำให้สายรัดเสียหายถาวร หมดประกัน และใช้งานไม่ได้ และไม่สามารถยกเลิกได้จากแอปนี้ OpenWhoop ไม่ได้จัด ตรวจสอบ หรือรับรองอิมเมจใด ๆ และ OpenWhoop กับผู้ร่วมพัฒนาไม่รับผิดชอบต่อความสูญเสียหรือความเสียหายใด ๆ คุณทำสิ่งนี้ด้วยความเสี่ยงของคุณเองทั้งหมด",
+  "flashWarning": "การติดตั้งอิมเมจที่คุณจัดหามาเองอาจทำให้สายรัดเสียหายถาวร หมดประกัน และใช้งานไม่ได้ และไม่สามารถยกเลิกได้จากแอปนี้ Taktlio ไม่ได้จัด ตรวจสอบ หรือรับรองอิมเมจใด ๆ และ Taktlio กับผู้ร่วมพัฒนาไม่รับผิดชอบต่อความสูญเสียหรือความเสียหายใด ๆ คุณทำสิ่งนี้ด้วยความเสี่ยงของคุณเองทั้งหมด",
   "flashAccept": "ฉันเข้าใจและยอมรับความเสี่ยง",
   "flashFileInfo": "{name}\n{bytes} ไบต์\nsha256 {sha}",
   "flashChoose": "เลือกไฟล์อิมเมจ",
@@ -1567,7 +1567,7 @@
   "@welcomeBringMyHistoryFirst": {
     "description": "Button label: idle."
   },
-  "welcomeImportFooterNote": "ไฟล์เซ็นเซอร์ ข้อมูลสำรอง OpenWhoop หรือ CSV จากผู้ผลิต วันที่นำเข้าช่วยสร้างช่วงปกติของคุณ และไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
+  "welcomeImportFooterNote": "ไฟล์เซ็นเซอร์ ข้อมูลสำรอง Taktlio หรือ CSV จากผู้ผลิต วันที่นำเข้าช่วยสร้างช่วงปกติของคุณ และไม่เขียนทับวันที่สายรัดวัดไว้แล้ว",
   "@welcomeImportFooterNote": {
     "description": "Footer note about imports."
   },
@@ -4703,7 +4703,7 @@
   "@coachNotSetUp": {
     "description": "Coach screen: subtitle shown wherever the coach has no model configured yet"
   },
-  "coachNotSetUpBody": "เลือกโมเดลบนคอมพิวเตอร์ของคุณ หรือผู้ให้บริการที่รองรับ OpenAI โดยใช้คีย์ของคุณเอง ทั้งสองแบบไม่ส่งข้อมูลผ่าน OpenWhoop",
+  "coachNotSetUpBody": "เลือกโมเดลบนคอมพิวเตอร์ของคุณ หรือผู้ให้บริการที่รองรับ OpenAI โดยใช้คีย์ของคุณเอง ทั้งสองแบบไม่ส่งข้อมูลผ่าน Taktlio",
   "@coachNotSetUpBody": {
     "description": "Coach screen: body text explaining how to set up the coach and its privacy stance"
   },
@@ -9748,7 +9748,7 @@
       }
     }
   },
-  "workoutDeleteBodyOwn": "จะหายไปจาก OpenWhoop สำเนาใน {storeName} ถ้ามี จะยังอยู่",
+  "workoutDeleteBodyOwn": "จะหายไปจาก Taktlio สำเนาใน {storeName} ถ้ามี จะยังอยู่",
   "@workoutDeleteBodyOwn": {
     "description": "Confirm-delete dialog body for a session this band recorded",
     "placeholders": {
@@ -9757,7 +9757,7 @@
       }
     }
   },
-  "workoutDeleteBodyImported": "จะหายไปจาก OpenWhoop และไม่นำเข้าซ้ำ ต้นฉบับใน {storeName} ยังอยู่",
+  "workoutDeleteBodyImported": "จะหายไปจาก Taktlio และไม่นำเข้าซ้ำ ต้นฉบับใน {storeName} ยังอยู่",
   "@workoutDeleteBodyImported": {
     "description": "Confirm-delete dialog body for an imported session",
     "placeholders": {
@@ -11748,7 +11748,7 @@
   "@settingsResetPairingKeyWarning": {
     "description": "Warning after reset when a sensor pairing key could not be removed from secure storage"
   },
-  "settingsResetChatGptWarning": "ลบข้อมูลแอปแล้ว แต่การลงชื่อเข้าใช้ ChatGPT อาจยังไม่ถูกลบออกทั้งหมด ให้ยกเลิกการเชื่อมต่อ OpenWhoop ในการตั้งค่า ChatGPT เพื่อให้แน่ใจว่าสิทธิ์การเข้าถึงถูกเพิกถอนแล้ว การลบทั้งหมดอีกครั้งจะลองลบเฉพาะสิ่งที่ยังเหลืออยู่ในอุปกรณ์นี้เท่านั้น",
+  "settingsResetChatGptWarning": "ลบข้อมูลแอปแล้ว แต่การลงชื่อเข้าใช้ ChatGPT อาจยังไม่ถูกลบออกทั้งหมด ให้ยกเลิกการเชื่อมต่อ Taktlio ในการตั้งค่า ChatGPT เพื่อให้แน่ใจว่าสิทธิ์การเข้าถึงถูกเพิกถอนแล้ว การลบทั้งหมดอีกครั้งจะลองลบเฉพาะสิ่งที่ยังเหลืออยู่ในอุปกรณ์นี้เท่านั้น",
   "@settingsResetChatGptWarning": {
     "description": "Warning after reset when the ChatGPT sign-in may not have been revoked or removed from secure storage"
   },
@@ -12356,7 +12356,7 @@
   "@settingsBuzzFromShortcutSectionTitle": {
     "description": "Section heading explaining the inbound band-buzz endpoint"
   },
-  "settingsBuzzFromShortcutAndroidBody": "ส่ง de.tomadm.openwhoop.BUZZ_STRAP พร้อมโทเค็นนี้เป็น string extra ชื่อ “token” หากไม่มีการตรวจโทเค็น แอปใดในโทรศัพท์ก็สั่งให้สายรัดคุณสั่นได้",
+  "settingsBuzzFromShortcutAndroidBody": "ส่ง de.tomadm.taktlio.BUZZ_STRAP พร้อมโทเค็นนี้เป็น string extra ชื่อ “token” หากไม่มีการตรวจโทเค็น แอปใดในโทรศัพท์ก็สั่งให้สายรัดคุณสั่นได้",
   "@settingsBuzzFromShortcutAndroidBody": {
     "description": "Section body on Android explaining how to trigger the band buzz"
   },
@@ -12380,11 +12380,11 @@
   "@bandStatusBluetoothDeniedTitle": {
     "description": "BandStatus card title: app-level Bluetooth permission denied"
   },
-  "bandStatusBluetoothDeniedReason": "โทรศัพท์ไม่อนุญาตให้ OpenWhoop ใช้ Bluetooth จึงเชื่อมต่อไม่ได้ โปรดอนุญาต Bluetooth ให้ OpenWhoop ในการตั้งค่าโทรศัพท์",
+  "bandStatusBluetoothDeniedReason": "โทรศัพท์ไม่อนุญาตให้ Taktlio ใช้ Bluetooth จึงเชื่อมต่อไม่ได้ โปรดอนุญาต Bluetooth ให้ Taktlio ในการตั้งค่าโทรศัพท์",
   "@bandStatusBluetoothDeniedReason": {
     "description": "BandStatus card body: app-level Bluetooth permission denied"
   },
-  "bandStatusBluetoothDeniedFix": "เปิด การตั้งค่า → OpenWhoop แล้วอนุญาต Bluetooth",
+  "bandStatusBluetoothDeniedFix": "เปิด การตั้งค่า → Taktlio แล้วอนุญาต Bluetooth",
   "@bandStatusBluetoothDeniedFix": {
     "description": "BandStatus fix action: app-level Bluetooth permission denied"
   },
@@ -12392,7 +12392,7 @@
   "@bandStatusBluetoothOffTitle": {
     "description": "BandStatus card title: phone Bluetooth radio is off"
   },
-  "bandStatusBluetoothOffReason": "เปิด Bluetooth ในการตั้งค่าโทรศัพท์ แล้วกลับมาที่ OpenWhoop",
+  "bandStatusBluetoothOffReason": "เปิด Bluetooth ในการตั้งค่าโทรศัพท์ แล้วกลับมาที่ Taktlio",
   "@bandStatusBluetoothOffReason": {
     "description": "BandStatus card body: phone Bluetooth radio is off"
   },
@@ -12661,7 +12661,7 @@
   "@nudgeDiscordTitle": {
     "description": "Title of the Home nudge card inviting the user to join Discord."
   },
-  "nudgeDiscordBody": "ผู้ใช้ OpenWhoop พูดคุยกันบน Discord ทั้งบั๊ก ไอเดีย และคนที่ใช้สายรัดแบบเดียวกับคุณ",
+  "nudgeDiscordBody": "ผู้ใช้ Taktlio พูดคุยกันบน Discord ทั้งบั๊ก ไอเดีย และคนที่ใช้สายรัดแบบเดียวกับคุณ",
   "@nudgeDiscordBody": {
     "description": "Body of the Home nudge card inviting the user to join Discord."
   },
@@ -12669,7 +12669,7 @@
   "@nudgeDiscordCta": {
     "description": "CTA button label of the Home nudge card inviting the user to join Discord."
   },
-  "nudgeDonateTitle": "ชอบ OpenWhoop ไหม?",
+  "nudgeDonateTitle": "ชอบ Taktlio ไหม?",
   "@nudgeDonateTitle": {
     "description": "Title of the Home nudge card inviting the user to sponsor the project."
   },
@@ -13788,7 +13788,7 @@
   "@supplementALowConfidenceOverlayA9fbabe": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
-  "supplementAMinuteOfNotesTonightac2cf6": "จดบันทึกสักนาทีคืนนี้ ช่วยให้ OpenWhoop เรียนรู้สิ่งที่สัมพันธ์กับการฟื้นตัวของคุณจริง ๆ",
+  "supplementAMinuteOfNotesTonightac2cf6": "จดบันทึกสักนาทีคืนนี้ ช่วยให้ Taktlio เรียนรู้สิ่งที่สัมพันธ์กับการฟื้นตัวของคุณจริง ๆ",
   "@supplementAMinuteOfNotesTonightac2cf6": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
@@ -14654,7 +14654,7 @@
   "@supplementG54fd17": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
-  "supplementIOSCanOnlyShowThe2139b2": "iOS แสดงหน้าต่างจับคู่ได้เฉพาะก่อนแอปใช้ Bluetooth ปิด OpenWhoop ให้สนิทแล้วเปิดใหม่เพื่อแสดงหน้าต่างนี้",
+  "supplementIOSCanOnlyShowThe2139b2": "iOS แสดงหน้าต่างจับคู่ได้เฉพาะก่อนแอปใช้ Bluetooth ปิด Taktlio ให้สนิทแล้วเปิดใหม่เพื่อแสดงหน้าต่างนี้",
   "@supplementIOSCanOnlyShowThe2139b2": {
     "description": "Presentation-only text for existing interface, exports or notifications."
   },
@@ -15203,7 +15203,7 @@
   "wearableUnitSd": "SD",
   "wearableUnitCelsius": "°C",
   "wearableUnitMin": "นาที",
-  "wearableSourceOurs": "OpenWhoop คำนวณจากข้อมูลของ {device} · {method}",
+  "wearableSourceOurs": "Taktlio คำนวณจากข้อมูลของ {device} · {method}",
   "@wearableSourceOurs": {
     "placeholders": {
       "device": {
@@ -15216,7 +15216,7 @@
       }
     }
   },
-  "wearableSourceOursPlain": "OpenWhoop คำนวณจากข้อมูลของ {device}",
+  "wearableSourceOursPlain": "Taktlio คำนวณจากข้อมูลของ {device}",
   "@wearableSourceOursPlain": {
     "placeholders": {
       "device": {
@@ -15258,8 +15258,8 @@
     }
   },
   "timelineUnitUnknown": "ไม่ทราบหน่วยหรือมาตรวัด",
-  "wearablePartialRhrEstimateShort": "OpenWhoop เปรียบเทียบเฉพาะชีพจรขณะพักกับค่าปกติของคุณ",
-  "wearablePartialRhrEstimate": "OpenWhoop ประเมินคะแนนบางส่วนนี้โดยเปรียบเทียบเฉพาะอัตราการเต้นหัวใจขณะพักจาก {device} กับค่าปกติของคุณ",
+  "wearablePartialRhrEstimateShort": "Taktlio เปรียบเทียบเฉพาะชีพจรขณะพักกับค่าปกติของคุณ",
+  "wearablePartialRhrEstimate": "Taktlio ประเมินคะแนนบางส่วนนี้โดยเปรียบเทียบเฉพาะอัตราการเต้นหัวใจขณะพักจาก {device} กับค่าปกติของคุณ",
   "wearableSourceEstimatedPlain": "ค่าประมาณจากข้อมูลของ {device} · ไม่ทราบวิธีประเมิน",
   "@wearableSourceEstimatedPlain": {
     "placeholders": {
@@ -15517,9 +15517,9 @@
   "@devicePickerBlurbMiscale2": {
     "description": "Device picker blurb under this device category."
   },
-  "iosUninstallUnpairsWarning": "บน iOS การลบ OpenWhoop จะยกเลิกการจับคู่สายรัดและเซ็นเซอร์ทั้งหมดที่จับคู่ที่นี่ออกจากโทรศัพท์ด้วย แอปอื่นรวมถึงแอปผู้ผลิตจะสูญเสียการจับคู่เหล่านั้นเช่นกัน",
+  "iosUninstallUnpairsWarning": "บน iOS การลบ Taktlio จะยกเลิกการจับคู่สายรัดและเซ็นเซอร์ทั้งหมดที่จับคู่ที่นี่ออกจากโทรศัพท์ด้วย แอปอื่นรวมถึงแอปผู้ผลิตจะสูญเสียการจับคู่เหล่านั้นเช่นกัน",
   "@iosUninstallUnpairsWarning": {
-    "description": "iOS only: AccessorySetupKit pairings are removed by iOS for all apps when OpenWhoop is deleted."
+    "description": "iOS only: AccessorySetupKit pairings are removed by iOS for all apps when Taktlio is deleted."
   },
   "logFoodEditTitle": "แก้ไขรายการนี้",
   "@logFoodEditTitle": {
@@ -16786,7 +16786,7 @@
   "strengthSaveFailed": "ไม่สามารถบันทึกการเปลี่ยนแปลงได้",
   "whoopPairingPrecaution": "ปิดใช้แอป WHOOP ก่อนจับคู่",
   "pairingScanAfterBluetooth": "ค้นหาอีกครั้งหลังเปิด Bluetooth",
-  "bandSourceComputed": "คำนวณโดย OpenWhoop",
+  "bandSourceComputed": "คำนวณโดย Taktlio",
   "bandSourceUnknown": "ไม่ทราบแหล่งที่มา",
   "whoopFirmwareQuickWarning": "ปิดใช้แอป WHOOP การอัปเดตอาจปิดกั้นการเข้าถึงข้อมูลสายรัด",
   "whoopFirmwareWarningTitle": "การอัปเดต WHOOP อัตโนมัติ อาจปิดกั้นการเข้าถึงข้อมูล",
@@ -16805,7 +16805,7 @@
     }
   },
   "bandStatusFirmwareLockedTitle": "เฟิร์มแวร์ของสายรัดน่าจะกำลังกักข้อมูลไว้",
-  "bandStatusFirmwareLockedReason": "สายรัดนี้ใช้เฟิร์มแวร์ WHOOP 50.43 ซึ่งอาจเชื่อมต่อและตอบสนองแอปได้ แต่อาจไม่ส่งข้อมูลที่บันทึกไว้หรืออัตราการเต้นของหัวใจแบบสด จนกว่าจะมีโทเค็นสมาชิกที่ WHOOP ลงนามอยู่บนสายรัด นี่อาจเป็นสาเหตุหนึ่งที่ไม่มีข้อมูลเข้ามา OpenWhoop ไม่สามารถออกโทเค็นนั้นได้ ข้อมูลทั้งหมดที่บันทึกไว้ที่นี่แล้วยังปลอดภัย",
+  "bandStatusFirmwareLockedReason": "สายรัดนี้ใช้เฟิร์มแวร์ WHOOP 50.43 ซึ่งอาจเชื่อมต่อและตอบสนองแอปได้ แต่อาจไม่ส่งข้อมูลที่บันทึกไว้หรืออัตราการเต้นของหัวใจแบบสด จนกว่าจะมีโทเค็นสมาชิกที่ WHOOP ลงนามอยู่บนสายรัด นี่อาจเป็นสาเหตุหนึ่งที่ไม่มีข้อมูลเข้ามา Taktlio ไม่สามารถออกโทเค็นนั้นได้ ข้อมูลทั้งหมดที่บันทึกไว้ที่นี่แล้วยังปลอดภัย",
   "bandStatusFirmwareLockedFix": "หากเป็นที่เฟิร์มแวร์ แอปแก้ไขเรื่องนี้ไม่ได้ และข้อความนี้จะหายไปเองเมื่อสายรัดส่งข้อมูลที่บันทึกไว้อีกครั้ง",
   "pairResetWhoop5Step1": "ถอดสายรัดออกจากข้อมือ แล้วรอจนไฟสีเขียวดับ",
   "@pairResetWhoop5Step1": {
@@ -16935,7 +16935,7 @@
   "@pairTroubleDiscord": {
     "description": "Link to the project’s Discord."
   },
-  "pairTroubleDiscordSub": "ชุมชน OpenWhoop",
+  "pairTroubleDiscordSub": "ชุมชน Taktlio",
   "@pairTroubleDiscordSub": {
     "description": "Line under the Discord link."
   },
@@ -17394,7 +17394,7 @@
   "guideSearchEmpty": "ไม่พบคู่มือที่ตรงกัน",
   "whoopCsvColumnsTitle": "ไม่รู้จักชื่อคอลัมน์ CSV",
   "whoopCsvColumnsUnrecognised": "คอลัมน์ที่พบ: {columns}\nไฟล์ส่งออก WHOOP ใช้ชื่อคอลัมน์ภาษาอังกฤษหรือเยอรมัน เช่น “Recovery score %”",
-  "welcomeImportFormats": "ไฟล์ส่งออกจากเซ็นเซอร์ ข้อมูลสำรอง OpenWhoop และไฟล์ CSV จากผู้ผลิต",
+  "welcomeImportFormats": "ไฟล์ส่งออกจากเซ็นเซอร์ ข้อมูลสำรอง Taktlio และไฟล์ CSV จากผู้ผลิต",
   "helpEmpty": "ยังไม่มีคู่มือสำหรับสายรัดของคุณ",
   "guideAnotherWayInTitle": "อีกเส้นทางหนึ่ง",
   "guideAlarmTitle": "ตั้งปลุกหรือกำหนดเวลาต่างกันในแต่ละวันได้ที่ไหน",
@@ -17566,7 +17566,7 @@
       }
     }
   },
-  "notifSyncStaleBody": "ไม่มีข้อมูลใหม่มาประมาณ {hours} ชั่วโมงแล้ว เปิด OpenWhoop เพื่อเชื่อมต่อใหม่ การซิงค์เบื้องหลังอาจหยุดทำงาน",
+  "notifSyncStaleBody": "ไม่มีข้อมูลใหม่มาประมาณ {hours} ชั่วโมงแล้ว เปิด Taktlio เพื่อเชื่อมต่อใหม่ การซิงค์เบื้องหลังอาจหยุดทำงาน",
   "@notifSyncStaleBody": {
     "description": "OS notification body when the band has not synced for several hours.",
     "placeholders": {

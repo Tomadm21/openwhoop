@@ -129,7 +129,7 @@
         android:required="false" />
 
     <application
-        android:label="OpenWhoop"
+        android:label="Taktlio"
         android:name=".EdgeApplication"
         android:icon="@mipmap/launcher_icon"
         android:allowBackup="false"
@@ -248,7 +248,7 @@
             android:exported="true"
             android:enabled="true">
             <intent-filter>
-                <action android:name="de.tomadm.openwhoop.BUZZ_STRAP" />
+                <action android:name="de.tomadm.taktlio.BUZZ_STRAP" />
             </intent-filter>
         </receiver>
 
@@ -257,7 +257,7 @@
              "Notification access" in system settings. Class lives in the plugin. -->
         <service
             android:name="notification.listener.service.NotificationListener"
-            android:label="OpenWhoop notification relay"
+            android:label="Taktlio notification relay"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:exported="true">
             <intent-filter>

@@ -224,7 +224,7 @@ void main() {
     });
 
     // #538: iOS removes AccessorySetupKit pairings for every app when
-    // OpenWhoop is deleted. Say so before pairing, and only on iOS.
+    // Taktlio is deleted. Say so before pairing, and only on iOS.
     for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
       testWidgets('the uninstall-unpairs warning on ${platform.name}',
           (t) async {
@@ -232,7 +232,7 @@ void main() {
         await _pump(t,
             const PairSensorView(entryLabel: 'Bluetooth heart rate sensor'));
         expect(
-          find.textContaining('deleting OpenWhoop also unpairs'),
+          find.textContaining('deleting Taktlio also unpairs'),
           platform == TargetPlatform.iOS ? findsOneWidget : findsNothing,
         );
         debugDefaultTargetPlatformOverride = null;

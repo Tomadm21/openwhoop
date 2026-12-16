@@ -1106,140 +1106,140 @@
         }
       }
     },
-    "Open OpenWhoop and sync your band.": {
+    "Open Taktlio and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne OpenWhoop und synchronisiere dein Band."
+            "value": "Öffne Taktlio und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre OpenWhoop y sincroniza tu banda."
+            "value": "Abre Taktlio y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez OpenWhoop et synchronisez votre bracelet."
+            "value": "Ouvrez Taktlio et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop खोलें और अपना बैंड सिंक करें।"
+            "value": "Taktlio खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте OpenWhoop и синхронизируйте браслет."
+            "value": "Откройте Taktlio и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด OpenWhoop แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Taktlio แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 OpenWhoop 并同步你的手环。"
+            "value": "打开 Taktlio 并同步你的手环。"
           }
         }
       }
     },
-    "OpenWhoop · HRV not measured": {
+    "Taktlio · HRV not measured": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · HRV nicht gemessen"
+            "value": "Taktlio · HRV nicht gemessen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · VFC no medida"
+            "value": "Taktlio · VFC no medida"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · VFC non mesurée"
+            "value": "Taktlio · VFC non mesurée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · HRV नहीं मापा गया"
+            "value": "Taktlio · HRV नहीं मापा गया"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · ВСР не измерена"
+            "value": "Taktlio · ВСР не измерена"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · ยังไม่ได้วัด HRV"
+            "value": "Taktlio · ยังไม่ได้วัด HRV"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · 未测量 HRV"
+            "value": "Taktlio · 未测量 HRV"
           }
         }
       }
     },
-    "OpenWhoop · no recent data": {
+    "Taktlio · no recent data": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · keine aktuellen Daten"
+            "value": "Taktlio · keine aktuellen Daten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · sin datos recientes"
+            "value": "Taktlio · sin datos recientes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · aucune donnée récente"
+            "value": "Taktlio · aucune donnée récente"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · हाल का कोई डेटा नहीं"
+            "value": "Taktlio · हाल का कोई डेटा नहीं"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · нет свежих данных"
+            "value": "Taktlio · нет свежих данных"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · ไม่มีข้อมูลล่าสุด"
+            "value": "Taktlio · ไม่มีข้อมูลล่าสุด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop · 暂无最新数据"
+            "value": "Taktlio · 暂无最新数据"
           }
         }
       }

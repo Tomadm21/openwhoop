@@ -48,7 +48,7 @@ struct OpenStrapWidgetAttributes: ActivityAttributes {
 // the currently displayed draft in Flutter, even on a delayed double tap.
 @available(iOS 17.0, *)
 @MainActor enum StrengthActions {
-  static var send: ((String, String) async -> Bool)?
+  static var send: (@MainActor (String, String) async -> Bool)?
 }
 
 @available(iOS 17.0, *)
@@ -80,11 +80,12 @@ struct ConfirmStrengthIntent: LiveActivityIntent {
   }
 }
 
+@available(iOS 17.0, *)
 private enum StrengthActionError: LocalizedError {
   case expired
   var errorDescription: String? {
     Locale.current.language.languageCode?.identifier == "de"
-        ? "Öffne OpenWhoop und prüfe den aktuellen Satz."
-        : "Open OpenWhoop to review the current set."
+        ? "Öffne Taktlio und prüfe den aktuellen Satz."
+        : "Open Taktlio to review the current set."
   }
 }

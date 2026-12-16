@@ -173,7 +173,7 @@ void main() {
   });
 
   test('our own exported workouts are not imported back', () async {
-    const app = 'de.tomadm.openwhoop';
+    const app = 'de.tomadm.taktlio';
     PackageInfo.setMockInitialValues(
       appName: 'OpenStrap',
       packageName: app,

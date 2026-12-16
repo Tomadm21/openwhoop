@@ -185,140 +185,140 @@
         }
       }
     },
-    "Ask OpenWhoop for today's recovery.": {
+    "Ask Taktlio for today's recovery.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag OpenWhoop nach deiner heutigen Erholung."
+            "value": "Frag Taktlio nach deiner heutigen Erholung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a OpenWhoop por tu recuperación de hoy."
+            "value": "Pregunta a Taktlio por tu recuperación de hoy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à OpenWhoop votre récupération du jour."
+            "value": "Demandez à Taktlio votre récupération du jour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop से आज की रिकवरी पूछें।"
+            "value": "Taktlio से आज की रिकवरी पूछें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у OpenWhoop сегодняшнее восстановление."
+            "value": "Узнайте у Taktlio сегодняшнее восстановление."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม OpenWhoop เรื่องการฟื้นตัวของวันนี้"
+            "value": "ถาม Taktlio เรื่องการฟื้นตัวของวันนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向 OpenWhoop 查询今天的恢复。"
+            "value": "向 Taktlio 查询今天的恢复。"
           }
         }
       }
     },
-    "Ask OpenWhoop for today's strain.": {
+    "Ask Taktlio for today's strain.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag OpenWhoop nach deinem heutigen Strain."
+            "value": "Frag Taktlio nach deinem heutigen Strain."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a OpenWhoop por tu esfuerzo de hoy."
+            "value": "Pregunta a Taktlio por tu esfuerzo de hoy."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à OpenWhoop votre effort du jour."
+            "value": "Demandez à Taktlio votre effort du jour."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop से आज का स्ट्रेन पूछें।"
+            "value": "Taktlio से आज का स्ट्रेन पूछें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у OpenWhoop сегодняшнюю нагрузку."
+            "value": "Узнайте у Taktlio сегодняшнюю нагрузку."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม OpenWhoop เรื่องความหนักของวันนี้"
+            "value": "ถาม Taktlio เรื่องความหนักของวันนี้"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "向 OpenWhoop 查询今天的消耗。"
+            "value": "向 Taktlio 查询今天的消耗。"
           }
         }
       }
     },
-    "Ask OpenWhoop how you slept.": {
+    "Ask Taktlio how you slept.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Frag OpenWhoop, wie du geschlafen hast."
+            "value": "Frag Taktlio, wie du geschlafen hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pregunta a OpenWhoop cómo dormiste."
+            "value": "Pregunta a Taktlio cómo dormiste."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Demandez à OpenWhoop comment vous avez dormi."
+            "value": "Demandez à Taktlio comment vous avez dormi."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop से पूछें कि आप कैसे सोए।"
+            "value": "Taktlio से पूछें कि आप कैसे सोए।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Узнайте у OpenWhoop, как вы спали."
+            "value": "Узнайте у Taktlio, как вы спали."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ถาม OpenWhoop ว่าคุณนอนเป็นอย่างไร"
+            "value": "ถาม Taktlio ว่าคุณนอนเป็นอย่างไร"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "问问 OpenWhoop 你睡得怎么样。"
+            "value": "问问 Taktlio 你睡得怎么样。"
           }
         }
       }
@@ -415,48 +415,48 @@
         }
       }
     },
-    "Buzz your band once over OpenWhoop's existing connection. Nothing happens if OpenWhoop isn't connected to the band at that moment.": {
+    "Buzz your band once over Taktlio's existing connection. Nothing happens if Taktlio isn't connected to the band at that moment.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lass dein Band einmal über die bestehende Verbindung von OpenWhoop vibrieren. Wenn OpenWhoop gerade nicht mit dem Band verbunden ist, passiert nichts."
+            "value": "Lass dein Band einmal über die bestehende Verbindung von Taktlio vibrieren. Wenn Taktlio gerade nicht mit dem Band verbunden ist, passiert nichts."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Haz vibrar tu banda una vez a través de la conexión actual de OpenWhoop. No pasa nada si OpenWhoop no está conectado a la banda en ese momento."
+            "value": "Haz vibrar tu banda una vez a través de la conexión actual de Taktlio. No pasa nada si Taktlio no está conectado a la banda en ese momento."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Faites vibrer votre bracelet une fois via la connexion existante d'OpenWhoop. Rien ne se passe si OpenWhoop n'est pas connecté au bracelet à ce moment-là."
+            "value": "Faites vibrer votre bracelet une fois via la connexion existante d'Taktlio. Rien ne se passe si Taktlio n'est pas connecté au bracelet à ce moment-là."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop के मौजूदा कनेक्शन से अपना बैंड एक बार वाइब्रेट करें। अगर उस समय OpenWhoop बैंड से जुड़ा नहीं है तो कुछ नहीं होगा।"
+            "value": "Taktlio के मौजूदा कनेक्शन से अपना बैंड एक बार वाइब्रेट करें। अगर उस समय Taktlio बैंड से जुड़ा नहीं है तो कुछ नहीं होगा।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Браслет один раз завибрирует через текущее подключение OpenWhoop. Если OpenWhoop в этот момент не подключён к браслету, ничего не произойдёт."
+            "value": "Браслет один раз завибрирует через текущее подключение Taktlio. Если Taktlio в этот момент не подключён к браслету, ничего не произойдёт."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สั่นสายรัดหนึ่งครั้งผ่านการเชื่อมต่อที่ OpenWhoop มีอยู่ ถ้าตอนนั้น OpenWhoop ไม่ได้เชื่อมต่อกับสายรัด จะไม่มีอะไรเกิดขึ้น"
+            "value": "สั่นสายรัดหนึ่งครั้งผ่านการเชื่อมต่อที่ Taktlio มีอยู่ ถ้าตอนนั้น Taktlio ไม่ได้เชื่อมต่อกับสายรัด จะไม่มีอะไรเกิดขึ้น"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通过 OpenWhoop 现有的连接让手环振动一次。如果此时 OpenWhoop 未连接手环，则不会有任何反应。"
+            "value": "通过 Taktlio 现有的连接让手环振动一次。如果此时 Taktlio 未连接手环，则不会有任何反应。"
           }
         }
       }
@@ -691,48 +691,48 @@
         }
       }
     },
-    "I don't have today's numbers yet. Open OpenWhoop and sync your band.": {
+    "I don't have today's numbers yet. Open Taktlio and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ich habe die heutigen Werte noch nicht. Öffne OpenWhoop und synchronisiere dein Band."
+            "value": "Ich habe die heutigen Werte noch nicht. Öffne Taktlio und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Todavía no tengo los datos de hoy. Abre OpenWhoop y sincroniza tu banda."
+            "value": "Todavía no tengo los datos de hoy. Abre Taktlio y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je n'ai pas encore les chiffres d'aujourd'hui. Ouvrez OpenWhoop et synchronisez votre bracelet."
+            "value": "Je n'ai pas encore les chiffres d'aujourd'hui. Ouvrez Taktlio et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मेरे पास आज के आँकड़े अभी नहीं हैं। OpenWhoop खोलें और अपना बैंड सिंक करें।"
+            "value": "मेरे पास आज के आँकड़े अभी नहीं हैं। Taktlio खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "У меня пока нет сегодняшних данных. Откройте OpenWhoop и синхронизируйте браслет."
+            "value": "У меня пока нет сегодняшних данных. Откройте Taktlio и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยังไม่มีตัวเลขของวันนี้ เปิด OpenWhoop แล้วซิงค์สายรัดของคุณ"
+            "value": "ยังไม่มีตัวเลขของวันนี้ เปิด Taktlio แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "我还没有今天的数据。打开 OpenWhoop 并同步你的手环。"
+            "value": "我还没有今天的数据。打开 Taktlio 并同步你的手环。"
           }
         }
       }
@@ -783,94 +783,94 @@
         }
       }
     },
-    "Open OpenWhoop and Sync": {
+    "Open Taktlio and Sync": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop öffnen und synchronisieren"
+            "value": "Taktlio öffnen und synchronisieren"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrir OpenWhoop y sincronizar"
+            "value": "Abrir Taktlio y sincronizar"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrir OpenWhoop et synchroniser"
+            "value": "Ouvrir Taktlio et synchroniser"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop खोलें और सिंक करें"
+            "value": "Taktlio खोलें और सिंक करें"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Открыть OpenWhoop и синхронизировать"
+            "value": "Открыть Taktlio и синхронизировать"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด OpenWhoop แล้วซิงค์"
+            "value": "เปิด Taktlio แล้วซิงค์"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 OpenWhoop 并同步"
+            "value": "打开 Taktlio 并同步"
           }
         }
       }
     },
-    "Open OpenWhoop and sync your paired band. Use this interactive action for catch-up that needs the app in front.": {
+    "Open Taktlio and sync your paired band. Use this interactive action for catch-up that needs the app in front.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne OpenWhoop und synchronisiere dein gekoppeltes Band. Nutze diese interaktive Aktion zum Aufholen, wenn die App im Vordergrund sein muss."
+            "value": "Öffne Taktlio und synchronisiere dein gekoppeltes Band. Nutze diese interaktive Aktion zum Aufholen, wenn die App im Vordergrund sein muss."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre OpenWhoop y sincroniza tu banda emparejada. Usa esta acción interactiva para ponerte al día cuando la app tiene que estar en primer plano."
+            "value": "Abre Taktlio y sincroniza tu banda emparejada. Usa esta acción interactiva para ponerte al día cuando la app tiene que estar en primer plano."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez OpenWhoop et synchronisez votre bracelet jumelé. Utilisez cette action interactive pour rattraper un retard qui demande l'application au premier plan."
+            "value": "Ouvrez Taktlio et synchronisez votre bracelet jumelé. Utilisez cette action interactive pour rattraper un retard qui demande l'application au premier plan."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop खोलें और अपना जुड़ा हुआ बैंड सिंक करें। जब ऐप सामने होना ज़रूरी हो, तब बकाया डेटा के लिए यह इंटरैक्टिव ऐक्शन इस्तेमाल करें।"
+            "value": "Taktlio खोलें और अपना जुड़ा हुआ बैंड सिंक करें। जब ऐप सामने होना ज़रूरी हो, तब बकाया डेटा के लिए यह इंटरैक्टिव ऐक्शन इस्तेमाल करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте OpenWhoop и синхронизируйте сопряжённый браслет. Используйте это действие, когда для догрузки данных приложение должно быть на экране."
+            "value": "Откройте Taktlio и синхронизируйте сопряжённый браслет. Используйте это действие, когда для догрузки данных приложение должно быть на экране."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด OpenWhoop แล้วซิงค์สายรัดที่จับคู่ไว้ ใช้การทำงานแบบโต้ตอบนี้เมื่อต้องการตามข้อมูลที่ค้างโดยให้แอปอยู่ด้านหน้า"
+            "value": "เปิด Taktlio แล้วซิงค์สายรัดที่จับคู่ไว้ ใช้การทำงานแบบโต้ตอบนี้เมื่อต้องการตามข้อมูลที่ค้างโดยให้แอปอยู่ด้านหน้า"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 OpenWhoop 并同步已配对的手环。需要应用在前台补同步时，使用这个交互操作。"
+            "value": "打开 Taktlio 并同步已配对的手环。需要应用在前台补同步时，使用这个交互操作。"
           }
         }
       }
@@ -921,48 +921,48 @@
         }
       }
     },
-    "Recovery, HRV, resting heart rate, sleep and strain from OpenWhoop's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.": {
+    "Recovery, HRV, resting heart rate, sleep and strain from Taktlio's latest sync, as JSON for your own Shortcuts. A number that isn't there is null.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erholung, HRV, Ruhepuls, Schlaf und Strain aus der letzten Synchronisierung von OpenWhoop, als JSON für deine eigenen Kurzbefehle. Ein fehlender Wert ist null."
+            "value": "Erholung, HRV, Ruhepuls, Schlaf und Strain aus der letzten Synchronisierung von Taktlio, als JSON für deine eigenen Kurzbefehle. Ein fehlender Wert ist null."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recuperación, VFC, frecuencia cardiaca en reposo, sueño y esfuerzo de la última sincronización de OpenWhoop, en JSON para tus propios Atajos. Un dato que no existe es null."
+            "value": "Recuperación, VFC, frecuencia cardiaca en reposo, sueño y esfuerzo de la última sincronización de Taktlio, en JSON para tus propios Atajos. Un dato que no existe es null."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'OpenWhoop, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
+            "value": "Récupération, VFC, fréquence cardiaque au repos, sommeil et effort issus de la dernière synchronisation d'Taktlio, en JSON pour vos propres Raccourcis. Une valeur absente vaut null."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop के आख़िरी सिंक से रिकवरी, HRV, विश्राम हृदय गति, नींद और स्ट्रेन, आपके अपने शॉर्टकट के लिए JSON में। जो संख्या मौजूद नहीं है वह null है।"
+            "value": "Taktlio के आख़िरी सिंक से रिकवरी, HRV, विश्राम हृदय गति, नींद और स्ट्रेन, आपके अपने शॉर्टकट के लिए JSON में। जो संख्या मौजूद नहीं है वह null है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Восстановление, ВСР, пульс в покое, сон и нагрузка из последней синхронизации OpenWhoop в формате JSON для ваших быстрых команд. Отсутствующее значение равно null."
+            "value": "Восстановление, ВСР, пульс в покое, сон и нагрузка из последней синхронизации Taktlio в формате JSON для ваших быстрых команд. Отсутствующее значение равно null."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "การฟื้นตัว HRV อัตราการเต้นหัวใจขณะพัก การนอน และความหนักจากการซิงค์ล่าสุดของ OpenWhoop เป็น JSON สำหรับคำสั่งลัดของคุณเอง ค่าที่ไม่มีจะเป็น null"
+            "value": "การฟื้นตัว HRV อัตราการเต้นหัวใจขณะพัก การนอน และความหนักจากการซิงค์ล่าสุดของ Taktlio เป็น JSON สำหรับคำสั่งลัดของคุณเอง ค่าที่ไม่มีจะเป็น null"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "来自 OpenWhoop 最近一次同步的恢复、HRV、静息心率、睡眠和消耗，以 JSON 形式供你自己的快捷指令使用。缺失的数值为 null。"
+            "value": "来自 Taktlio 最近一次同步的恢复、HRV、静息心率、睡眠和消耗，以 JSON 形式供你自己的快捷指令使用。缺失的数值为 null。"
           }
         }
       }
@@ -1151,48 +1151,48 @@
         }
       }
     },
-    "Start a guided resonance-breathing session in OpenWhoop.": {
+    "Start a guided resonance-breathing session in Taktlio.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Starte in OpenWhoop eine geführte Resonanzatmung."
+            "value": "Starte in Taktlio eine geführte Resonanzatmung."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicia en OpenWhoop una sesión guiada de respiración de resonancia."
+            "value": "Inicia en Taktlio una sesión guiada de respiración de resonancia."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Démarrez une séance guidée de respiration en résonance dans OpenWhoop."
+            "value": "Démarrez une séance guidée de respiration en résonance dans Taktlio."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenWhoop में गाइडेड रेज़ोनेंस-ब्रीदिंग सत्र शुरू करें।"
+            "value": "Taktlio में गाइडेड रेज़ोनेंस-ब्रीदिंग सत्र शुरू करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Начните в OpenWhoop сессию резонансного дыхания с подсказками."
+            "value": "Начните в Taktlio сессию резонансного дыхания с подсказками."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เริ่มเซสชันหายใจแบบเรโซแนนซ์พร้อมคำแนะนำใน OpenWhoop"
+            "value": "เริ่มเซสชันหายใจแบบเรโซแนนซ์พร้อมคำแนะนำใน Taktlio"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 OpenWhoop 中开始一次引导式共振呼吸练习。"
+            "value": "在 Taktlio 中开始一次引导式共振呼吸练习。"
           }
         }
       }
@@ -1381,48 +1381,48 @@
         }
       }
     },
-    "Sync your paired band into OpenWhoop without opening the app. Large backlogs may need more than one run.": {
+    "Sync your paired band into Taktlio without opening the app. Large backlogs may need more than one run.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Synchronisiere dein gekoppeltes Band mit OpenWhoop, ohne die App zu öffnen. Bei großen Rückständen kann mehr als ein Durchlauf nötig sein."
+            "value": "Synchronisiere dein gekoppeltes Band mit Taktlio, ohne die App zu öffnen. Bei großen Rückständen kann mehr als ein Durchlauf nötig sein."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sincroniza tu banda emparejada con OpenWhoop sin abrir la app. Si hay muchos datos pendientes, puede hacer falta más de una ejecución."
+            "value": "Sincroniza tu banda emparejada con Taktlio sin abrir la app. Si hay muchos datos pendientes, puede hacer falta más de una ejecución."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Synchronisez votre bracelet jumelé avec OpenWhoop sans ouvrir l'application. Un gros retard peut demander plusieurs exécutions."
+            "value": "Synchronisez votre bracelet jumelé avec Taktlio sans ouvrir l'application. Un gros retard peut demander plusieurs exécutions."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ऐप खोले बिना अपना जुड़ा हुआ बैंड OpenWhoop में सिंक करें। बड़े बैकलॉग के लिए एक से ज़्यादा बार चलाना पड़ सकता है।"
+            "value": "ऐप खोले बिना अपना जुड़ा हुआ बैंड Taktlio में सिंक करें। बड़े बैकलॉग के लिए एक से ज़्यादा बार चलाना पड़ सकता है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Синхронизируйте сопряжённый браслет с OpenWhoop, не открывая приложение. Для большого объёма может понадобиться несколько запусков."
+            "value": "Синхронизируйте сопряжённый браслет с Taktlio, не открывая приложение. Для большого объёма может понадобиться несколько запусков."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ซิงค์สายรัดที่จับคู่ไว้เข้ากับ OpenWhoop โดยไม่ต้องเปิดแอป ถ้าข้อมูลค้างเยอะอาจต้องเรียกใช้มากกว่าหนึ่งครั้ง"
+            "value": "ซิงค์สายรัดที่จับคู่ไว้เข้ากับ Taktlio โดยไม่ต้องเปิดแอป ถ้าข้อมูลค้างเยอะอาจต้องเรียกใช้มากกว่าหนึ่งครั้ง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "无需打开应用，即可将已配对的手环同步到 OpenWhoop。积压较多时可能需要运行多次。"
+            "value": "无需打开应用，即可将已配对的手环同步到 Taktlio。积压较多时可能需要运行多次。"
           }
         }
       }
@@ -1519,48 +1519,48 @@
         }
       }
     },
-    "Turn on tomorrow's alarm at whatever time you already set for that weekday in OpenWhoop.": {
+    "Turn on tomorrow's alarm at whatever time you already set for that weekday in Taktlio.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schalte den Wecker für morgen zu der Uhrzeit ein, die du in OpenWhoop für diesen Wochentag schon eingestellt hast."
+            "value": "Schalte den Wecker für morgen zu der Uhrzeit ein, die du in Taktlio für diesen Wochentag schon eingestellt hast."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activa la alarma de mañana a la hora que ya configuraste para ese día de la semana en OpenWhoop."
+            "value": "Activa la alarma de mañana a la hora que ya configuraste para ese día de la semana en Taktlio."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activez l'alarme de demain à l'heure déjà réglée pour ce jour de la semaine dans OpenWhoop."
+            "value": "Activez l'alarme de demain à l'heure déjà réglée pour ce jour de la semaine dans Taktlio."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कल का अलार्म उसी समय पर चालू करें जो आपने OpenWhoop में उस दिन के लिए पहले से रखा है।"
+            "value": "कल का अलार्म उसी समय पर चालू करें जो आपने Taktlio में उस दिन के लिए पहले से रखा है।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Включите будильник на завтра на время, уже заданное для этого дня недели в OpenWhoop."
+            "value": "Включите будильник на завтра на время, уже заданное для этого дня недели в Taktlio."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิดนาฬิกาปลุกของพรุ่งนี้ตามเวลาที่คุณตั้งไว้แล้วสำหรับวันนั้นใน OpenWhoop"
+            "value": "เปิดนาฬิกาปลุกของพรุ่งนี้ตามเวลาที่คุณตั้งไว้แล้วสำหรับวันนั้นใน Taktlio"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "按照你在 OpenWhoop 中为该星期几设置的时间开启明天的闹钟。"
+            "value": "按照你在 Taktlio 中为该星期几设置的时间开启明天的闹钟。"
           }
         }
       }
