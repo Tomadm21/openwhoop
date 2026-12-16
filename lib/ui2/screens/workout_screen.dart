@@ -19,6 +19,8 @@ import 'dart:convert' show utf8;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:file_picker/file_picker.dart';
+import '../../health/tcx_import.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
@@ -777,11 +779,12 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
   List<Widget> _importCard(BuildContext c, _WorkoutData d) {
     final p = P.of(c);
     final loc = AppLocalizations.of(c);
+    final de = Localizations.localeOf(c).languageCode == 'de';
     return [
       Surface(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           // ONE ROW in the parent card — no nested box: tick = hourly sweep,
-          // ↻ = fetch NOW (only meaningful while the tick is on). The
+          // ↻ = fetch once independently. The
           // refresh tap is the only thing that ever prompts for access.
           Row(
             children: [
@@ -808,12 +811,12 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
               ),
               Pressable(
                 semanticLabel: loc?.workoutFetchNowLabel ?? 'Fetch workouts now',
-                onTap: (!_autoImport || _importing)
+                onTap: _importing
                     ? null
                     : () => unawaited(_importWorkouts()),
                 child: Padding(
                   padding: const EdgeInsets.all(S.x2),
-                  child: _importing || !_autoImport
+                  child: _importing
                       ? HealthIcon(LucideIcons.refreshCw, size: 18, color: p.ink3)
                       : HealthIcon(LucideIcons.refreshCw,
                           size: 18, color: p.ink),
@@ -821,6 +824,13 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
               ),
             ],
           ),
+          Text(de
+              ? 'Deine Uhr fehlt? Aktiviere in der Hersteller-App den Export nach $storeName. ↻ lädt einmal, der Haken aktiviert den stündlichen Import.'
+              : 'Watch missing? Enable workout export to $storeName in its app. ↻ imports once. The check mark enables hourly imports.',
+              style: F.cap.copyWith(color: p.ink2)),
+          const SizedBox(height: S.x3),
+          BigButton(de ? 'TCX-Datei importieren' : 'Import TCX file',
+              soft: true, color: C.blue, onTap: _importing ? null : _pickTcx),
           if (_importNote != null) ...[
             const SizedBox(height: S.x3),
             Text(
@@ -832,6 +842,56 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
         ]),
       ),
     ];
+  }
+
+  Future<void> _pickTcx() async {
+    if (_importing) return;
+    final de = Localizations.localeOf(context).languageCode == 'de';
+    setState(() {
+      _importing = true;
+      _importNote = null;
+    });
+    try {
+      final result = await FilePicker.platform.pickFiles(type: FileType.any);
+      if (result == null || !mounted) return;
+      final file = result.files.single;
+      if (!file.name.toLowerCase().endsWith('.tcx') || file.size > maxTcxBytes || file.path == null) {
+        throw const FormatException();
+      }
+      final rows = await readTcx(file.path!);
+      if (!mounted) return;
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(de ? 'Trainings importieren?' : 'Import workouts?'),
+          content: Text(de
+            ? '${rows.length} Einträge ohne GPS oder Puls. Der Verlauf zeigt die letzten 31 Tage. Bereits über $storeName importierte Trainings können doppelt erscheinen.'
+            : '${rows.length} entries without GPS or heart rate. History shows the last 31 days. Workouts already imported via $storeName may appear twice.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c), child: Text(MaterialLocalizations.of(c).cancelButtonLabel)),
+            TextButton(onPressed: () => Navigator.pop(c, true), child: Text(de ? 'Importieren' : 'Import')),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      final count = await saveTcx(rows);
+      if (!mounted) return;
+      setState(() {
+        _importFailed = false;
+        _importNote = de ? 'TCX · $count gespeichert oder aktualisiert' : 'TCX · $count saved or updated';
+        _load = _loadWorkoutData(context.read<AppState>());
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _importFailed = true;
+        _importNote = de
+            ? 'Import fehlgeschlagen. Wähle eine TCX-Datei mit Trainings und Zeitstempeln bis 6 MiB.'
+            : 'Import failed. Choose a TCX activity file with timestamps up to 6 MiB.';
+      });
+    } finally {
+      if (mounted) setState(() => _importing = false);
+    }
   }
 
   bool _importing = false;

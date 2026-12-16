@@ -249,6 +249,11 @@ void main() {
           await settleLiveGuide(t, frames: 18);
           expect(find.text('≈ 6.842'), findsOneWidget);
           expect(find.text('141 / 17 min'), findsOneWidget);
+          await tap(find.text('Schrittkarte ansehen'));
+          expect(find.text('Schrittkarte teilen'), findsOneWidget);
+          expect(find.text('≈ 6842'), findsOneWidget);
+          Navigator.of(t.element(find.text('Schrittkarte teilen'))).pop();
+          await settleLiveGuide(t);
           await tap(find.text('Vorwoche'));
           await settleLiveGuide(t);
           expect(find.text('TAGESMITTEL'), findsOneWidget);

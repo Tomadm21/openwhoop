@@ -7,6 +7,7 @@
 // workout was just re-added. See health_workout_import.dart sync().
 
 import 'dart:io';
+import 'package:openstrap_edge/health/tcx_import.dart';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,6 +129,45 @@ void main() {
   tearDown(() async {
     await LocalDb.close();
     await databaseFactory.deleteDatabase(p.join(dir.path, LocalDb.dbName));
+  });
+
+  const tcx = """<TrainingCenterDatabase xmlns="urn:tcx"><Activities>
+  <Activity Sport="Running"><Lap StartTime="2026-01-02T11:00:00+01:00">
+  <DistanceMeters>321</DistanceMeters></Lap><Lap StartTime="2026-01-02T10:01:00Z">
+  <DistanceMeters>123</DistanceMeters><Calories>42</Calories><Track><Trackpoint>
+  <Time>2026-01-02T10:03:00Z</Time></Trackpoint></Track></Lap></Activity>
+  </Activities></TrainingCenterDatabase>""";
+
+  test(
+    'TCX summaries survive health reconciliation and respect deletions',
+    () async {
+      final file = File(p.join(dir.path, 'run.tcx'));
+      await file.writeAsString(tcx);
+      final rows = await readTcx(file.path);
+      final row = rows.single;
+      expect(row.endTs - row.startTs, 180);
+      expect(row.energyKcal, isNull);
+      expect(row.distanceM, 444);
+      await saveTcx(rows);
+      await saveTcx(rows);
+      await LocalDb.deleteImportedWorkoutsMissing(row.startTs, row.endTs, {});
+      expect((await LocalDb.importedWorkouts()).single['uuid'], row.uuid);
+      await rememberDeletedUuid(row.uuid);
+      await LocalDb.deleteImportedWorkout(row.uuid);
+      expect(await saveTcx(rows), 0);
+      expect(await LocalDb.importedWorkouts(), isEmpty);
+    },
+  );
+
+  test('TCX rejects missing time zones, invalid values and DTDs', () {
+    for (final text in [
+      tcx.replaceFirst('+01:00', ''),
+      tcx.replaceFirst('321', 'NaN'),
+      '<!DOCTYPE a>$tcx',
+      tcx.replaceFirst('10:03', '09:59'),
+    ]) {
+      expect(() => parseTcx(text), throwsFormatException);
+    }
   });
 
   test('a fully-tombstoned read reports zero, not the pre-filter count',
