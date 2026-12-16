@@ -749,10 +749,10 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
           'Delete this ${w.activity.displayName(context).toLowerCase()}?',
       body: w.importedFrom == null
           ? (loc?.workoutDeleteBodyOwn(storeName) ??
-              'It disappears from Taktlio. A copy in $storeName, if there is '
+              'It disappears from Pulshain. A copy in $storeName, if there is '
                   'one, stays where it is.')
           : (loc?.workoutDeleteBodyImported(storeName) ??
-              'It disappears from Taktlio and will not be re-imported. '
+              'It disappears from Pulshain and will not be re-imported. '
                   'The original in $storeName stays.'),
     );
     if (!ok || !mounted) return;

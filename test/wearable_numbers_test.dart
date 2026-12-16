@@ -65,7 +65,7 @@ void main() {
       await _pump(t, const WearableCell('resting_hr', _rhr, device: _device));
       expect(find.text('Resting heart rate'), findsOneWidget);
       expect(find.textContaining('52'), findsOneWidget);
-      expect(find.text('Calculated by Taktlio from Garmin watch · 1-min heart rate'),
+      expect(find.text('Calculated by Pulshain from Garmin watch · 1-min heart rate'),
           findsOneWidget);
       expect(find.textContaining('54'), findsNothing,
           reason: "the device's value waits behind the tap");
@@ -136,7 +136,7 @@ void main() {
           t,
           const WearableCell('resting_hr', _rhr,
               device: _device, sideBySide: true));
-      expect(find.text('Taktlio'), findsOneWidget);
+      expect(find.text('Pulshain'), findsOneWidget);
       expect(find.text(_device), findsOneWidget);
       expect(find.textContaining('52'), findsOneWidget);
       expect(find.textContaining('54'), findsOneWidget);
@@ -149,7 +149,7 @@ void main() {
               device: _device, sideBySide: true));
       await t.tap(find.text('Resting heart rate'));
       await t.pumpAndSettle();
-      expect(find.textContaining('Calculated by Taktlio from Garmin watch'), findsOneWidget);
+      expect(find.textContaining('Calculated by Pulshain from Garmin watch'), findsOneWidget);
     });
 
     testWidgets('a device-only row leaves ours not available', (t) async {
@@ -175,7 +175,7 @@ void main() {
           const WearableCell('readiness', cell, device: 'Ultrahuman ring'));
       expect(find.text('Provisional'), findsOneWidget);
       expect(
-          find.text('Calculated by Taktlio from Ultrahuman ring · resting heart rate and skin '
+          find.text('Calculated by Pulshain from Ultrahuman ring · resting heart rate and skin '
               'temperature only (partial)'),
           findsOneWidget);
     });
@@ -517,7 +517,7 @@ void main() {
       ];
       expect(labels, ['readiness', 'resting_hr', 'steps']);
       expect(find.text('Estimated'), findsOneWidget);
-      expect(find.text('Calculated by Taktlio from Garmin watch · 1-min heart rate'),
+      expect(find.text('Calculated by Pulshain from Garmin watch · 1-min heart rate'),
           findsOneWidget);
       expect(find.text("Device value"), findsOneWidget);
     });
@@ -532,7 +532,7 @@ void main() {
               cells: cells,
               sideBySide: true,
               showEstimates: false));
-      expect(find.text('Taktlio'), findsWidgets);
+      expect(find.text('Pulshain'), findsWidgets);
       expect(find.text('Only an estimate is available. Hidden in Settings.'), findsOneWidget);
     });
 

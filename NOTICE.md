@@ -1,10 +1,10 @@
-# Taktlio — notices and modifications
+# Pulshain — notices and modifications
 
-Taktlio is an independent, modified version of [OpenStrap Edge](https://github.com/OpenStrap/edge), maintained by [Tomadm21](https://github.com/Tomadm21). Changes through **2026-12-16** include the Taktlio name and runner icon, application identifiers, German localization, strength training plans, nutrition tracking and the iPhone preview workflow.
+Pulshain is an independent, modified version of [OpenStrap Edge](https://github.com/OpenStrap/edge), maintained by [Tomadm21](https://github.com/Tomadm21). Changes through **2026-12-16** include the Pulshain name and runner icon, application identifiers, German localization, strength training plans, nutrition tracking and the iPhone preview workflow.
 
 The code is available under the [GNU Affero General Public License, version 3](LICENSE). See the [original copyright notice](NOTICE) and [upstream trademark policy](TRADEMARKS.md). The iPhone preview ZIP includes a link to the exact source revision in `SOURCE.txt`. The pinned protocol and analytics revisions are listed in [pubspec.yaml](pubspec.yaml).
 
-Taktlio is not affiliated with, sponsored by or endorsed by WHOOP, Inc. or OpenStrap. Device names identify compatible hardware. Trademarks belong to their respective owners.
+Pulshain is not affiliated with, sponsored by or endorsed by WHOOP, Inc. or OpenStrap. Device names identify compatible hardware. Trademarks belong to their respective owners.
 
 ## wger exercise data
 

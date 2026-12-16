@@ -431,7 +431,7 @@ class ProfileHomeView extends StatelessWidget {
               l?.profileGithubTitle ?? 'GitHub',
               onTap: () => open3rdPartyLink(kGithubUrl)),
           SetRow(LucideIcons.messagesSquare, C.indigo, 'GitHub Issues',
-              sub: 'Tomadm21/taktlio',
+              sub: 'Tomadm21/pulshain',
               onTap: () => open3rdPartyLink(kIssuesUrl)),
         ]),
       ],

@@ -139,48 +139,48 @@
         }
       }
     },
-    "Open Taktlio on your iPhone and sync your band.": {
+    "Open Pulshain on your iPhone and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Band am iPhone abgleichen. Dazu Taktlio öffnen."
+            "value": "Band am iPhone abgleichen. Dazu Pulshain öffnen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Taktlio en tu iPhone y sincroniza tu banda."
+            "value": "Abre Pulshain en tu iPhone y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Taktlio sur votre iPhone et synchronisez votre bracelet."
+            "value": "Ouvrez Pulshain sur votre iPhone et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अपने iPhone पर Taktlio खोलें और अपना बैंड सिंक करें।"
+            "value": "अपने iPhone पर Pulshain खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Taktlio на iPhone и синхронизируйте браслет."
+            "value": "Откройте Pulshain на iPhone и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Taktlio บน iPhone แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Pulshain บน iPhone แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 iPhone 上打开 Taktlio 并同步你的手环。"
+            "value": "在 iPhone 上打开 Pulshain 并同步你的手环。"
           }
         }
       }
@@ -461,48 +461,48 @@
         }
       }
     },
-    "Keep iPhone nearby, turn on Bluetooth, and open Taktlio.": {
+    "Keep iPhone nearby, turn on Bluetooth, and open Pulshain.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone in der Nähe halten, Bluetooth aktivieren und Taktlio öffnen."
+            "value": "iPhone in der Nähe halten, Bluetooth aktivieren und Pulshain öffnen."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mantén el iPhone cerca, activa Bluetooth y abre Taktlio."
+            "value": "Mantén el iPhone cerca, activa Bluetooth y abre Pulshain."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Garde l’iPhone à proximité, active le Bluetooth et ouvre Taktlio."
+            "value": "Garde l’iPhone à proximité, active le Bluetooth et ouvre Pulshain."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone पास रखें, Bluetooth चालू करें और Taktlio खोलें।"
+            "value": "iPhone पास रखें, Bluetooth चालू करें और Pulshain खोलें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Держите iPhone рядом, включите Bluetooth и откройте Taktlio."
+            "value": "Держите iPhone рядом, включите Bluetooth и откройте Pulshain."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "วาง iPhone ไว้ใกล้ๆ เปิด Bluetooth แล้วเปิด Taktlio"
+            "value": "วาง iPhone ไว้ใกล้ๆ เปิด Bluetooth แล้วเปิด Pulshain"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将 iPhone 放在附近，开启蓝牙并打开 Taktlio。"
+            "value": "将 iPhone 放在附近，开启蓝牙并打开 Pulshain。"
           }
         }
       }

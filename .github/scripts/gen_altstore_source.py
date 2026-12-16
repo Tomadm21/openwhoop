@@ -47,11 +47,11 @@ def main() -> None:
     date = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT00:00:00Z")
 
     source = {
-        "name": "Taktlio",
+        "name": "Pulshain",
         "identifier": f"{bundle_id}.altstore-source",
         "apps": [
             {
-                "name": "Taktlio",
+                "name": "Pulshain",
                 "bundleIdentifier": bundle_id,
                 "developerName": "Tomadm21",
                 "subtitle": "A health app for your wearables",
@@ -66,7 +66,7 @@ def main() -> None:
                     {
                         "version": version,
                         "date": date,
-                        "localizedDescription": f"Taktlio {version}. See the GitHub release notes for details.",
+                        "localizedDescription": f"Pulshain {version}. See the GitHub release notes for details.",
                         "downloadURL": download_url,
                         "size": size,
                         "minOSVersion": min_os,

@@ -5,13 +5,13 @@ Thanks for looking. This is a small project and PRs genuinely get read.
 ## Which repo does my change go in?
 
 This is the one thing worth getting right before you start, because it decides
-where the code lives. Taktlio is three packages and the split is strict:
+where the code lives. Pulshain is three packages and the split is strict:
 
 | Your change | Repo |
 |---|---|
-| A new record type, opcode, event, or anything about the bytes on the wire | [**protocol**](https://github.com/Tomadm21/taktlio/tree/protocol) |
+| A new record type, opcode, event, or anything about the bytes on the wire | [**protocol**](https://github.com/Tomadm21/pulshain/tree/protocol) |
 | A new metric, or a change to how an existing number is computed | [**analytics**](https://github.com/Tomadm21/analytics) |
-| Bluetooth reliability, storage, background sync, UI, anything app-shaped | [**Taktlio**](https://github.com/Tomadm21/taktlio) (here) |
+| Bluetooth reliability, storage, background sync, UI, anything app-shaped | [**Pulshain**](https://github.com/Tomadm21/pulshain) (here) |
 
 If you're not sure, open an issue first and ask — it's cheaper than moving code
 between repos afterwards.
@@ -83,8 +83,8 @@ files by ownership. Build steps and how the pieces fit together are in
 ## Running it
 
 ```bash
-git clone https://github.com/Tomadm21/taktlio.git
-cd taktlio
+git clone https://github.com/Tomadm21/pulshain.git
+cd pulshain
 flutter pub get --enforce-lockfile
 flutter run
 ```
@@ -198,7 +198,7 @@ Open a PR.
 
 If you've worked out a field, an opcode, or an event we don't decode yet, that's
 one of the most valuable things you can contribute. Open an issue in
-[protocol](https://github.com/Tomadm21/taktlio/issues) with the raw bytes, what
+[protocol](https://github.com/Tomadm21/pulshain/issues) with the raw bytes, what
 you think the field is, and how you convinced yourself. A lot of the current
 event table is empirical guesswork by one person — more eyes genuinely helps.
 
@@ -212,7 +212,7 @@ Facts about a protocol are fine. Someone else's source code is not.
 
 ## License
 
-Taktlio is licensed under AGPL-3.0 (see [LICENSE](LICENSE)). By contributing, you
+Pulshain is licensed under AGPL-3.0 (see [LICENSE](LICENSE)). By contributing, you
 agree that your contributions are licensed under the same AGPL-3.0 terms. You keep the
 copyright in your work.
 

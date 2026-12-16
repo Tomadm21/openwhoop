@@ -38,15 +38,15 @@ jobs:
           version=$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")
           build=$(plutil -extract CFBundleVersion raw "$app/Info.plist")
           grep -Fx "version: $version+$build" pubspec.yaml
-          test "$(plutil -extract CFBundleDisplayName raw "$app/Info.plist")" = Taktlio
-          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = de.tomadm.taktlio
+          test "$(plutil -extract CFBundleDisplayName raw "$app/Info.plist")" = Pulshain
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = de.tomadm.pulshain
           test -s "$app/Assets.car"
           test -s "$app/Runner"
           # A personal re-sign changes the phone ID referenced by the Watch app.
           mkdir Payload
           mv "$app" Payload/Runner.app
           rm -rf Payload/Runner.app/Watch
-          name="Taktlio-$version-$build-unsigned"
+          name="Pulshain-$version-$build-unsigned"
           zip -qry "$name.ipa" Payload
           unzip -tq "$name.ipa"
           shasum -a 256 "$name.ipa" | tee "$name.sha256" >> "$GITHUB_STEP_SUMMARY"

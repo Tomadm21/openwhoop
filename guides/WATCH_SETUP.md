@@ -1,6 +1,6 @@
 # Apple Watch companion
 
-Taktlio mirrors your iPhone’s daily metrics on a paired Apple Watch. The phone syncs the band and calculates the metrics. The Watch displays snapshots and caches the latest one. This build has no Watch complications or direct band pairing.
+Pulshain mirrors your iPhone’s daily metrics on a paired Apple Watch. The phone syncs the band and calculates the metrics. The Watch displays snapshots and caches the latest one. This build has no Watch complications or direct band pairing.
 
 ## Install from source
 

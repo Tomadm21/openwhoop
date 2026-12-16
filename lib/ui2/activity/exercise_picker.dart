@@ -262,7 +262,7 @@ class _ExercisePickerState extends State<_ExercisePicker> {
             Pressable(
               onTap: () => launchUrl(
                 Uri.parse(
-                  'https://github.com/Tomadm21/taktlio/blob/main/NOTICE.md'
+                  'https://github.com/Tomadm21/pulshain/blob/main/NOTICE.md'
                   '#wger-exercise-data',
                 ),
                 mode: LaunchMode.externalApplication,

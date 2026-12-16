@@ -10,12 +10,12 @@ struct ShortcutSyncFailure: LocalizedError {
     switch code {
     case "bluetoothUnavailable": return "Bluetooth is unavailable."
     case "bandUnreachable": return "The paired band could not be reached."
-    case "permissionDenied": return "Allow Taktlio to use Bluetooth in Settings."
-    case "notPaired": return "Open Taktlio and pair your band first."
-    case "setupRequired": return "Finish accessory setup in Taktlio before syncing."
-    case "timedOut": return "Taktlio did not finish the sync before its execution deadline."
+    case "permissionDenied": return "Allow Pulshain to use Bluetooth in Settings."
+    case "notPaired": return "Open Pulshain and pair your band first."
+    case "setupRequired": return "Finish accessory setup in Pulshain before syncing."
+    case "timedOut": return "Pulshain did not finish the sync before its execution deadline."
     case "cancelled": return "Sync was cancelled."
-    default: return "Taktlio could not complete the sync. Open Taktlio to check the connection and storage."
+    default: return "Pulshain could not complete the sync. Open Pulshain to check the connection and storage."
     }
   }
 }
@@ -40,7 +40,7 @@ struct ShortcutSyncReply {
   var message: String {
     switch status {
     case "complete": return "Band data synchronized."
-    case "partial": return "Sync is incomplete. Saved data is retained; run Sync Data again or open Taktlio to catch up."
+    case "partial": return "Sync is incomplete. Saved data is retained; run Sync Data again or open Pulshain to catch up."
     default: return "A sync request is already active; no second sync was started."
     }
   }
@@ -52,9 +52,9 @@ enum ShortcutBuzzReply: String {
   var message: String {
     switch self {
     case .buzzed: return "Band buzzed."
-    case .notConnected: return "Not buzzed: Taktlio isn't connected to your band right now."
-    case .failed: return "Not buzzed: Taktlio could not send the buzz."
-    case .timedOut: return "Not buzzed: Taktlio did not answer in time."
+    case .notConnected: return "Not buzzed: Pulshain isn't connected to your band right now."
+    case .failed: return "Not buzzed: Pulshain could not send the buzz."
+    case .timedOut: return "Not buzzed: Pulshain did not answer in time."
     }
   }
 }

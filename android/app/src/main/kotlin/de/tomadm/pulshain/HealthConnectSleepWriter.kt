@@ -1,4 +1,4 @@
-package de.tomadm.taktlio
+package de.tomadm.pulshain
 
 import android.content.Context
 import android.util.Log
@@ -220,7 +220,7 @@ object HealthConnectSleepWriter {
             startZoneOffset = zoneRules.getOffset(start),
             endTime = end,
             endZoneOffset = zoneRules.getOffset(end),
-            title = "Taktlio sleep",
+            title = "Pulshain sleep",
             stages = stages,
             metadata = Metadata(
                 recordingMethod = Metadata.RECORDING_METHOD_AUTOMATICALLY_RECORDED,

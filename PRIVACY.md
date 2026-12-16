@@ -1,58 +1,47 @@
-# Privacy Policy — Taktlio
+# Privacy Policy — Pulshain
 
 _Last updated: December 16, 2026_
 
-Taktlio ("the App") is an independent, open-source project. It is not affiliated
+Pulshain ("the App") is an independent, open-source project. It is not affiliated
 with, sponsored by, or endorsed by WHOOP, Inc.
 
-**How the App is distributed**
-Taktlio is available as [source code](https://github.com/Tomadm21/taktlio).
+## What the iPhone preview includes
 
-**We do not collect your health data**
-Your health information is processed and stored entirely on your device. We do
-not upload it, we do not operate a backend that receives it, and we never see
-it — *unless you explicitly switch on health data contribution, or separately
-enable AI Coach or Health app integration, described below, which send specific
-data to services you configure, or attach your database to an issue report.*
+The [unsigned iPhone preview](guides/IOS_SIDELOAD.md) and a standard [source build](README.md#get-started) use local storage. The preview has no Firebase project, health database contribution or automatic update checks configured. The [build workflow](.github/workflows/iphone.yml) and [source](https://github.com/Tomadm21/pulshain) are public.
+
+Optional network features such as barcode lookups, AI coaching and external integrations are described below. An export or diagnostic archive leaves the app only when you choose a destination. That destination can retain your data.
+
+## Builds with health data contribution enabled
 
 Health data contribution is **off by default**, and it is off unless you turn
 it on yourself in Settings › Privacy › "Contribute my health data". When it is
 on, and only then, the App uploads a compressed copy of its **entire local
 database** — every derived day and every raw sensor row from the band — at most
-once a day, and only while you are on Wi-Fi and charging. It is used to improve
-the App's algorithms. Our server keeps only the most recent copy per device.
+once a day, and only while you are on Wi-Fi and charging. The operator of the configured server controls how long it keeps the data. Check its policy before enabling this feature.
 
 You can switch it off at any time from the same row, and nothing further is
 uploaded from that moment. The App will then tell you the date of the last
 upload that did happen, because switching a thing off does not un-send what was
 already sent.
 
-Taktlio is open source, and this feature sits behind a compile-time flag
+Pulshain is open source, and this feature sits behind a compile-time flag
 (`kHealthDataContributionEnabled`, see `lib/telemetry/health_uploader.dart`).
 An independent developer can enable it in their *own*, separately-built copy
 pointed at a backend of their own choosing. That is their software and their
 responsibility; it is not covered by this policy.
 
-**Anonymous diagnostics**
-Aside from the optional, user-initiated things described here, the App sends
-basic crash/error and performance monitoring off your device, via Firebase
-(Google) — Crashlytics, Performance Monitoring, and Analytics. This is **off by
-default**: nothing is collected until you turn it on in Settings › Privacy ›
-"Crash reports", and turning it back off stops any further collection
-immediately. It never includes your health data — only crash reports, basic
-device info (OS/model/app version), your phone's and band's battery level,
-whether the band is connected, and coarse performance timing. It does not
-include the band's serial number or any other hardware identifier. This data is
-handled under Firebase's own privacy and security practices, not a system we
-built or operate ourselves — see Google's Firebase privacy & security
-documentation: https://firebase.google.com/support/privacy.
+## Diagnostics and optional services
+
+**Firebase diagnostics**
+
+A build with Firebase configured can send crash reports and performance information to Google via Crashlytics, Performance Monitoring and Analytics. Collection is **off by default**. You can opt in or out in Settings › Privacy › Crash reports. Reports can include device information, the app version, battery levels, band connection status and performance timing. See [Firebase privacy and security](https://firebase.google.com/support/privacy).
 
 **Issue reports**
 Settings › Privacy › "Report an issue" builds an **unencrypted ZIP** locally.
 The archive includes your description, device and app details, install ID,
 paired sensors, recent logs and any screenshot you add. The last 14 days of
 health data with daily scores and settings or the entire database can be
-included explicitly. Both switches start off. Taktlio does not upload this
+included explicitly. Both switches start off. Pulshain does not upload this
 file. The system share sheet lets you select a destination, which may upload
 or retain it. Never attach the archive to a public issue.
 
@@ -69,11 +58,11 @@ and request time to that server. These builds include a switch under Privacy.
 
 **Optional WHOOP screenshot entry on iOS**
 
-When you tap “Read WHOOP screenshot”, the iOS photo picker gives Taktlio access to the single image you select. Apple Vision reads text and its position on the device. Taktlio does not request access to the whole library, upload the image, or retain the image or raw recognition output. Check that the selected day or workout matches the screenshot. Recognized values are editable suggestions. Saving the form records only the confirmed values in the same journal, stress log or workout as manual entry. The normal backup settings for those records apply.
+When you tap “Read WHOOP screenshot”, the iOS photo picker gives Pulshain access to the single image you select. Apple Vision reads text and its position on the device. Pulshain does not request access to the whole library, upload the image, or retain the image or raw recognition output. Check that the selected day or workout matches the screenshot. Recognized values are editable suggestions. Saving the form records only the confirmed values in the same journal, stress log or workout as manual entry. The normal backup settings for those records apply.
 
 **Optional food camera and keyboard dictation on iOS**
 
-When you choose the food camera, the app requests camera access. Apple Vision processes the picture in memory on your iPhone. The app shows possible food names and packaging text for review. It does not save or upload the picture or any unused suggestions. The form can receive your selected text and a portion you confirm. On a plate photo, you can count pieces or mark two areas of the same food and enter the known weight of one portion. Taktlio estimates the other weight by area only after you confirm comparable thickness and perspective. The image, outlines and reference weight stay in memory. The diary stores the accepted quantity and marks area estimates. When you review amounts written in the text, the app can match foods and units to your own local recipes and foods. You confirm the portions before the app saves them. The app does not infer nutrients from the image. Keyboard dictation follows your keyboard and iOS settings. The app receives the entered text and has no access to the audio.
+When you choose the food camera, the app requests camera access. Apple Vision processes the picture in memory on your iPhone. The app shows possible food names and packaging text for review. It does not save or upload the picture or any unused suggestions. The form can receive your selected text and a portion you confirm. On a plate photo, you can count pieces or mark two areas of the same food and enter the known weight of one portion. Pulshain estimates the other weight by area only after you confirm comparable thickness and perspective. The image, outlines and reference weight stay in memory. The diary stores the accepted quantity and marks area estimates. When you review amounts written in the text, the app can match foods and units to your own local recipes and foods. You confirm the portions before the app saves them. The app does not infer nutrients from the image. Keyboard dictation follows your keyboard and iOS settings. The app receives the entered text and has no access to the audio.
 
 **Barcode lookup for food logging**
 The food log can read a barcode with the camera and fill in the nutrition
@@ -232,7 +221,7 @@ configure:
 
 - **WHOOP account** — only when you tap the account link, the system browser
   opens https://app.whoop.com/. WHOOP receives the browser request, including
-  your IP address and any cookies for its site. Taktlio never sees your credentials.
+  your IP address and any cookies for its site. Pulshain never sees your credentials.
 - **WHOOP export instructions** — tapping the help link opens
   https://support.whoop.com/s/article/How-to-Export-Your-Data?language=en_US
   in your browser. The browser sends the usual request information to WHOOP.
@@ -242,18 +231,14 @@ configure:
 **What we don't do**
 We do not sell your data. We do not send your health data to WHOOP, Inc. or
 any advertising network. We do not require a WHOOP account or credentials to
-use the App. We do not operate a backend that stores your health data, except an issue
-report you choose to send with your database attached (see Issue reports).
+use the App. Issue reports are created locally. You choose where to share them.
 
 **Your controls**
-Every one of these is a row in Settings › Privacy, and each takes effect the
-moment you tap it:
-- **Crash reports** — off by default; turning it off stops any further
-  collection immediately.
-- **Contribute my health data** — off by default; turning it off stops any
-  further upload immediately, and the App tells you when the last one was.
-- **Check for updates** — turning it off stops the App making any network
-  request of its own accord.
+Settings › Privacy shows the controls available for your build.
+
+- **Crash reports** — off by default.
+- **Contribute my health data** — available in builds configured for contribution. Disabling it stops future uploads.
+- **Check for updates** — controls update requests in supported Android builds.
 - **Look barcodes up online** — on by default; turning it off stops any
   further lookup immediately, and the food log keeps working by hand.
 
@@ -272,11 +257,8 @@ copy of your numbers, and every scheduled reminder. The dialog lists what it
 covers. It is not reversible and the band cannot re-send history it has already
 handed over, so export first if you want a copy.
 
-Uninstalling the App deletes all of your locally stored data immediately.
-That's the whole picture *unless* you had separately enabled one of the
-optional integrations above — in that case, uninstalling stops the App from
-sending anything further, but does not reach back and delete data already
-sent:
+Uninstalling the app does not erase exported files, device backups or data already sent to other services. Manage those copies separately.
+
 - Anonymous diagnostics already sent to Firebase are retained and governed by
   Firebase's own practices (linked above), not by us.
 - Data already sent to your configured AI Coach provider (e.g. OpenAI) is
@@ -294,4 +276,4 @@ We may update this policy; material changes will be reflected here with an
 updated date.
 
 **Contact**
-For general questions, use [GitHub Issues](https://github.com/Tomadm21/taktlio/issues). Do not post personal data.
+For general questions, use [GitHub Issues](https://github.com/Tomadm21/pulshain/issues). Do not post personal data.

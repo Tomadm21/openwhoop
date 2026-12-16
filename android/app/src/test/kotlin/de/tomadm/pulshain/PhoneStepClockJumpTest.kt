@@ -1,4 +1,4 @@
-package de.tomadm.taktlio
+package de.tomadm.pulshain
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

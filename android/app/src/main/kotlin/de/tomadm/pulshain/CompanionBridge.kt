@@ -1,4 +1,4 @@
-package de.tomadm.taktlio
+package de.tomadm.pulshain
 
 import android.app.Activity
 import android.bluetooth.le.ScanFilter

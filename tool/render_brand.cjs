@@ -2,7 +2,7 @@
 // Renders the vector master at each native size without rewriting Xcode settings.
 const fs = require('node:fs');
 const sharp = require('sharp');
-const source = fs.readFileSync('docs/brand/taktlio.svg', 'utf8');
+const source = fs.readFileSync('docs/brand/pulshain.svg', 'utf8');
 const mono = source.replace('fill="url(#bg)"', 'fill="#000000"')
   .replace('fill="url(#ink)"', 'fill="#ffffff"');
 const adaptive = source.replace(/<rect[^>]+\/>/, '')
@@ -40,7 +40,7 @@ async function socialPreview() {
     }}).png().toBuffer();
     layers.push({input, top, left: 68});
   }
-  await label('Taktlio', 80, 700, '#ffffff', 231);
+  await label('Pulshain', 80, 700, '#ffffff', 231);
   await label('Sleep, recovery and strength', 33, 400, '#dedde7', 361);
   await label('training on your phone.', 33, 400, '#dedde7', 410);
   await label('iOS   /   Android     ·     Open source', 23, 700, '#87f2a4', 533);
@@ -54,7 +54,7 @@ async function socialPreview() {
     </radialGradient></defs>
     <rect width="1280" height="640" fill="url(#wash)"/>
   </svg>`);
-  await sharp(base).composite(layers).png().toFile('docs/brand/taktlio.png');
+  await sharp(base).composite(layers).png().toFile('docs/brand/pulshain.png');
 }
 async function main() {
   const readme = {width: 1092, height: 580, screenWidth: 266, gap: 7, left: 0, top: 0};

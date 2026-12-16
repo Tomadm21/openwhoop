@@ -1106,140 +1106,140 @@
         }
       }
     },
-    "Open Taktlio and sync your band.": {
+    "Open Pulshain and sync your band.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffne Taktlio und synchronisiere dein Band."
+            "value": "Öffne Pulshain und synchronisiere dein Band."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abre Taktlio y sincroniza tu banda."
+            "value": "Abre Pulshain y sincroniza tu banda."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ouvrez Taktlio et synchronisez votre bracelet."
+            "value": "Ouvrez Pulshain et synchronisez votre bracelet."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio खोलें और अपना बैंड सिंक करें।"
+            "value": "Pulshain खोलें और अपना बैंड सिंक करें।"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Откройте Taktlio и синхронизируйте браслет."
+            "value": "Откройте Pulshain и синхронизируйте браслет."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปิด Taktlio แล้วซิงค์สายรัดของคุณ"
+            "value": "เปิด Pulshain แล้วซิงค์สายรัดของคุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Taktlio 并同步你的手环。"
+            "value": "打开 Pulshain 并同步你的手环。"
           }
         }
       }
     },
-    "Taktlio · HRV not measured": {
+    "Pulshain · HRV not measured": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · HRV nicht gemessen"
+            "value": "Pulshain · HRV nicht gemessen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · VFC no medida"
+            "value": "Pulshain · VFC no medida"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · VFC non mesurée"
+            "value": "Pulshain · VFC non mesurée"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · HRV नहीं मापा गया"
+            "value": "Pulshain · HRV नहीं मापा गया"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · ВСР не измерена"
+            "value": "Pulshain · ВСР не измерена"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · ยังไม่ได้วัด HRV"
+            "value": "Pulshain · ยังไม่ได้วัด HRV"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · 未测量 HRV"
+            "value": "Pulshain · 未测量 HRV"
           }
         }
       }
     },
-    "Taktlio · no recent data": {
+    "Pulshain · no recent data": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · keine aktuellen Daten"
+            "value": "Pulshain · keine aktuellen Daten"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · sin datos recientes"
+            "value": "Pulshain · sin datos recientes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · aucune donnée récente"
+            "value": "Pulshain · aucune donnée récente"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · हाल का कोई डेटा नहीं"
+            "value": "Pulshain · हाल का कोई डेटा नहीं"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · нет свежих данных"
+            "value": "Pulshain · нет свежих данных"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · ไม่มีข้อมูลล่าสุด"
+            "value": "Pulshain · ไม่มีข้อมูลล่าสุด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taktlio · 暂无最新数据"
+            "value": "Pulshain · 暂无最新数据"
           }
         }
       }

@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const kGithubUrl = 'https://github.com/Tomadm21/taktlio';
+const kGithubUrl = 'https://github.com/Tomadm21/pulshain';
 const kIssuesUrl = '$kGithubUrl/issues';
 
 /// Open in the user's preferred external app.

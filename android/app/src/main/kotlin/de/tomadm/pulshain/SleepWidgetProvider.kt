@@ -1,4 +1,4 @@
-package de.tomadm.taktlio
+package de.tomadm.pulshain
 
 import android.appwidget.AppWidgetManager
 import android.content.Context

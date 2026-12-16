@@ -1,4 +1,4 @@
-# fdroiddata recipe draft. Copy to metadata/de.tomadm.taktlio.yml in
+# fdroiddata recipe draft. Copy to metadata/de.tomadm.pulshain.yml in
 # https://gitlab.com/fdroid/fdroiddata when opening the inclusion MR.
 #
 # prebuild swaps the two google-backed seams for their floss stand-ins in
@@ -9,13 +9,13 @@
 Categories:
   - Sports & Health
 License: AGPL-3.0-only
-SourceCode: https://github.com/Tomadm21/taktlio
-IssueTracker: https://github.com/Tomadm21/taktlio/issues
+SourceCode: https://github.com/Tomadm21/pulshain
+IssueTracker: https://github.com/Tomadm21/pulshain/issues
 
-AutoName: Taktlio
+AutoName: Pulshain
 
 RepoType: git
-Repo: https://github.com/Tomadm21/taktlio.git
+Repo: https://github.com/Tomadm21/pulshain.git
 
 Builds:
   - versionName: 0.10.0

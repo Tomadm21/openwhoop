@@ -1,4 +1,4 @@
-package de.tomadm.taktlio
+package de.tomadm.pulshain
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -39,18 +39,18 @@ object NativeChannels {
     private const val BLE_NATIVE_CHANNEL = "openstrap/ble_native"
     private const val STORAGE_CHANNEL = "openstrap/storage"
     const val TASKER_CHANNEL = "openstrap/tasker"
-    const val ACTION_DOUBLE_TAP = "de.tomadm.taktlio.DOUBLE_TAP"
+    const val ACTION_DOUBLE_TAP = "de.tomadm.pulshain.DOUBLE_TAP"
     private const val TASKER_TOKEN_KEY = "tasker_auth_token"
 
         /**
          * Outbound automation events broadcast as
-         * `de.tomadm.taktlio.<EVENT>` so an automation app can
+         * `de.tomadm.pulshain.<EVENT>` so an automation app can
          * filter on the action directly. Runtime-registered receivers (which is
          * what Tasker's "Intent Received" profile installs) still receive
          * implicit broadcasts on Android 8+; the O background restriction
          * applies to manifest-declared receivers.
          */
-        const val EVENT_ACTION_PREFIX = "de.tomadm.taktlio."
+        const val EVENT_ACTION_PREFIX = "de.tomadm.pulshain."
 
     // Real torch state per camera id, fed by a callback registered at startup
     // (its initial state arrives async, so it must be in before the first tap).
@@ -615,7 +615,7 @@ object NativeChannels {
 
     /** Send a broadcast intent so Tasker (or any automation app) can subscribe
      * to band double-taps. The intent action is
-     * `de.tomadm.taktlio.DOUBLE_TAP`; Tasker listens via
+     * `de.tomadm.pulshain.DOUBLE_TAP`; Tasker listens via
      * Event → Intent Received.
      */
     private fun sendTaskerBroadcast(ctx: Context) {

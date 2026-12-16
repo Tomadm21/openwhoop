@@ -823,7 +823,7 @@ void main() {
           ],
         };
 
-    testWidgets('a switcher offers Taktlio and each device; picking one '
+    testWidgets('a switcher offers Pulshain and each device; picking one '
         'says whose staging it is and what it cannot report', (t) async {
       await _pump(
         t,
@@ -838,7 +838,7 @@ void main() {
           ],
         ),
       );
-      expect(find.text('Taktlio'), findsOneWidget);
+      expect(find.text('Pulshain'), findsOneWidget);
       expect(find.text('Mi Band'), findsOneWidget);
       expect(find.text('Colmi ring'), findsOneWidget);
       expect(find.textContaining('Staged by'), findsNothing,
@@ -858,16 +858,16 @@ void main() {
       expect(find.text('Staged by Colmi ring'), findsOneWidget);
       expect(find.textContaining('does not report'), findsNothing);
 
-      await t.ensureVisible(find.text('Taktlio'));
+      await t.ensureVisible(find.text('Pulshain'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Taktlio'));
+      await t.tap(find.text('Pulshain'));
       await t.pumpAndSettle();
       expect(find.textContaining('Staged by'), findsNothing);
     });
 
     testWidgets('no device night means no switcher', (t) async {
       await _pump(t, SleepData(day: '2026-05-20', night: _night()));
-      expect(find.text('Taktlio'), findsNothing);
+      expect(find.text('Pulshain'), findsNothing);
     });
   });
 

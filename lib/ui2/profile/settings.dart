@@ -1106,7 +1106,7 @@ class MoreSettingsView extends StatelessWidget {
                           'Who this app is not, and whose data it uses',
                       onTap: () => launchUrl(
                           Uri.parse(
-                              'https://github.com/Tomadm21/taktlio/blob/main/NOTICE.md'),
+                              'https://github.com/Tomadm21/pulshain/blob/main/NOTICE.md'),
                           mode: LaunchMode.externalApplication)),
                 ]),
                 if (devMode)
@@ -2135,7 +2135,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                           if (android) ...[
                             const SizedBox(height: S.x3),
                             SelectableText(
-                              'de.tomadm.taktlio.SYNC_COMPLETE',
+                              'de.tomadm.pulshain.SYNC_COMPLETE',
                               style: F.cap.copyWith(color: p.ink),
                             ),
                             const SizedBox(height: S.x1),
@@ -2170,7 +2170,7 @@ class _AutomationSettingsState extends State<AutomationSettings> {
                             android
                                 ? (l?.settingsBuzzFromShortcutAndroidBody ??
                                     'Send '
-                                        'de.tomadm.taktlio.BUZZ_STRAP '
+                                        'de.tomadm.pulshain.BUZZ_STRAP '
                                         'with this token as the “token” string '
                                         'extra. Without it any app on the phone '
                                         'could buzz your band.')

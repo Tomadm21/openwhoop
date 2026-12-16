@@ -1,10 +1,10 @@
 <p align="center"><img src="docs/brand/tempo.png" width="88" height="88" alt=""></p>
-<h1 align="center">Taktlio</h1>
+<h1 align="center">Pulshain</h1>
 <p align="center"><strong>Open-source fitness tracking for iPhone and Android.</strong><br>
-Sync a compatible WHOOP band over Bluetooth. Track sleep, recovery and strength training on your phone without a Taktlio account.</p>
+Sync a compatible WHOOP band over Bluetooth. Track sleep, recovery and strength training on your phone without a Pulshain account.</p>
 <p align="center"><a href="guides/IOS_SIDELOAD.md">iPhone preview</a> &nbsp;·&nbsp; <a href="#build-from-source">Build from source</a> &nbsp;·&nbsp; <a href="#whoop-firmware-compatibility">Device compatibility</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Privacy</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a></p>
 
-![Today, Activity, Nutrition and Statistics in Taktlio with demo data](docs/brand/dashboard-en.png)
+![Today, Activity, Nutrition and Statistics in Pulshain with demo data](docs/brand/dashboard-en.png)
 
 > [!IMPORTANT]
 > **Check your firmware before pairing.** Users report missing history or live readings on some WHOOP 5.0 and MG bands running 50.43.1.0 or 50.43.2.0. The official app can install updates automatically. [Read the evidence and limitations](#whoop-firmware-compatibility).
@@ -18,11 +18,11 @@ Sync a compatible WHOOP band over Bluetooth. Track sleep, recovery and strength 
 | **Nutrition** | Log meals and compare protein and energy intake with your training goals. |
 | **Statistics** | Compare trends in sleep, recovery and training load across weeks. |
 
-[Explore the features](docs/FEATURES.md) · [Full-size demo screens](docs/brand/dashboard) · [Report device compatibility](https://github.com/Tomadm21/taktlio/issues/new?template=compatibility.yml)
+[Explore the features](docs/FEATURES.md) · [Full-size demo screens](docs/brand/dashboard) · [Report device compatibility](https://github.com/Tomadm21/pulshain/issues/new?template=compatibility.yml)
 
 ## Get started
 
-Back up existing data before switching apps or signing identities. The default app ID is `de.tomadm.taktlio`. Separate installations have separate databases.
+Back up existing data before switching apps or signing identities. The default app ID is `de.tomadm.pulshain`. Separate installations have separate databases.
 
 | Platform | Installation |
 | --- | --- |
@@ -35,8 +35,8 @@ Back up existing data before switching apps or signing identities. The default a
 Use [Flutter 3.41.6](https://docs.flutter.dev/install/archive) and a physical phone for Bluetooth. For iOS, configure signing after cloning and before running the app.
 
 ```sh
-git clone https://github.com/Tomadm21/taktlio.git
-cd taktlio
+git clone https://github.com/Tomadm21/pulshain.git
+cd pulshain
 flutter doctor
 flutter pub get --enforce-lockfile
 flutter devices
@@ -45,14 +45,14 @@ flutter run --release
 
 **Devices.** WHOOP 4.0, 5.0 and MG are the primary targets. Support for other wearables varies. See [features and experimental devices](docs/FEATURES.md).
 
-**Developers.** The app pins [protocol](https://github.com/Tomadm21/taktlio/tree/protocol) and [analytics](https://github.com/Tomadm21/analytics) to exact Git commits. See the [build guide](docs/DEVELOPMENT.md) and [test workflow](https://github.com/Tomadm21/taktlio/actions/workflows/test.yml).
+**Developers.** The app pins [protocol](https://github.com/Tomadm21/pulshain/tree/protocol) and [analytics](https://github.com/Tomadm21/analytics) to exact Git commits. See the [build guide](docs/DEVELOPMENT.md) and [test workflow](https://github.com/Tomadm21/pulshain/actions/workflows/test.yml).
 
-## Help improve Taktlio
+## Help improve Pulshain
 
-If Taktlio is useful to you, **star this repository** to help others find it. Here are three ways to contribute.
+If Pulshain is useful to you, **star this repository** to help others find it. Here are three ways to contribute.
 
-1. [Report compatibility](https://github.com/Tomadm21/taktlio/issues/new?template=compatibility.yml) with your band model, firmware, phone OS and which sync features worked.
-2. [Report a bug](https://github.com/Tomadm21/taktlio/issues/new?template=bug_report.yml) or [a questionable metric](https://github.com/Tomadm21/taktlio/issues/new?template=wrong_number.yml).
+1. [Report compatibility](https://github.com/Tomadm21/pulshain/issues/new?template=compatibility.yml) with your band model, firmware, phone OS and which sync features worked.
+2. [Report a bug](https://github.com/Tomadm21/pulshain/issues/new?template=bug_report.yml) or [a questionable metric](https://github.com/Tomadm21/pulshain/issues/new?template=wrong_number.yml).
 3. [Contribute a fix or translation](CONTRIBUTING.md). Include a small regression test for behavior changes.
 
 **Keep personal data private.** Never upload a diagnostic ZIP, a backup, a device identifier or health records to a public issue. See [security reporting](SECURITY.md) for sensitive problems.
@@ -94,7 +94,7 @@ a public/private-key signature scheme. The band checks WHOOP's signature;
 creating your own key pair cannot produce a token it will accept. The reported
 failure occurs after Bluetooth connects, when the band withholds sensor data.
 The reporter's token lasted about 45 days, but what happens at expiry or when
-membership ends remains unverified. Taktlio cannot mint or renew these tokens.
+membership ends remains unverified. Pulshain cannot mint or renew these tokens.
 
 **Release timing:** [users reported receiving 50.43.1.0 on October 19,
 2026](https://www.reddit.com/r/whoop/comments/1xa1r58/firmware_update_available_504310/).
@@ -106,16 +106,16 @@ unknown.** October 19 establishes that 50.43.1.0 was available by then; October 
 is the page date, not a confirmed firmware release date.
 
 If your band has already updated, the version alone does not prove it is locked.
-If you plan to switch to Taktlio later, keep your band off the official WHOOP
-app in the meantime. Taktlio cannot unlock affected firmware.
+If you plan to switch to Pulshain later, keep your band off the official WHOOP
+app in the meantime. Pulshain cannot unlock affected firmware.
 These reports do not establish a reliable downgrade.
 
 </details>
 
 ## License and attribution
 
-[Tomadm21](https://github.com/Tomadm21) maintains Taktlio as an independent project based on [OpenStrap Edge](https://github.com/OpenStrap/edge). This version focuses on German localization, strength planning and local coaching.
+[Tomadm21](https://github.com/Tomadm21) maintains Pulshain as an independent project based on [OpenStrap Edge](https://github.com/OpenStrap/edge). This version focuses on German localization, strength planning and local coaching.
 
 [AGPL-3.0](LICENSE) · [Third-party notices](NOTICE.md) · [Original project trademark policy](TRADEMARKS.md)
 
-Taktlio is independent of OpenStrap, WHOOP and other device manufacturers. It is not an official WHOOP app. Product names belong to their respective owners.
+Pulshain is independent of OpenStrap, WHOOP and other device manufacturers. It is not an official WHOOP app. Product names belong to their respective owners.

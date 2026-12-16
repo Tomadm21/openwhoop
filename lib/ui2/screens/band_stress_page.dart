@@ -16,7 +16,7 @@ Widget bandStressLink(BuildContext context, {required bool sleep}) {
     sleep
         ? (de ? 'Meine Schlafleistung' : 'My sleep performance')
         : (de ? 'Stressverlauf vom Band' : 'Band stress timeline'),
-    de ? 'Taktlio · aus deinen Pulsschlägen' : 'Taktlio · from your beat intervals',
+    de ? 'Pulshain · aus deinen Pulsschlägen' : 'Pulshain · from your beat intervals',
     () => Navigator.of(context).push(
       MaterialPageRoute<void>(builder: (_) => BandStressPage(sleep: sleep)),
     ),
@@ -189,8 +189,8 @@ class _BandStressState extends State<BandStressPage> with RevisionReload {
                       children: [
                         Text(
                           de
-                              ? 'Schlafleistung · Taktlio'
-                              : 'Sleep performance · Taktlio',
+                              ? 'Schlafleistung · Pulshain'
+                              : 'Sleep performance · Pulshain',
                           style: F.head.copyWith(color: p.ink),
                         ),
                         Text(
@@ -402,8 +402,8 @@ class _BandStressState extends State<BandStressPage> with RevisionReload {
                 const SizedBox(height: S.x3),
                 Text(
                   de
-                      ? 'Taktlio schätzt körperliche Anspannung aus Pulsabständen nach dem Synchronisieren. Das erlaubt keine Aussage über psychischen Stress. Die WHOOP-Skala ist separat.'
-                      : 'Taktlio estimates physical tension from pulse intervals after sync. It cannot identify psychological stress. The WHOOP scale is separate.',
+                      ? 'Pulshain schätzt körperliche Anspannung aus Pulsabständen nach dem Synchronisieren. Das erlaubt keine Aussage über psychischen Stress. Die WHOOP-Skala ist separat.'
+                      : 'Pulshain estimates physical tension from pulse intervals after sync. It cannot identify psychological stress. The WHOOP scale is separate.',
                   style: F.cap.copyWith(color: p.ink2),
                 ),
               ],

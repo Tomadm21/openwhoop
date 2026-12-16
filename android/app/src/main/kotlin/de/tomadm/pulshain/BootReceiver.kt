@@ -1,4 +1,4 @@
-package de.tomadm.taktlio
+package de.tomadm.pulshain
 
 import android.content.BroadcastReceiver
 import android.content.Context

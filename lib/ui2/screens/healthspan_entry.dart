@@ -206,8 +206,8 @@ class _HealthspanEntryState extends State<HealthspanEntry> {
       child: appleSubPage(context, de ? 'Langzeitwerte' : 'Long-term readings', [
         Text(
           de
-              ? 'Übertrage WHOOP Age und Alterungstempo aus WHOOP. Magermasse kannst du von einer Körperanalyse übernehmen. Taktlio speichert diese Angaben als Selbsteinträge und verwendet sie nur für den Verlauf.'
-              : 'Copy WHOOP Age and pace of aging from WHOOP. Use a body composition reading for lean mass. Taktlio saves these as self-reports for tracking only.',
+              ? 'Übertrage WHOOP Age und Alterungstempo aus WHOOP. Magermasse kannst du von einer Körperanalyse übernehmen. Pulshain speichert diese Angaben als Selbsteinträge und verwendet sie nur für den Verlauf.'
+              : 'Copy WHOOP Age and pace of aging from WHOOP. Use a body composition reading for lean mass. Pulshain saves these as self-reports for tracking only.',
           style: F.subhead.copyWith(color: p.ink2),
         ),
         LinkRow(

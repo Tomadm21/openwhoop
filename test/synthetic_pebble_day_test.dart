@@ -252,7 +252,7 @@ void main() {
     expect(
         sourceLine(lookupAppLocalizations(const Locale('en')), MetricClass.ours,
             kStrapReadinessMethod, 'Pebble'),
-        "Calculated by Taktlio from Pebble · resting heart rate and a strap's "
+        "Calculated by Pulshain from Pebble · resting heart rate and a strap's "
         'beat-to-beat intervals');
   });
 

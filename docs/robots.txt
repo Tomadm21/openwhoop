@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tomadm21.github.io/taktlio/sitemap.xml
+Sitemap: https://tomadm21.github.io/pulshain/sitemap.xml

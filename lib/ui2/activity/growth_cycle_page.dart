@@ -418,7 +418,7 @@ class _GrowthCyclePageState extends State<GrowthCyclePage> {
           ? 'Krafttage erfasst · ${week.loggedDays}   Sätze · ${week.sets == 0 ? '—' : week.sets}'
           : 'Days logged · ${week.loggedDays}   Sets · ${week.sets == 0 ? '—' : week.sets}';
       return '$log\nØ ${de ? 'Schlaf' : 'Sleep'} · $sleep\n${week.nights}/7 ${de ? 'Nächte' : 'nights'}'
-          '${local > 0 ? ' · $local Taktlio' : ''}${week.whoopNights > 0 ? ' · ${week.whoopNights} WHOOP' : ''}';
+          '${local > 0 ? ' · $local Pulshain' : ''}${week.whoopNights > 0 ? ' · ${week.whoopNights} WHOOP' : ''}';
     }
 
     return _group(de ? 'Dein Vorschlag' : 'Your suggestion', [

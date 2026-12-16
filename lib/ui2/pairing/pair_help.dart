@@ -95,7 +95,7 @@ class TroubleConnectingCard extends StatelessWidget {
           key: const ValueKey('trouble-link-issues'),
           icon: LucideIcons.messagesSquare,
           title: 'GitHub Issues',
-          sub: 'Tomadm21/taktlio',
+          sub: 'Tomadm21/pulshain',
           onTap: () => openOrSay(c, openLink, kIssuesUrl),
         ),
       ]),

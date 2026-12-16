@@ -85,7 +85,7 @@ private enum StrengthActionError: LocalizedError {
   case expired
   var errorDescription: String? {
     Locale.current.language.languageCode?.identifier == "de"
-        ? "Öffne Taktlio und prüfe den aktuellen Satz."
-        : "Open Taktlio to review the current set."
+        ? "Öffne Pulshain und prüfe den aktuellen Satz."
+        : "Open Pulshain to review the current set."
   }
 }

@@ -86,8 +86,8 @@ class _WhoopTransferState extends State<WhoopTransfer> {
       step(
         de ? 'Konto verwalten' : 'Manage account',
         de
-            ? 'Melde dich nur bei WHOOP an. Taktlio erhält keine Zugangsdaten und verbindet sich nicht mit deinem Konto.'
-            : 'Sign in only at WHOOP. Taktlio receives no credentials and does not connect to your account.',
+            ? 'Melde dich nur bei WHOOP an. Pulshain erhält keine Zugangsdaten und verbindet sich nicht mit deinem Konto.'
+            : 'Sign in only at WHOOP. Pulshain receives no credentials and does not connect to your account.',
         link(
           de
               ? 'app.whoop.com im Browser öffnen'

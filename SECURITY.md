@@ -4,7 +4,7 @@
 
 Please **don't** open a public issue for a security problem.
 
-Use [private vulnerability reporting](https://github.com/Tomadm21/taktlio/security/advisories/new)
+Use [private vulnerability reporting](https://github.com/Tomadm21/pulshain/security/advisories/new)
 if available. If unavailable, request a private contact channel without
 disclosing the vulnerability or personal information.
 
@@ -29,7 +29,7 @@ disclosing the vulnerability or personal information.
 
 ## Where your data actually is
 
-Worth knowing before you go looking: Taktlio computes and stores your health
+Worth knowing before you go looking: Pulshain computes and stores your health
 data on-device, and there's no account or server holding it. Two qualifications,
 so the boundary is exact:
 

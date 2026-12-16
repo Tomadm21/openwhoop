@@ -210,7 +210,7 @@ void main() {
           await settleLiveGuide(t);
           await t.tap(find.text('Schlafleistung'));
           await settleLiveGuide(t);
-          expect(find.text('Schlafleistung · Taktlio'), findsOneWidget);
+          expect(find.text('Schlafleistung · Pulshain'), findsOneWidget);
           await t.tap(find.byTooltip('Vorheriger Tag'));
           await settleLiveGuide(t);
           expect(t.takeException(), isNull);

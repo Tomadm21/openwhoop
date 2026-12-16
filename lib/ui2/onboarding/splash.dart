@@ -84,7 +84,7 @@ class _Cover extends StatelessWidget {
                 width: 80, height: 80, cacheWidth: 240, excludeFromSemantics: true),
           ),
           const SizedBox(height: S.x4),
-          Text('Taktlio', style: F.t2.copyWith(color: p.ink)),
+          Text('Pulshain', style: F.t2.copyWith(color: p.ink)),
         ]),
       ),
     );

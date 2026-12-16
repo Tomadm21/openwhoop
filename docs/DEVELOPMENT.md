@@ -1,6 +1,6 @@
 # Development
 
-How to build and run Taktlio from source, and how the pieces fit together.
+How to build and run Pulshain from source, and how the pieces fit together.
 For which repo a change belongs in, and tests, see
 [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -11,8 +11,8 @@ supported yet). The `protocol` and `analytics` packages are pulled from git, pin
 to exact commits in `pubspec.yaml`, so `pub get` fetches them for you.
 
 ```bash
-git clone https://github.com/Tomadm21/taktlio.git
-cd taktlio
+git clone https://github.com/Tomadm21/pulshain.git
+cd pulshain
 flutter pub get --enforce-lockfile
 flutter run
 ```
@@ -23,10 +23,10 @@ device at a time.
 iOS signing and the App Group setup for the widget and Live Activity take a few more
 steps. See the [iOS signing guide](../guides/IOS_INSTALLATION.md).
 
-The protocol package lives on the separate [protocol branch](https://github.com/Tomadm21/taktlio/tree/protocol).
+The protocol package lives on the separate [protocol branch](https://github.com/Tomadm21/pulshain/tree/protocol).
 Keep this branch available. The app fetches its exact commit through Git.
 The Dart package name `openstrap_edge` remains internal. Both platforms use
-`de.tomadm.taktlio` by default, with local signing overrides on iOS.
+`de.tomadm.pulshain` by default, with local signing overrides on iOS.
 
 ## How it works
 
@@ -34,7 +34,7 @@ The Dart package name `openstrap_edge` remains internal. Both platforms use
 wearable -> Bluetooth -> protocol decoder -> local storage -> analytics -> UI
 ```
 
-- [`openstrap_protocol`](https://github.com/Tomadm21/taktlio/tree/protocol) turns bytes from the
+- [`openstrap_protocol`](https://github.com/Tomadm21/pulshain/tree/protocol) turns bytes from the
   device into records.
 - [`openstrap_analytics`](https://github.com/Tomadm21/analytics) turns those records
   into metrics, each with its own confidence score. Nothing gets filled in when the

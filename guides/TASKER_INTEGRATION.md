@@ -1,6 +1,6 @@
 # Tasker integration — buzz your strap, and hear back
 
-Taktlio can vibrate your WHOOP strap in response to a Broadcast intent
+Pulshain can vibrate your WHOOP strap in response to a Broadcast intent
 from Tasker (or any automation app). Use it to buzz the strap for phone calls,
 timers, geofences — anything Tasker can react to.
 
@@ -10,9 +10,9 @@ delivered once it reconnects).
 
 ## What you need from the app
 
-Open **Settings → Automation** in Taktlio. You'll find:
+Open **Settings → Automation** in Pulshain. You'll find:
 
-- The broadcast action: `de.tomadm.taktlio.BUZZ_STRAP`
+- The broadcast action: `de.tomadm.pulshain.BUZZ_STRAP`
   (long-press the row to copy it)
 - Your **automation token** — a per-install secret (long-press to copy).
   Broadcasts without a matching token are silently ignored, so nothing else
@@ -25,8 +25,8 @@ this:
 
 | Field | Value |
 |---|---|
-| Action | `de.tomadm.taktlio.BUZZ_STRAP` |
-| Package | `de.tomadm.taktlio` |
+| Action | `de.tomadm.pulshain.BUZZ_STRAP` |
+| Package | `de.tomadm.pulshain` |
 | Extra | `token:YOUR_AUTOMATION_TOKEN` |
 | Target | **Broadcast Receiver** |
 
@@ -34,7 +34,7 @@ Common mistakes, since Tasker's form makes them easy:
 
 1. **Action goes in the Action field** at the top — not in Package, and not
    in an Extra.
-2. **Package is just the app package** (`de.tomadm.taktlio`), not
+2. **Package is just the app package** (`de.tomadm.pulshain`), not
    the full action string. It must be set: the app rejects broadcasts that
    aren't explicitly targeted at it.
 3. **Extras use `key:value` format.** The token extra must literally read
@@ -60,7 +60,7 @@ omitted. `pattern:1` buzzes until acked by tapping the strap, which makes it
 ideal for phone-call notifications. See [BUZZ_MEANINGS.md](BUZZ_MEANINGS.md)
 for the full list.
 
-## The other direction: Taktlio tells Tasker
+## The other direction: Pulshain tells Tasker
 
 **Android only.** iOS does not get this and is not going to: a Shortcuts
 personal automation can only trigger on a fixed system list of events, and
@@ -73,7 +73,7 @@ a broadcast:
 
 | Field | Value |
 |---|---|
-| Action | `de.tomadm.taktlio.SYNC_COMPLETE` |
+| Action | `de.tomadm.pulshain.SYNC_COMPLETE` |
 | Extra `records` | int — how many records that sync stored |
 | Extra `at` | int — unix seconds when it finished |
 

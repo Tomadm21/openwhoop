@@ -129,7 +129,7 @@ struct WatchGlanceView: View {
             VStack(spacing: 2) {
               Text("iPhone unreachable")
                 .font(.footnote.weight(.semibold)).foregroundStyle(p.inkSoft)
-              Text("Keep iPhone nearby, turn on Bluetooth, and open Taktlio.")
+              Text("Keep iPhone nearby, turn on Bluetooth, and open Pulshain.")
                 .font(.caption2).foregroundStyle(p.inkMuted)
             }
             .multilineTextAlignment(.center)
@@ -174,7 +174,7 @@ struct WatchGlanceView: View {
         .font(.headline)
         .multilineTextAlignment(.center)
         .foregroundStyle(p.ink)
-      Text("Open Taktlio on your iPhone and sync your band.")
+      Text("Open Pulshain on your iPhone and sync your band.")
         .font(.footnote)
         .multilineTextAlignment(.center)
         .foregroundStyle(p.inkSoft)

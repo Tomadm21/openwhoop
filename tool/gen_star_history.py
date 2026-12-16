@@ -10,7 +10,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-REPOS = [os.environ.get("GITHUB_REPOSITORY", "Tomadm21/taktlio")]
+REPOS = [os.environ.get("GITHUB_REPOSITORY", "Tomadm21/pulshain")]
 OUT = "docs/star-history.svg"
 
 W, H = 760, 300
