@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try a workout · Pulshain</title>
+<meta name="description" content="Log a set, add a meal and see your totals change. Sample data only. Reload to clear everything.">
+<link rel="canonical" href="https://tomadm21.github.io/pulshain/demo/">
+<link rel="alternate" hreflang="en" href="https://tomadm21.github.io/pulshain/demo/">
+<link rel="alternate" hreflang="de" href="https://tomadm21.github.io/pulshain/de/demo/">
+<link rel="alternate" hreflang="x-default" href="https://tomadm21.github.io/pulshain/demo/">
+<meta property="og:url" content="https://tomadm21.github.io/pulshain/demo/"><meta property="og:title" content="Try a workout · Pulshain">
+<meta property="og:description" content="Log a set, add a meal and see your totals change. Sample data only. Reload to clear everything."><meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
+<link rel="icon" href="../tempo.png"><link rel="stylesheet" href="../style.css?v=guide1">
+</head><body class="field">
+<header class="wrap"><a class="brand" href="../index.html"><img width="34" height="34" src="../tempo.png" alt="">Pulshain</a>
+<a href="../de/demo/" lang="de">Deutsch</a></header>
+<main class="wrap spread">
+<article><div class="tag">Interactive demo</div>
+<h1>Try a workout</h1><p>Log a set, add a meal and see your totals change. Sample data only. Reload to clear everything.</p>
+
+<div class="actions">
+<a class="button" href="../index.html#install">Get Pulshain ↓</a></div>
+</article>
+<section class="sandbox">
+  <noscript>Enable JavaScript to log a set.</noscript>
+  <div class="choices"><button aria-pressed="true" aria-controls="lift">Activity</button>
+  <button aria-pressed="false" aria-controls="food">Nutrition</button></div>
+  <div id="lift">
+    <h2>Bench press</h2>
+    <output id="volume" aria-live="polite"></output>
+    <form id="log" method="dialog" autocomplete="off"><label>kg<input name="kg" type="number" step=".5" min=".5" max="500" required value="40"></label>
+    <label>Reps<input name="reps" type="number" min="1" max="100" required value="8"></label>
+    <button class="button">Add set +</button></form>
+    <ol id="sets"></ol>
+  </div>
+  <div id="food" hidden>
+    <h2>Breakfast</h2>
+    <output id="protein" aria-live="polite"></output>
+    <progress max="30" value="0" aria-label="Protein"></progress>
+    <div id="menu"><button data-protein="7">Oats · 7 g +</button>
+    <button data-protein="18">Skyr · 18 g +</button><button data-protein="5">Nuts · 5 g +</button></div>
+    <ol id="meals"></ol>
+  </div>
+  <button id="restart">↺ Reset demo</button>
+  </section><script src="../demo.js" defer></script>
+</main><div class="reads wrap"><h2>Explore Pulshain</h2><div><a href="../open-source-fitness-app/">Open-source fitness app <span>↗</span></a><a href="../privacy/">Privacy in Pulshain <span>↗</span></a><a href="../sleep-tracker/">Sleep tracking <span>↗</span></a><a href="../strength-training/">Strength training log <span>↗</span></a><a href="../hrv/">Heart rate variability (HRV) <span>↗</span></a><a href="../nutrition/">Nutrition diary <span>↗</span></a><a href="../recovery/">Recovery trends <span>↗</span></a><a href="../how-it-works/">How Pulshain works <span>↗</span></a></div></div></body></html>
