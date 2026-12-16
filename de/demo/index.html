@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Training testen · Pulshain</title>
-<meta name="description" content="Trage einen Satz ein, ergänze eine Mahlzeit und beobachte die Summen. Nur Beispieldaten. Neuladen löscht alle Eingaben.">
+<title>Interaktives Fitnesstagebuch · Pulshain</title>
+<meta name="description" content="Teste vier Ansichten mit Beispieldaten. Deine Änderungen bleiben bis zum Neuladen in diesem Tab.">
 <link rel="canonical" href="https://tomadm21.github.io/pulshain/de/demo/">
 <link rel="alternate" hreflang="en" href="https://tomadm21.github.io/pulshain/demo/">
 <link rel="alternate" hreflang="de" href="https://tomadm21.github.io/pulshain/de/demo/">
 <link rel="alternate" hreflang="x-default" href="https://tomadm21.github.io/pulshain/demo/">
-<meta property="og:url" content="https://tomadm21.github.io/pulshain/de/demo/"><meta property="og:title" content="Training testen · Pulshain">
-<meta property="og:description" content="Trage einen Satz ein, ergänze eine Mahlzeit und beobachte die Summen. Nur Beispieldaten. Neuladen löscht alle Eingaben."><meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
-<link rel="icon" href="../../tempo.png"><link rel="stylesheet" href="../../style.css?v=studio3">
+<meta property="og:url" content="https://tomadm21.github.io/pulshain/de/demo/"><meta property="og:title" content="Interaktives Fitnesstagebuch · Pulshain">
+<meta property="og:description" content="Teste vier Ansichten mit Beispieldaten. Deine Änderungen bleiben bis zum Neuladen in diesem Tab."><meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
+<link rel="icon" href="../../tempo.png"><link rel="stylesheet" href="../../style.css?v=studio4">
+<link rel="stylesheet" href="../../demo.css?v=studio4">
 </head><body class="studio">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
   <symbol id="runner" viewBox="32 36 190 176"><circle cx="181" cy="68" r="22"/><path d="M44 145Q82 91 127 91Q144 91 170 107L213 134Q175 141 148 128L106 178Q86 202 45 199L109 125Q84 124 44 145Z"/></symbol>
@@ -35,12 +36,11 @@
   </header>
   <div class="intro wrap"><div class="headline">
     <h1>Pulshain <em>Demo</em></h1>
-    <p>Trag einen Satz ein. Stell dein Frühstück zusammen.</p>
+    <p>Teste die App mit Beispieldaten.</p>
   </div></div>
   <div id="app">
     <div class="choices views" role="group" aria-label="Demo">
-      <button aria-pressed="true" aria-controls="lift">Aktivität</button>
-      <button aria-pressed="false" aria-controls="food">Ernährung</button>
+      <button data-screen="today" aria-pressed="true">Heute</button><button data-screen="activity" aria-pressed="false">Training</button><button data-screen="nutrition" aria-pressed="false">Ernährung</button><button data-screen="statistics" aria-pressed="false">Statistiken</button>
     </div>
     <figure>
       <svg class="orbit" aria-hidden="true" viewBox="0 0 1600 650" preserveAspectRatio="none">
@@ -55,31 +55,17 @@
         <g stroke="url(#edge)"></g>
       </svg>
       <div class="desk">
-        <img class="wing" alt="" src="../../de-today.png" width="804" height="1748">
-        <img class="wing" alt="" src="../../de-statistics.png" width="804" height="1748">
-        <section class="sandbox">
-          <div class="sample"><svg aria-hidden="true"><use href="#runner"/></svg>Beispieldaten</div>
-          <noscript>Für die Demo bitte JavaScript aktivieren.</noscript>
-  <div id="lift">
-    <h2>Bankdrücken</h2>
-    <output id="volume" aria-live="polite"></output>
-    <form id="log" method="dialog" autocomplete="off"><label>kg<input name="kg" type="number" step=".5" min=".5" max="500" required value="40"></label>
-    <label>Wdh.<input name="reps" type="number" min="1" max="100" required value="8"></label>
-    <button class="button">Satz hinzufügen +</button></form>
-    <ol id="sets"></ol>
-  </div>
-  <div id="food" hidden>
-    <h2>Frühstück</h2>
-    <output id="protein" aria-live="polite"></output>
-    <progress max="30" value="0" aria-label="Protein"></progress>
-    <div id="menu"><button data-protein="7">Haferflocken · 7 g +</button>
-    <button data-protein="18">Skyr · 18 g +</button><button data-protein="5">Nüsse · 5 g +</button></div>
-    <ol id="meals"></ol>
-  </div>
-  <button id="restart">↺ Demo zurücksetzen</button>
+        <button class="side" aria-label="Statistiken"><img class="wing" alt="" src="../../de-statistics.png" width="804" height="1748"></button>
+        <button class="side" aria-label="Training"><img class="wing" alt="" src="../../de-activity.png" width="804" height="1748"></button>
+        <section class="sandbox" data-view="today" aria-label="Pulshain">
+          <noscript><img src="../../de-today.png" alt="Heute" width="804" height="1748"></noscript>
+          <div class="display" tabindex="0"></div>
+          <nav class="dock" aria-label="App-Navigation"></nav>
+          <div class="sheet" hidden><div class="panel" role="dialog" aria-labelledby="panel-title"></div></div>
+          <span class="announce" role="status"></span>
         </section>
       </div>
-      <figcaption class="wrap">Trage einen Satz ein, ergänze eine Mahlzeit und beobachte die Summen. Nur Beispieldaten. Neuladen löscht alle Eingaben.</figcaption>
+      <figcaption class="wrap"><button id="restart">↺ Demo zurücksetzen</button></figcaption>
     </figure>
     <a class="button" href="../../de.html#install">App holen <svg aria-hidden="true"><use href="#down"/></svg></a>
   </div></section></main>
@@ -89,4 +75,4 @@
   <a class="signature" href="#top" aria-label="Pulshain">Pulshain<svg><use href="#down"/></svg></a>
   <small>Unabhängiges Projekt auf Basis von OpenStrap Edge. Keine Verbindung zu WHOOP oder OpenStrap. Nur für Fitnesszwecke.</small>
 </div></footer>
-  <script src="../../orbit.js" defer></script><script src="../../demo.js?v=studio3" defer></script></body></html>
+  <script src="../../orbit.js" defer></script><script src="../../demo.js?v=studio4" defer></script></body></html>

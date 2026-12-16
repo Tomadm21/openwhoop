@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Try a workout · Pulshain</title>
-<meta name="description" content="Log a set, add a meal and see your totals change. Sample data only. Reload to clear everything.">
+<title>Interactive fitness diary · Pulshain</title>
+<meta name="description" content="Explore four dashboards with sample data. Your changes stay in this tab until you reload.">
 <link rel="canonical" href="https://tomadm21.github.io/pulshain/demo/">
 <link rel="alternate" hreflang="en" href="https://tomadm21.github.io/pulshain/demo/">
 <link rel="alternate" hreflang="de" href="https://tomadm21.github.io/pulshain/de/demo/">
 <link rel="alternate" hreflang="x-default" href="https://tomadm21.github.io/pulshain/demo/">
-<meta property="og:url" content="https://tomadm21.github.io/pulshain/demo/"><meta property="og:title" content="Try a workout · Pulshain">
-<meta property="og:description" content="Log a set, add a meal and see your totals change. Sample data only. Reload to clear everything."><meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
-<link rel="icon" href="../tempo.png"><link rel="stylesheet" href="../style.css?v=studio3">
+<meta property="og:url" content="https://tomadm21.github.io/pulshain/demo/"><meta property="og:title" content="Interactive fitness diary · Pulshain">
+<meta property="og:description" content="Explore four dashboards with sample data. Your changes stay in this tab until you reload."><meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
+<link rel="icon" href="../tempo.png"><link rel="stylesheet" href="../style.css?v=studio4">
+<link rel="stylesheet" href="../demo.css?v=studio4">
 </head><body class="studio">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
   <symbol id="runner" viewBox="32 36 190 176"><circle cx="181" cy="68" r="22"/><path d="M44 145Q82 91 127 91Q144 91 170 107L213 134Q175 141 148 128L106 178Q86 202 45 199L109 125Q84 124 44 145Z"/></symbol>
@@ -35,12 +36,11 @@
   </header>
   <div class="intro wrap"><div class="headline">
     <h1>Pulshain <em>Demo</em></h1>
-    <p>Log a set. Build your breakfast.</p>
+    <p>Try the app with sample data.</p>
   </div></div>
   <div id="app">
     <div class="choices views" role="group" aria-label="Demo">
-      <button aria-pressed="true" aria-controls="lift">Activity</button>
-      <button aria-pressed="false" aria-controls="food">Nutrition</button>
+      <button data-screen="today" aria-pressed="true">Today</button><button data-screen="activity" aria-pressed="false">Activity</button><button data-screen="nutrition" aria-pressed="false">Nutrition</button><button data-screen="statistics" aria-pressed="false">Statistics</button>
     </div>
     <figure>
       <svg class="orbit" aria-hidden="true" viewBox="0 0 1600 650" preserveAspectRatio="none">
@@ -55,31 +55,17 @@
         <g stroke="url(#edge)"></g>
       </svg>
       <div class="desk">
-        <img class="wing" alt="" src="../en-today.png" width="804" height="1748">
-        <img class="wing" alt="" src="../en-statistics.png" width="804" height="1748">
-        <section class="sandbox">
-          <div class="sample"><svg aria-hidden="true"><use href="#runner"/></svg>Sample data</div>
-          <noscript>Enable JavaScript to log a set.</noscript>
-  <div id="lift">
-    <h2>Bench press</h2>
-    <output id="volume" aria-live="polite"></output>
-    <form id="log" method="dialog" autocomplete="off"><label>kg<input name="kg" type="number" step=".5" min=".5" max="500" required value="40"></label>
-    <label>Reps<input name="reps" type="number" min="1" max="100" required value="8"></label>
-    <button class="button">Add set +</button></form>
-    <ol id="sets"></ol>
-  </div>
-  <div id="food" hidden>
-    <h2>Breakfast</h2>
-    <output id="protein" aria-live="polite"></output>
-    <progress max="30" value="0" aria-label="Protein"></progress>
-    <div id="menu"><button data-protein="7">Oats · 7 g +</button>
-    <button data-protein="18">Skyr · 18 g +</button><button data-protein="5">Nuts · 5 g +</button></div>
-    <ol id="meals"></ol>
-  </div>
-  <button id="restart">↺ Reset demo</button>
+        <button class="side" aria-label="Statistics"><img class="wing" alt="" src="../en-statistics.png" width="804" height="1748"></button>
+        <button class="side" aria-label="Activity"><img class="wing" alt="" src="../en-activity.png" width="804" height="1748"></button>
+        <section class="sandbox" data-view="today" aria-label="Pulshain">
+          <noscript><img src="../en-today.png" alt="Today" width="804" height="1748"></noscript>
+          <div class="display" tabindex="0"></div>
+          <nav class="dock" aria-label="App navigation"></nav>
+          <div class="sheet" hidden><div class="panel" role="dialog" aria-labelledby="panel-title"></div></div>
+          <span class="announce" role="status"></span>
         </section>
       </div>
-      <figcaption class="wrap">Log a set, add a meal and see your totals change. Sample data only. Reload to clear everything.</figcaption>
+      <figcaption class="wrap"><button id="restart">↺ Reset demo</button></figcaption>
     </figure>
     <a class="button" href="../index.html#install">Get Pulshain <svg aria-hidden="true"><use href="#down"/></svg></a>
   </div></section></main>
@@ -89,4 +75,4 @@
   <a class="signature" href="#top" aria-label="Pulshain">Pulshain<svg><use href="#down"/></svg></a>
   <small>Independent project based on OpenStrap Edge. Unaffiliated with WHOOP or OpenStrap. For fitness use only.</small>
 </div></footer>
-  <script src="../orbit.js" defer></script><script src="../demo.js?v=studio3" defer></script></body></html>
+  <script src="../orbit.js" defer></script><script src="../demo.js?v=studio4" defer></script></body></html>
