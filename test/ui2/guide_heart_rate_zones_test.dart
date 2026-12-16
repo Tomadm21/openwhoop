@@ -143,7 +143,7 @@ void main() { setUpAll(() async { TestWidgetsFlutterBinding.ensureInitialized();
       // why: pinned decision - step 3 keeps "Your zones" (alsoKeep) though the target (the link) is outside that Section.
       final l = lookupAppLocalizations(const Locale('en')); final step = _steps()[2]; final root = await _pumpScreen(t, step);
       final plan = _plan(t, step, root, l); final yours = skLocalRect(
-          t, find.ancestor(of: find.text(l.activityZonesYourZonesSection), matching: find.byType(Section)).first, find.byKey(_root));
+          t, find.ancestor(of: find.text(l.activityZonesYourZonesSection.toUpperCase()), matching: find.byType(Section)).first, find.byKey(_root));
       final link = skLocalRect(t, find.text(l.activityZonesSetYourOwnLink), find.byKey(_root));
       _expectUntouched(plan, yours, 'the "Your zones" Section'); _expectUntouched(plan, link, 'the link');
       expect(plan, isNotEmpty, reason: 'something (the ceiling card) is still skeletonized');

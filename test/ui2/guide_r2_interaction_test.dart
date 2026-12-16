@@ -10,9 +10,13 @@ void main() { setUpAll(() => r2OpenDb('guide_r2_interaction.db')); tearDownAll(L
     // WHY: on a tab/sub-tab target every content card is a placeholder.
     // # catches: retaining the old large-card dim exception or leaking a real tap.
     testWidgets('r3 $id navigation target makes Start card a noninteractive placeholder', (t) async {
-      final m = await pumpR2Scene(t, r2Scenes.firstWhere((s) => s.guide == id && s.step == 'open-history')); try {
-        await settleLiveGuide(t, frames: 18); await t.tap(find.text(r2Locale.workoutStartSessionLabel));
-        await settleLiveGuide(t, frames: 16); expect(find.byType(ActivityPicker), findsNothing); expect(m.run.currentStep?.id, 'open-history'); m.removeOverlay(); await t.pump();
+      final m = await pumpR2Scene(t, r2Scenes.firstWhere((s) => s.guide == id && s.step == 'open-history'), size: const Size(412, 1500)); try {
+        await settleLiveGuide(t, frames: 18);
+        final start = t.getCenter(find.text(r2Locale.workoutStartSessionLabel));
+        expect((Offset.zero & const Size(412, 1500)).contains(start), isTrue);
+        await t.tapAt(start);
+        await settleLiveGuide(t, frames: 16); expect(find.byType(ActivityPicker), findsNothing); expect(m.run.currentStep?.id, 'open-history'); m.removeOverlay(); await settleLiveGuide(t);
+        expect(t.getCenter(find.text(r2Locale.workoutStartSessionLabel)), start);
         await t.tap(find.text(r2Locale.workoutStartSessionLabel)); await settleLiveGuide(t, frames: 16);
         expect(find.byType(ActivityPicker), findsOneWidget, reason: 'the original control works after the guide ends'); } finally { await disposeR2(t, m); } }); }
   // WHY: passing input through must preserve the exact real callback count.

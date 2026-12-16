@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../../support/layout_shift/layout_shift.dart';
-import 'package:openstrap_edge/ui2/grammar.dart' show Pressable;
 import 'package:openstrap_edge/ui2/screens/metric_detail.dart' show DayNav;
 import 'package:openstrap_edge/ui2/skeleton/unit_paint.dart' show GuideUnitMark;
 
@@ -19,7 +18,7 @@ void main() {
     final probe = ShiftProbe(trackUnkeyed: true,
       isPaintOnly: (w) => w is GuideUnitMark);
     String pickerId() => probe.idOf(t, find.descendant(
-      of: find.byType(Pressable).at(1),
+      of: find.byKey(const ValueKey('calendar-toggle')),
       matching: find.byType(GestureDetector)))!;
     await t.pumpWidget(app('2026-11-14'));
     final before = probe.capture(t, atMs: 0);

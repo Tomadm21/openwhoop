@@ -61,7 +61,7 @@ class _PhenoAgeScreenState extends State<PhenoAgeScreen> {
     await Navigator.of(
       context,
     ).push(CupertinoPageRoute<void>(builder: (_) => _PanelEntry(panel)));
-    if (mounted) setState(() => panels = PhenotypicPanel.load());
+    if (mounted) setState(() { panels = PhenotypicPanel.load(); });
   }
 
   Future<void> add(List<PhenotypicPanel> all) async {
@@ -231,7 +231,7 @@ class _PhenoAgeScreenState extends State<PhenoAgeScreen> {
           else if (snapshot.hasError)
             LinkRow(
               de ? 'Ladefehler · Erneut versuchen' : 'Load failed · Retry',
-              onTap: () => setState(() => panels = PhenotypicPanel.load()),
+              onTap: () => setState(() { panels = PhenotypicPanel.load(); }),
             )
           else ...[
             if (valid.length >= 2)

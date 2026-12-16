@@ -12,7 +12,11 @@ void main() { setUpAll(() => r2OpenDb('guide_r2_off_path.db')); tearDownAll(Loca
       final started = await app.runner.start(r2Guide('heart-rate-zones'), band: null) as GuideStarted; await settleLiveGuide(t, frames: 18);
       await t.tapAt(t.getRect(r2Tab(3)).center); await settleLiveGuide(t, frames: 12); expect(started.run.state, isA<GuideOffPath>());
       expect(_selected(t, 3), isTrue); final overlay = t.state<LiveGuideOverlayState>(find.byType(LiveGuideOverlay));
-      final back = t.getRect(r2Tab(0)); expect(overlay.paintedShapes.where((s) => s.rect.overlaps(back)), isEmpty, reason: 'Today is the one route back');
+      // A dimmed card can extend behind the floating dock without dimming the tab.
+      final back = t.getRect(r2Tab(0));
+      final returnTab = t.element(r2Tab(0));
+      expect(GuideDimScope.controllerOf(returnTab)!.looks!.lookOf(returnTab), isNull);
+      expect(overlay.paintedShapes.where((s) => r2Contains(s.rect, back)), isEmpty, reason: 'Today is the one route back');
       // WHY: a tab is how the user leaves; the card must not sit over the tab bar (found while
       // testing owner review R2: the off-path card covered most of the bar and sank the tap).
       // # catches: an off-path plan with no chrome, so the card's bounds run under the bar.

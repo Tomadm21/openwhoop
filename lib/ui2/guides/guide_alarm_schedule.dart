@@ -12,6 +12,8 @@
 // Step 3's anchor ("Wake time") exists once a day is on; until then the run
 // stays on step 2.
 
+import 'package:flutter/widgets.dart' show ValueKey;
+
 import 'guide.dart';
 import 'guide_navigation.dart';
 import 'guide_content.dart';
@@ -20,7 +22,10 @@ import 'guide_copy.dart';
 import 'guide_labels.dart';
 
 final _alarmRow = GuideTarget.label(ScreenLabel.settingsAlarmRowTitle);
-final _tuesday = GuideTarget.label(ScreenLabel.wellnessTue);
+// The dashboard calendar uses the same translated weekday labels.
+const alarmScheduleKey = ValueKey('alarm-weekly-schedule');
+final _schedule = GuideTarget.key(alarmScheduleKey);
+final _tuesday = GuideTarget.label(ScreenLabel.wellnessTue, within: _schedule);
 final _wakeTime = GuideTarget.firstLabel(ScreenLabel.alarmWakeTimeRowTitle);
 
 Guide get alarmScheduleGuide => Guide(
@@ -41,8 +46,16 @@ Guide get alarmScheduleGuide => Guide(
             id: 'pick-day',
             node: GuideNode.alarm,
             target: _tuesday,
-            alsoTap: [LabelledContent([ScreenLabel.wellnessMon, ScreenLabel.wellnessTue, ScreenLabel.wellnessWed, ScreenLabel.wellnessThu, ScreenLabel.wellnessFri, ScreenLabel.wellnessSat, ScreenLabel.wellnessSun])],
-            anchor: GuideTarget.label(ScreenLabel.alarmScheduleGroup),
+            alsoTap: [
+              for (final day in [
+                ScreenLabel.wellnessMon, ScreenLabel.wellnessTue,
+                ScreenLabel.wellnessWed, ScreenLabel.wellnessThu,
+                ScreenLabel.wellnessFri, ScreenLabel.wellnessSat,
+                ScreenLabel.wellnessSun,
+              ])
+                TargetContent(GuideTarget.label(day, within: _schedule)),
+            ],
+            anchor: _schedule,
             action: GuideAction.tap,
             caption: GuideCopy.alarmCaptionPickDay,
           ),

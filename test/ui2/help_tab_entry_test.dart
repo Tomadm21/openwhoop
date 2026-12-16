@@ -8,7 +8,8 @@ import 'package:openstrap_edge/ui2/guides/help_entry.dart';
 import 'package:openstrap_edge/ui2/grammar.dart' show Surface;
 import '../support/skeleton_fixture.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import '../support/guide_r2_scenes.dart' show r2OpenDb, r2Tab;
+import 'package:openstrap_edge/ui2/app_shell.dart' show ShellDomain;
+import '../support/guide_r2_scenes.dart' show r2OpenDb, selectGuideDomain;
 import '../support/live_guide_harness.dart';
 
 const _ids = {
@@ -31,7 +32,9 @@ void main() {
       final semantics = t.ensureSemantics();
       try {
         await pumpLiveGuideApp(t, brightness: Brightness.dark);
-        await t.tap(r2Tab(topic.index));
+        if (topic != GuideTopic.today) {
+          selectGuideDomain(t, ShellDomain.values.byName(topic.name));
+        }
         await settleLiveGuide(t);
         for (
           var i = 0;
@@ -56,11 +59,11 @@ void main() {
         }
         expect(find.byType(CircularProgressIndicator), findsNothing);
         expect(button.hitTestable(), findsOneWidget);
-        final list = t.widget<ListView>(
-          find.ancestor(of: button, matching: find.byType(ListView)).first,
+        final list = t.widget<SliverList>(
+          find.ancestor(of: button, matching: find.byType(SliverList)).first,
         );
         final last =
-            (list.childrenDelegate as SliverChildListDelegate).children.last;
+            (list.delegate as SliverChildListDelegate).children.last;
         expect(
           find.descendant(of: find.byWidget(last), matching: button),
           findsOneWidget,

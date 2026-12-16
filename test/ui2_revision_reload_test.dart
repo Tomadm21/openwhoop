@@ -57,7 +57,7 @@ class _Repo extends LocalRepository {
 /// Frames until [f] appears, or give up.
 ///
 /// `runAsync` and not `pumpAndSettle`: the screen's load goes to sqflite, which
-/// answers from another isolate in REAL time, and a widget test's fake clock
+/// uses asynchronous file operations, and a widget test's fake clock
 /// never lets that reply land. `pumpAndSettle` would not help either — the
 /// loading state draws an indeterminate spinner, which never settles.
 Future<void> _until(WidgetTester t, Finder f, {int n = 60}) async {
@@ -86,7 +86,7 @@ void main() {
 
   setUpAll(() async {
     sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
+    databaseFactory = databaseFactoryFfiNoIsolate;
     LocalDb.dbName = 'openstrap_revision_reload_test.db';
     final dir = await databaseFactory.getDatabasesPath();
     await databaseFactory.deleteDatabase(p.join(dir, LocalDb.dbName));
@@ -263,6 +263,11 @@ void main() {
       await t.pump();
     }
 
+    // The write triggers a second SQLite read before the control is enabled.
+    final ready = find.byWidgetPredicate((w) =>
+        w is Pressable && w.onTap != null && w.semanticLabel == 'Add water, 250 millilitres');
+    await _until(t, ready);
+    expect(ready, findsOneWidget);
     expect(repo.posted?['water_ml']?.value, 250,
         reason: 'yesterday\'s total was carried into today');
   });

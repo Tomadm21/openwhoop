@@ -8,7 +8,6 @@ import 'package:openstrap_edge/data/workout_comparison.dart';
 import 'package:openstrap_edge/ui2/activity/catalogue.dart';
 import 'package:openstrap_edge/ui2/activity/strength_measure.dart';
 import 'package:openstrap_edge/ui2/activity/summary.dart';
-import 'package:openstrap_edge/ui2/grammar.dart';
 import 'package:openstrap_edge/ui2/screens/workout_screen.dart';
 
 import 'support/bundled_fonts.dart';
@@ -328,7 +327,7 @@ void main() {
           ('Weekly load', '7'),
         ]) {
           final card = find
-              .ancestor(of: find.text(label), matching: find.byType(Surface))
+              .ancestor(of: find.text(label), matching: find.byType(Column))
               .first;
           expect(
             find.descendant(of: card, matching: find.text(value)),

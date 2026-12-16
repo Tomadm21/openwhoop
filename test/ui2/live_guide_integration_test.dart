@@ -43,7 +43,10 @@ void main() { setUpAll(() async { sqfliteFfiInit(); databaseFactory = databaseFa
     await databaseFactory.deleteDatabase(p.join(dir, LocalDb.dbName)); }); tearDownAll(() async => LocalDb.close());
   testWidgets('HARNESS: the dashboard opens the band overview with the Strain ring and the Help list opens over it', (t) async {
     // why: the other tests assume the fake repository makes the real screens show their guide targets; this one pins it, so a harness gap fails HERE, named.
-    final app = await pumpLiveGuideApp(t); final l = _l(t); await t.tap(find.text(l.dashWearable)); await _reveal(t); expect(find.byType(HomeScreen), findsOneWidget);
+    final app = await pumpLiveGuideApp(t); final l = _l(t);
+    await t.scrollUntilVisible(find.text(l.dashWearable), 300,
+        scrollable: find.byType(Scrollable).first);
+    await t.tap(find.text(l.dashWearable)); await _reveal(t); expect(find.byType(HomeScreen), findsOneWidget);
     expect(_label(l.homeRingStrain), findsOneWidget); app.navigator.push(MaterialPageRoute<void>(builder: (_) => const HelpScreen()));
     await settleLiveGuide(t); expect(find.byType(HelpScreen), findsOneWidget); expect(find.byKey(HelpScreen.guideRowKey('heart-rate-zones')), findsOneWidget); });
   testWidgets('alarm starts on the real Sleep content and stays matched after revealing its lazy target', (t) async {

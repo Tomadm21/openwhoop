@@ -182,7 +182,7 @@ void main() {
       _whole(t, l.cycleWhatAppliesToYou);
       expect(
         t.getTopLeft(find.text(l.cycleLogPeriodButton)).dy,
-        lessThan(t.getTopLeft(find.text(l.cycleWhatYouNoticedToday)).dy),
+        lessThan(t.getTopLeft(find.text(l.cycleWhatYouNoticedToday.toUpperCase())).dy),
       );
       await t.ensureVisible(find.text(l.cycleWhatAppliesToYou));
       await t.tap(find.text(l.cycleWhatAppliesToYou));

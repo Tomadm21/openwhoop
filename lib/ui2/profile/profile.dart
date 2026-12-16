@@ -200,7 +200,9 @@ class ProfileAvatar extends StatelessWidget {
             width: S.tap, height: S.tap, alignment: Alignment.center,
             decoration: embedded ? null : BoxDecoration(color: p.inset, shape: BoxShape.circle,
               border: Border.all(color: p.cardEdge), boxShadow: p.el(1)),
-            child: HealthIcon(LucideIcons.settings, size: 19, color: p.ink),
+            child: initials == null
+                ? HealthIcon(LucideIcons.settings, size: 19, color: p.ink)
+                : Text(initials, style: F.cap.copyWith(color: p.ink, fontWeight: FontWeight.w700)),
           );
     return Pressable(semanticLabel: label, onTap: () => openProfile(c),
         child: ExcludeSemantics(child: content));

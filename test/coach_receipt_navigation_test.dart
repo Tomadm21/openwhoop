@@ -349,7 +349,7 @@ void main() {
         final menu = find.byWidgetPredicate(
           (w) => w is Pressable && w.semanticLabel == l.coachMenuSemantic,
         );
-        await _waitFor(t, find.text(l.coachIntroBody));
+        await _waitFor(t, find.text(l.coachIntroBody.toUpperCase()));
         final history = find.descendant(of: menu, matching: find.text(l.workoutTabHistory));
         expect(history.hitTestable(), findsOneWidget);
         _measure(t, 'N07-$suffix history', history);

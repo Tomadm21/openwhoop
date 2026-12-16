@@ -917,13 +917,14 @@ class LiveGuideOverlayState extends State<LiveGuideOverlay> with TickerProviderS
     Rect rectOf(Element e) { final b = laidOutBox(e)!; return rectInRoot(b, root); }
     final tabs = <Rect>[];
     final tabElements = <Element>[];
-    Rect? tabBar, back;
+    Rect? back;
+    Element? tabBar;
     Element? navBar, backElement;
     var backIsTab = false;
     for (final e in onstageElements(page)) {
       if (laidOutBox(e) == null) continue;
       if (e.widget.runtimeType.toString() == '_TabBar') {
-        tabBar = rectOf(e);
+        tabBar = e;
         for (final c in onstageElements(e)) {
           if (c.widget is Pressable && laidOutBox(c) != null) { tabs.add(rectOf(c)); tabElements.add(c); }
         }
@@ -987,7 +988,8 @@ class LiveGuideOverlayState extends State<LiveGuideOverlay> with TickerProviderS
     final chromeRoute = hop == null || hop.kind != GuideHopKind.page;
     final route = back;
     final keepers = [?back];
-    final plan = planSkeleton(page, keep: keepers, chrome: [?tabBar],
+    // A floating tab bar can overlap unrelated cards. Exclude only its subtree.
+    final plan = planSkeleton(page, keep: keepers, separatelyPlannedChrome: tabBar,
         dim: DimPolicy(focus: back, placeholders: false, neighboursLit: !chromeRoute, navigationTarget: backIsTab, focusObject: backElement == null ? null : laidOutBox(backElement)));
     final veil = scaffoldOf(page).withValues(alpha: kDimOpacity);
     final out = <SkeletonShape>[...plan.shapes];

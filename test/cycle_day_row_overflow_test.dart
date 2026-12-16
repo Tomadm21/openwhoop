@@ -8,6 +8,7 @@
 // system text (iOS goes to 3.1x) or a longer language.
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -61,6 +62,7 @@ Future<void> _pump(WidgetTester t, {num? median, double scale = 1}) async {
 }
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   for (final scale in const [1.0, 3.1]) {
     testWidgets('no median yet, ${scale}x text', (t) async {
       // The pump is the assertion: a RenderFlex overflow fails it.

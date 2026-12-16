@@ -79,7 +79,7 @@ Rect _inSkeleton(WidgetTester t, Rect global) { final rb = t.renderObject<Render
       await _pump(t, _step(0, GuideAction.tap)); final state = t.state<SkeletonizeState>(find.byType(Skeletonize));
       final other = _inSkeleton(t, t.getRect(find.text('other card text'))); final bars = state.paintedShapes.where((s) => s.kind == SkeletonKind.bar);
       expect(bars.any((b) => b.rect.overlaps(other)), isTrue, reason: 'ordinary card text must be covered');
-      for (final id in [howSet, 'chart', 'Screen title']) { final r = _inSkeleton(t, t.getRect(find.text(id)));
+      for (final id in [howSet, 'chart', 'SCREEN TITLE']) { final r = _inSkeleton(t, t.getRect(find.text(id)));
         expect(state.paintedShapes.where((s) => s.rect.overlaps(r)), isEmpty, reason: '"$id" must stay legible'); } });
     testWidgets('an unresolvable target shows a failure INSTEAD of a guide, without throwing', (t) async {
       // why: "unresolved target = typed failure (no silent empty guide)" at the view level: the reader must see that this step is broken.
