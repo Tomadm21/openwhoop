@@ -24,7 +24,9 @@ Rect skLocalRect(WidgetTester t, Finder f, Finder root) { final box = t.renderOb
       _toRoot(box, t.renderObject(root)), Offset.zero & box.size); }
 /// One rect per laid-out LINE of the Text found by [f], in [root]'s local
 /// space. Boxes of one line (several spans) are merged. Empty text -> none.
-List<Rect> skLineRects(WidgetTester t, Finder f, Finder root) { final para = t.renderObject<RenderParagraph>(f);
+List<Rect> skLineRects(WidgetTester t, Finder f, Finder root) { final para = t.renderObject<RenderParagraph>(
+    find.descendant(of: f, matching: find.byType(RichText), matchRoot: true).first,
+  );
   final len = para.text.toPlainText().length; if (len == 0) return const [];
   final boxes = para.getBoxesForSelection(TextSelection(baseOffset: 0, extentOffset: len)); final byLine = <int, Rect>{};
   for (final b in boxes) { final r = Rect.fromLTRB(b.left, b.top, b.right, b.bottom); if (r.width <= 0 || r.height <= 0) continue;

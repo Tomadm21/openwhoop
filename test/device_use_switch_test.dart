@@ -84,7 +84,7 @@ void main() {
         find.text("Experimental. Scores from this device haven't been "
             'checked on real hardware yet.'),
         findsOneWidget);
-    expect(find.text('What this wearable unlocks'), findsOneWidget,
+    expect(find.text('WHAT THIS WEARABLE UNLOCKS'), findsOneWidget,
         reason: 'shown outside developer mode under the Beta row');
   });
 
@@ -92,7 +92,7 @@ void main() {
       (t) async {
     await _page(t, _strap, 'ble_hrs');
     expect(find.text('Use during workouts'), findsOneWidget);
-    expect(find.text('What this wearable unlocks'), findsNothing);
+    expect(find.text('WHAT THIS WEARABLE UNLOCKS'), findsNothing);
     await _flip(t);
     expect(find.text('Use it'), findsNothing);
     expect(_on(t), isTrue);

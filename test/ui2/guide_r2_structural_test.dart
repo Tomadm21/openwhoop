@@ -52,7 +52,7 @@ void main() { setUpAll(() async { await loadFonts(); await skLoadAppFonts(); awa
       // P6 intentionally skeletonizes distant units too. Shared words alone no longer bypass reach, so move the target off screen for this heading test.
       f.targetTop.value = -200; await f.frames(t); final overlay = t.state<LiveGuideOverlayState>(find.byType(LiveGuideOverlay));
       for (final (key, heading, body) in [ (r2HeadedCard, 'Target notes', ['Alpha beta gamma', 'Delta epsilon zeta']),
-        (r2HeadedSection, 'Target section', ['Body line one', 'Body line two']), ]) { final unit = t.getRect(find.byKey(key)); final headingRect = t.getRect(find.text(heading));
+        (r2HeadedSection, 'TARGET SECTION', ['Body line one', 'Body line two']), ]) { final unit = t.getRect(find.byKey(key)); final headingRect = t.getRect(find.text(heading));
         final inside = overlay.paintedShapes.where((s) => unit.inflate(1).contains(s.rect.center)).toList();
         final headings = inside.where((s) => s.kind.name == 'heading').toList(); expect(headings, hasLength(1), reason: '$heading: one dimmed heading');
         expect(headings.single.rect.inflate(1).contains(headingRect.center), isTrue, reason: '$heading: on the first line');
@@ -66,7 +66,7 @@ void main() { setUpAll(() async { await loadFonts(); await skLoadAppFonts(); awa
     testWidgets('r2 a skeleton Surface paints its heading dimmed and its body as bars itself', (t) async { final dim = GuideDimController();
       addTearDown(dim.dispose); const key = ValueKey('headed-surface');
       await _pumpScope(t, dim, const Align(alignment: Alignment.topCenter, child: Padding(padding: EdgeInsets.all(16),
-        child: Surface(key: key, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: Surface(key: key, color: Colors.white, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Heading words'), Text('First body line'), Text('Second body line')]))))); final unit = t.getRect(find.byKey(key));
       final heading = t.getRect(find.text('Heading words')); final body = [t.getRect(find.text('First body line')), t.getRect(find.text('Second body line'))];
       final plain = await r2Raster(t, find.byKey(_capture)); final card = plain.at(unit.left.round() + 6, unit.center.dy.round());

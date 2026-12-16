@@ -424,6 +424,7 @@ const _notComponents = {
   'EcgEntryCard', 'EcgHomeScreen', 'EcgCaptureScreen', 'EcgDetailScreen',
   'EcgWristSheet',
   // onboarding routes
+  'DashboardDemo', // Full-screen sample dashboard tour, tested in dashboard_demo_test.dart.
   'BootSplash', 'WelcomeScreen', 'WelcomeView', 'PairingScreen', 'PairingView',
   'ProfileSetupScreen', 'ProfileSetupView',
   // Connected apps: a settings screen that signs in to and reads each service.

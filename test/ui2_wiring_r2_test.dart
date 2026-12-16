@@ -696,7 +696,7 @@ void main() {
             'note': 'need_baseline:have=6,need=14',
           })));
       expect(find.text('What went into it'), findsNothing);
-      expect(find.text('What was missing'), findsOneWidget);
+      expect(find.text('WHAT WAS MISSING'), findsOneWidget);
       // Presence and history are separate facts, and both are the pipeline's.
       expect(find.textContaining('Measured · 6 of 14 nights'), findsOneWidget);
       expect(find.textContaining('Not measured · 6 of 14 nights'),
@@ -713,7 +713,7 @@ void main() {
               data: ReadinessData(
                   readiness: Metric(
                       value: 74, confidence: .8, tier: MetricTier.high))));
-      expect(find.text('What was missing'), findsNothing);
+      expect(find.text('WHAT WAS MISSING'), findsNothing);
     });
 
     const diag = {
@@ -852,9 +852,11 @@ void main() {
       expect(find.byIcon(LucideIcons.sparkles), findsOneWidget);
       expect(find.text('Set up the coach'),
           findsOneWidget);
-      // Profile is the avatar every tab carries, not a gear on Home.
+      // Without a name, the avatar itself is the settings affordance.
       expect(find.byType(ProfileAvatar), findsOneWidget);
-      expect(find.byIcon(LucideIcons.settings), findsNothing);
+      expect(find.descendant(
+        of: find.byType(ProfileAvatar), matching: find.byIcon(LucideIcons.settings),
+      ), findsOneWidget);
     });
 
     testWidgets('a configured coach: the chip asks it', (t) async {
@@ -1163,7 +1165,7 @@ void main() {
       // Not an empty card, not a placeholder, not "we need more data". The
       // section is absent, because a model prediction nobody asked for is not
       // owed an apology.
-      expect(find.text('Today, predicted'), findsNothing);
+      expect(find.text('TODAY, PREDICTED'), findsNothing);
       expect(find.textContaining('flattest stretch'), findsNothing);
     });
 
@@ -1179,7 +1181,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text('Today, predicted'), findsOneWidget);
+      expect(find.text('TODAY, PREDICTED'), findsOneWidget);
       expect(find.textContaining('flattest stretch lands in'), findsOneWidget);
       // No score, and the chart says why there is no axis to read one off.
       expect(find.textContaining('No scale — the shape is the whole output'),

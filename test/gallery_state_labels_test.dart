@@ -94,7 +94,9 @@ Future<void> _capture(WidgetTester t, String name) async {
 }
 
 void _whole(WidgetTester t, String text) {
-  final para = t.renderObject<RenderParagraph>(find.text(text));
+  final para = t.renderObject<RenderParagraph>(find.descendant(
+    of: find.text(text), matching: find.byType(RichText),
+  ));
   expect(para.didExceedMaxLines, isFalse, reason: text);
   expect(para.size.width, greaterThan(0));
 }
@@ -163,7 +165,7 @@ void main() {
           case 'G083':
             _whole(t, l.supplementYourRestingHRHasRisen59f637);
           case 'G089':
-            _whole(t, l.readinessDetailTitle);
+            _whole(t, l.readinessDetailTitle.toUpperCase());
             _whole(t, l.homeCaloriesEstimated);
           case 'G028':
             final frame = t.widget<ChartFrame>(find.byType(ChartFrame));

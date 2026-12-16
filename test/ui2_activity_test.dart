@@ -962,7 +962,11 @@ void main() {
       // stored 10.8.
       await show(const DayStrainData(strain: 10.8, wornMin: 1274));
       expect(find.textContaining('produced no strain'), findsNothing);
-      expect(find.textContaining('10.8'), findsOneWidget);
+      expect(find.descendant(
+        of: find.byKey(const ValueKey('activity-ring-strain')),
+        matching: find.textContaining('10.8'),
+      ), findsOneWidget);
+      expect(find.textContaining('The day strain is 10.8.'), findsOneWidget);
     });
 
     // The Zones screen offered "Add your age in Profile" on all three real

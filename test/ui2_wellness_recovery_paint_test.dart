@@ -248,8 +248,8 @@ void main() {
       testWidgets('recovery paints its cards — $where', (t) async {
         await _openRecovery(t, dark: dark, scale: scale, repo: _Repo());
 
-        expect(find.text('What charged and drained you'), findsOneWidget);
-        expect(find.text('Tonight'), findsOneWidget);
+        expect(find.text('WHAT CHARGED AND DRAINED YOU'), findsOneWidget);
+        expect(find.text('TONIGHT'), findsOneWidget);
         expect(find.text('Personal baseline'), findsOneWidget);
         expect(find.text('Last night relative to today’s need'), findsOneWidget);
         expect(find.byType(DriverBreakdown), findsOneWidget);
@@ -303,8 +303,8 @@ void main() {
           ),
         );
 
-        expect(find.text('Tonight'), findsOneWidget);
-        expect(find.text('What charged and drained you'), findsNothing);
+        expect(find.text('TONIGHT'), findsOneWidget);
+        expect(find.text('WHAT CHARGED AND DRAINED YOU'), findsNothing);
         expect(find.text('No sleep need yet'), findsOneWidget);
         expect(find.text('Personal baseline'), findsNothing);
         expect(find.text('Last night relative to today’s need'), findsNothing);
@@ -330,7 +330,7 @@ void main() {
     );
 
     expect(find.text('No breakdown to show'), findsNothing);
-    expect(find.text('Tonight'), findsOneWidget);
+    expect(find.text('TONIGHT'), findsOneWidget);
     expect(find.text('Updating your trends'),
         findsOneWidget);
     expect(find.text('No recovery breakdown yet'), findsNothing);

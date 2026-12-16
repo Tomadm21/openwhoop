@@ -659,6 +659,7 @@ List<SkeletonShape> skeletonPlan(
 /// [skeletonPlan] and, for the same units, which component each one is.
 SkeletonPlan planSkeleton(
   Element root, {
+  Element? separatelyPlannedChrome,
   required List<Rect> keep,
   List<Rect> chrome = const [],
   DimPolicy? dim,
@@ -683,7 +684,7 @@ SkeletonPlan planSkeleton(
   final units = <_Unit>[];
   void find(Element e) {
     final w = e.widget;
-    if (w is GuideNavigationHeader) { see(e); return; }
+    if (e == separatelyPlannedChrome || w is GuideNavigationHeader) { see(e); return; }
     // The dim look treats the OUTERMOST control as one component too (its whole
     // box, padding and background included), not just the text inside it.
     if (w is Surface || w is Section || w is GuideBox || (dim != null && isGuideControl(w) && laidOutBox(e) != null)) {
@@ -1216,7 +1217,7 @@ class SkeletonizeState extends State<Skeletonize> {
       for (final c in onstageElements(e)) {
         final w = c.widget;
         if (w is Text) {
-          final t = (w.data ?? w.textSpan?.toPlainText() ?? '').trim();
+          final t = (w.semanticsLabel ?? w.data ?? w.textSpan?.toPlainText() ?? '').trim();
           if (t.isNotEmpty) parts.add(t);
         }
       }
@@ -1243,7 +1244,7 @@ class SkeletonizeState extends State<Skeletonize> {
         return;
       }
       if (w is Text) {
-        take(e, (w.data ?? w.textSpan?.toPlainText() ?? '').trim(), false, null);
+        take(e, (w.semanticsLabel ?? w.data ?? w.textSpan?.toPlainText() ?? '').trim(), false, null);
         return;
       }
       e.debugVisitOnstageChildren(walk);

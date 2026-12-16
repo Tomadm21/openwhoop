@@ -950,7 +950,7 @@ class _SleepDetailState extends State<SleepDetail> with RevisionReload {
         Padding(padding: const EdgeInsets.symmetric(vertical: S.x2), child: RingReading(
           key: const ValueKey('activity-ring-sleep'),
           icon: LucideIcons.moon, painter: ActivityRing(null, p.on(C.domSleep)),
-          title: l?.homeRingSleep ?? 'Sleep', value: '—', reference: '',
+          title: l?.homeRingSleep ?? 'Sleep', value: l?.homeRingNoSleep ?? 'No reading', reference: '',
         )),
         const SizedBox(height: S.x2),
         // A day CAN be in `availableDays` and still hold no night — the band
