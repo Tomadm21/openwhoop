@@ -36,6 +36,7 @@ import 'stress_backfill.dart' show backfillStressScale;
 import 'readiness_calibration_backfill.dart'
     show backfillReadinessCalibration, seedRecentReadinessZ;
 
+import 'package:collection/collection.dart' show lowerBound;
 import 'package:crypto/crypto.dart' show sha1;
 import 'package:sqflite/sqflite.dart' show ConflictAlgorithm;
 import 'package:flutter/foundation.dart';
@@ -2003,7 +2004,9 @@ import 'vendor_sleep.dart';
 // 141 → 142: use exclusive sleep ends for prepared, imported and candidate
 // nights. Analytics respects recording gaps at HR-led sleep boundaries,
 // reduces false wake on still wrists and rechecks low-HR RMSSD abstentions.
-const int kAlgoVersion = 142;
+// 142 → 143: let a later motion-led night supersede an overlapping
+// HR-only estimate when the earlier recording is still available.
+const int kAlgoVersion = 143;
 /// The sibling SHAs this version was derived against, asserted against
 /// pubspec.yaml in test/db_serve_version_and_reads_test.dart.
 ///
@@ -5416,10 +5419,11 @@ class DerivationEngine {
           // HR rows from the evening before were pruned.
           final sourceGone = _deviceStaged(prev) &&
               (prev.deviceId == null || prev.deviceId != candidate.deviceId);
-          if (!sourceGone && keepsBankedNight(prev, candidate)) {
+          if (!sourceGone &&
+              keepsBankedNight(prev, candidate, searchSeconds: searchSub.tsSec)) {
             _log('derive $dayId: kept the banked night '
                 '(${_tstSec(prev)} s) over this pass\'s '
-                '${_tstSec(candidate)} s — less substrate, not a shorter night');
+                '${_tstSec(candidate)} s');
             return prev;
           }
         } catch (_) {
@@ -8535,8 +8539,32 @@ class DerivationEngine {
   @visibleForTesting
   static bool keepsBankedNight(
     SleepSessionCandidate prev,
-    SleepSessionCandidate next,
-  ) {
+    SleepSessionCandidate next, {
+    List<int> searchSeconds = const [],
+  }) {
+    // A provisional HR dip can start hours before the real night and end
+    // mid-sleep. Once motion resolves a later overlapping night, comparing
+    // TST alone would lock in the longer guess. Never infer this correction
+    // across devices, disjoint sessions or a pruned recording (#242).
+    if (!_deviceStaged(prev) && !_deviceStaged(next) &&
+        prev.dayId == next.dayId && (_tstSec(prev) ?? 0) > 0 &&
+        (_tstSec(next) ?? 0) > 0) {
+      bool laterNight(SleepSessionCandidate guess, SleepSessionCandidate night) =>
+          guess.sleepSource == 'auto_fallback' &&
+          night.sleepSource == 'auto' &&
+          guess.sleepOnsetSec < night.sleepOnsetSec &&
+          night.sleepOnsetSec < guess.sleepOffsetSec &&
+          guess.sleepOffsetSec < night.sleepOffsetSec;
+      // A repeated drain must not restore the earlier guess.
+      if (laterNight(next, prev)) return true;
+      if (laterNight(prev, next)) {
+        // Sorted, unique one-Hz timestamps. Require every second of the
+        // earlier window, not just two samples straddling a recording gap.
+        final count = lowerBound(searchSeconds, prev.sleepOffsetSec) -
+            lowerBound(searchSeconds, prev.sleepOnsetSec);
+        if (count == prev.sleepOffsetSec - prev.sleepOnsetSec) return false;
+      }
+    }
     final vendorWins = next.sleepSource == 'vendor_staged' &&
         prev.sleepSource != 'vendor_staged' &&
         vendorEdgesAgree(next.sleepOnsetSec, next.sleepOffsetSec,

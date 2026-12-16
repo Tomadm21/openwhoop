@@ -1,6 +1,6 @@
 # WHOOP, MCI und Edge im Alltag
 
-Stand 16. Dezember 2026 · Pulshain 0.13.0+113 · Schema 63 · Algorithmusversion 142
+Stand 16. Dezember 2026 · Pulshain 0.13.0+113 · Schema 63 · Algorithmusversion 143
 
 ## Die wichtigsten Entscheidungen für eine gemeinsame App
 Eine Trainingseinheit darf auch nach dem Import aus mehreren Apps nur einmal ins Wochenziel eingehen. Eine Planänderung braucht eine prüfbare Vorschau mit eigener Bestätigung. Und ein Messwert braucht Datum, Einheit und Herkunft. Das ist besonders wichtig, wenn ein WHOOP-Export dieselbe Nacht wie eine lokale Bandberechnung enthält.
@@ -217,7 +217,7 @@ Der Widget-Test erfasst die Flutter-Darstellung. Für die Abnahme auf einem iPho
 
 [Analytics für Edge](https://github.com/Tomadm21/analytics/tree/8f5195358d51ab1399e3901e56a23cb16cbb839f) bündelt die zusätzlichen Berechnungen in `package:openstrap_analytics/edge.dart`. Das Paket und die Sperrdatei verweisen auf denselben Commit. Der Zweig `pulshain/night-quality-v142` enthält auch die bisherigen zusätzlichen Auswertungen aus `edge-estimates`.
 
-Ab Version 142 beginnt und endet ein aus dem Puls erkanntes Schlaffenster an gültigen Messungen. Die Glättung berücksichtigt den zeitlichen Abstand der Messungen. Ein erhöhter Puls bei ruhigem Handgelenk zählt seltener als Wachphase. Bei niedrigem Nachtpuls prüft die Berechnung zuvor verworfene RR-Intervalle für die HRV erneut. Manuell gesetzte Zeitgrenzen bleiben erhalten. Nur Tage mit noch verfügbaren Rohdaten lassen sich neu berechnen.
+Ab Version 142 beginnt und endet ein aus dem Puls erkanntes Schlaffenster an gültigen Messungen. Die Glättung berücksichtigt den zeitlichen Abstand der Messungen. Ein erhöhter Puls bei ruhigem Handgelenk zählt seltener als Wachphase. Bei niedrigem Nachtpuls prüft die Berechnung zuvor verworfene RR-Intervalle für die HRV erneut. Manuell gesetzte Zeitgrenzen bleiben erhalten. Ab Version 143 kann eine später beginnende und später endende bewegungsbasierte Erkennung eine längere Pulsschätzung ersetzen, wenn beide Zeiträume überlappen und alle Sekunden der früheren Aufzeichnung vorliegen. Nur Tage mit noch verfügbaren Rohdaten lassen sich neu berechnen.
 
 | Auswertung | Was sich prüfen lässt | Was für einen echten Qualitätsvergleich fehlt |
 |---|---|---|
