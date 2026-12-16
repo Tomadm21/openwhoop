@@ -1,6 +1,6 @@
 # WHOOP, MCI und Edge im Alltag
 
-Stand 16. Dezember 2026 · Pulshain 0.13.0+113 · Schema 63 · Algorithmusversion 143
+Stand 16. Dezember 2026 · Pulshain 0.13.0+114 · Schema 63 · Algorithmusversion 143
 
 ## Die wichtigsten Entscheidungen für eine gemeinsame App
 Eine Trainingseinheit darf auch nach dem Import aus mehreren Apps nur einmal ins Wochenziel eingehen. Eine Planänderung braucht eine prüfbare Vorschau mit eigener Bestätigung. Und ein Messwert braucht Datum, Einheit und Herkunft. Das ist besonders wichtig, wenn ein WHOOP-Export dieselbe Nacht wie eine lokale Bandberechnung enthält.
