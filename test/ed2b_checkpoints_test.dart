@@ -70,9 +70,9 @@ Future<List<Map<String, Object?>>> _rows(Database db) => db.query(
 // satisfy persistence by writing an empty payload. Two closed 15-minute buckets
 // plus a tail exercise the resume boundary.
 const _nightSeconds = 2100, _manualOffsetSeconds = 2000;
-// One beat per second, including both manual-window endpoints. Clamp to the
+// One beat per second, including onset and excluding the wake second. Clamp to the
 // seeded RR extent; later 1 Hz-only appends add no beats.
-int get _manualBeatCount => math.min(_nightSeconds, _manualOffsetSeconds + 1);
+int get _manualBeatCount => math.min(_nightSeconds, _manualOffsetSeconds);
 
 Future<void> _night() async {
   await edRows(edStart, edStart + _nightSeconds, hr: 60, az: 1);
@@ -403,7 +403,7 @@ void main() {
       final streamWork = {for (final key in ['frequency', 'rsa', 'cvhr', 'prsa', 'rsa_bins'])
         key: first.debugNightStreams!.processedBeats(key)};
       expect(beats, _manualBeatCount,
-          reason: 'one seeded RR beat per second, including the manual-window end');
+          reason: 'one seeded RR beat per second in [onset, wake)');
       final saved = await _rows(await _storage());
       expect(saved, hasLength(1));
       await LocalDb.close();

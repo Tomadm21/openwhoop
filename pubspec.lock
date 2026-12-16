@@ -961,8 +961,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "70225090ea33bbf1a9b23086ab601c12fc386996"
-      resolved-ref: "70225090ea33bbf1a9b23086ab601c12fc386996"
+      ref: "8f5195358d51ab1399e3901e56a23cb16cbb839f"
+      resolved-ref: "8f5195358d51ab1399e3901e56a23cb16cbb839f"
       url: "https://github.com/Tomadm21/analytics.git"
     source: git
     version: "1.0.0"

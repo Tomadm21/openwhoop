@@ -123,7 +123,16 @@ class AgreementTest(unittest.TestCase):
         add(5, 1700000, 1800000, device="gen4")
         add(6, None, 1600000)
         add(7, 1000000, 1600000, "whoop_export")
-        four, five = [g["automatic_sleep_windows"] for g in read_copy(self.path)["groups"]]
+        add(8, 900000, 1550000, "auto_fallback")
+        add(9, 1100000, 1650000, "auto_fallback")
+        groups = read_copy(self.path)["groups"]
+        fallback = groups[1]["hr_fallback_sleep_windows"]
+        self.assertEqual(fallback["paired"], 2)
+        self.assertEqual(fallback["mean_onset_edge_minus_whoop_sec"], 0)
+        self.assertEqual(fallback["mean_absolute_onset_difference_sec"], 100)
+        self.assertEqual(fallback["mean_absolute_wake_difference_sec"], 50)
+        self.assertIsNone(groups[0]["hr_fallback_sleep_windows"]["mean_absolute_wake_difference_sec"])
+        four, five = [g["automatic_sleep_windows"] for g in groups]
         self.assertEqual(four["non_overlapping"], 1)
         self.assertEqual(four["mean_intersection_over_union_pct"], 0)
         self.assertEqual(five["paired"], 1)

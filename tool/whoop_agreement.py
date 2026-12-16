@@ -88,7 +88,7 @@ def reference_days(db):
 
 def sleep_overlap(payload, reference):
     """Intersection over union of two actual intervals, without rounding first."""
-    if payload.get("sleep_source") != "auto":
+    if payload.get("sleep_source") not in ("auto", "auto_fallback"):
         return None
     window = payload
     for key in ("sleep", "window", "value"):
@@ -108,6 +108,24 @@ def sleep_overlap(payload, reference):
     intersection = max(0, min(end, wake) - max(start, onset))
     union = end - start + wake - onset - intersection
     return intersection / union * 100, start - onset, end - wake
+
+
+def window_stats(pairs):
+    """Report magnitude as well as bias so early and late errors cannot cancel."""
+    def average(column, absolute=False):
+        if not pairs:
+            return None
+        return round(mean(abs(p[column]) if absolute else p[column] for p in pairs), 3)
+
+    return {
+        "paired": len(pairs),
+        "non_overlapping": sum(p[0] == 0 for p in pairs),
+        "mean_intersection_over_union_pct": average(0),
+        "mean_onset_edge_minus_whoop_sec": average(1),
+        "mean_wake_edge_minus_whoop_sec": average(2),
+        "mean_absolute_onset_difference_sec": average(1, True),
+        "mean_absolute_wake_difference_sec": average(2, True),
+    }
 
 
 def audit(db):
@@ -143,7 +161,7 @@ def audit(db):
         reference = references.get(day, {})
         overlap = sleep_overlap(payload, reference)
         if overlap is not None:
-            windows[version, device].append(overlap)
+            windows[version, device, payload["sleep_source"]].append(overlap)
         eligible.add(day)
         groups[version, device].append((date.fromisoformat(day), payload["scalars"], reference))
     report = []
@@ -164,19 +182,10 @@ def audit(db):
                 "median_absolute_difference": round(median(absolute), 3) if delta else None,
                 "mean_edge_minus_whoop": round(mean(delta), 3) if delta else None,
             }
-        pairs = windows[version, device]
-        def average(column):
-            return round(mean(p[column] for p in pairs), 3) if pairs else None
-
         report.append({"version": version, "device": device,
                        "eligible_days": len(days), "metrics": fields,
-                       "automatic_sleep_windows": {
-                           "paired": len(pairs),
-                           "non_overlapping": sum(p[0] == 0 for p in pairs),
-                           "mean_intersection_over_union_pct": average(0),
-                           "mean_onset_edge_minus_whoop_sec": average(1),
-                           "mean_wake_edge_minus_whoop_sec": average(2),
-                       }})
+                       "automatic_sleep_windows": window_stats(windows[version, device, "auto"]),
+                       "hr_fallback_sleep_windows": window_stats(windows[version, device, "auto_fallback"])})
     # A missing partner is a coverage gap, not an error of zero. Export-only
     # dates may predate use of Edge. Never attribute them to a device/version.
     coverage = {}

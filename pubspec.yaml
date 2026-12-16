@@ -6,7 +6,7 @@ publish_to: 'none'
 # Watch App" targets in ios/Runner.xcodeproj/project.pbxproj — they aren't wired
 # to FLUTTER_BUILD_NAME/FLUTTER_BUILD_NUMBER. See guides/IOS_INSTALLATION.md
 # "Version Numbers".
-version: 0.13.0+113
+version: 0.13.0+114
 
 environment:
   sdk: ^3.11.4
@@ -543,7 +543,9 @@ dependencies:
       # analytics main @ #113 merge: hmm stager and lutealFlags moved in from edge.
       # Logic unchanged, so WHOOP output is unchanged.
       # Edge estimates on top of #113. No changes to the daily pipeline.
-      ref: 70225090ea33bbf1a9b23086ab601c12fc386996
+      # v142 retains those estimates and corrects sleep staging, HR-led
+      # window boundaries and the low-HR RMSSD gate.
+      ref: 8f5195358d51ab1399e3901e56a23cb16cbb839f
 
   # BLE — flutter_blue_plus is the maintained cross-platform GATT client.
   flutter_blue_plus: ^1.36.8

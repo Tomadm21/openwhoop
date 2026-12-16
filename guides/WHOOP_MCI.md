@@ -1,6 +1,6 @@
 # WHOOP, MCI und Edge im Alltag
 
-Stand 13. Dezember 2026 · Edge 0.13.0+105 · Schema 63 · Algorithmusversion 141
+Stand 16. Dezember 2026 · Pulshain 0.13.0+114 · Schema 63 · Algorithmusversion 143
 
 ## Die wichtigsten Entscheidungen für eine gemeinsame App
 Eine Trainingseinheit darf auch nach dem Import aus mehreren Apps nur einmal ins Wochenziel eingehen. Eine Planänderung braucht eine prüfbare Vorschau mit eigener Bestätigung. Und ein Messwert braucht Datum, Einheit und Herkunft. Das ist besonders wichtig, wenn ein WHOOP-Export dieselbe Nacht wie eine lokale Bandberechnung enthält.
@@ -215,7 +215,9 @@ Der Widget-Test erfasst die Flutter-Darstellung. Für die Abnahme auf einem iPho
 
 ### Messqualität prüfen
 
-[Analytics für Edge](https://github.com/Tomadm21/analytics/tree/70225090ea33bbf1a9b23086ab601c12fc386996) bündelt die zusätzlichen Berechnungen in `package:openstrap_analytics/edge.dart`. Das Paket und die Sperrdatei verweisen auf denselben Commit. Der Zweig `edge-estimates` erweitert den bisherigen Stand von OpenStrap. Die zusätzlichen Auswertungen laufen auf Abruf. Die Formeln für gespeicherte Tageswerte bleiben gleich.
+[Analytics für Edge](https://github.com/Tomadm21/analytics/tree/8f5195358d51ab1399e3901e56a23cb16cbb839f) bündelt die zusätzlichen Berechnungen in `package:openstrap_analytics/edge.dart`. Das Paket und die Sperrdatei verweisen auf denselben Commit. Der Zweig `pulshain/night-quality-v142` enthält auch die bisherigen zusätzlichen Auswertungen aus `edge-estimates`.
+
+Ab Version 142 beginnt und endet ein aus dem Puls erkanntes Schlaffenster an gültigen Messungen. Die Glättung berücksichtigt den zeitlichen Abstand der Messungen. Ein erhöhter Puls bei ruhigem Handgelenk zählt seltener als Wachphase. Bei niedrigem Nachtpuls prüft die Berechnung zuvor verworfene RR-Intervalle für die HRV erneut. Manuell gesetzte Zeitgrenzen bleiben erhalten. Ab Version 143 kann eine später beginnende und später endende bewegungsbasierte Erkennung eine längere Pulsschätzung ersetzen, wenn beide Zeiträume überlappen und alle Sekunden der früheren Aufzeichnung vorliegen. Nur Tage mit noch verfügbaren Rohdaten lassen sich neu berechnen.
 
 | Auswertung | Was sich prüfen lässt | Was für einen echten Qualitätsvergleich fehlt |
 |---|---|---|
@@ -240,7 +242,7 @@ python3 -B tool/whoop_agreement.py /pfad/zur/offline-kopie.db
 
 - **Ausgabe** umfasst Paarzahl, verfügbare Werte pro Seite, Mittelwert und Median der absoluten Differenzen sowie mittlere gerichtete Abweichung Edge minus WHOOP. Die Gruppen bleiben nach Gerät und Algorithmusversion getrennt. Ohne Paare bleibt das Ergebnis leer.
 - **Abdeckung** unter `reference_coverage` zählt je Messgröße alle gültigen WHOOP-Exporttage. Sie werden getrennt nach Tagen mit Vergleichspaar, Tagen mit fehlendem Edge-Wert und Tagen ohne geeignete Edge-Berechnung ausgewiesen. Letztere können vor Beginn der Aufzeichnung liegen. Sie lassen sich keiner Gerätefamilie oder Algorithmusversion zuordnen.
-- **Automatische Schlaffenster** unter `automatic_sleep_windows` vergleichen Schnittmenge und Vereinigungsmenge der Zeitintervalle. Die Abweichungen für Beginn und Ende stehen in Sekunden, jeweils Edge minus WHOOP. Ein manueller Zeitraum oder eine fehlende Grenze schließt das Paar aus. Getrennte Intervalle zählen als null Prozent Überlappung.
+- **Automatische Schlaffenster** werden getrennt für die reguläre Erkennung (`automatic_sleep_windows`) und die Erkennung anhand des Pulses (`hr_fallback_sleep_windows`) ausgewertet. Für Beginn und Ende stehen jeweils die mittlere Abweichung (Pulshain minus WHOOP) und der mittlere absolute Unterschied in Sekunden im Bericht. So heben sich zu frühe und zu späte Zeiten beim absoluten Unterschied nicht auf. Die Überlappung entspricht dem Verhältnis von Schnittmenge zu Vereinigungsmenge. Ein manueller Zeitraum oder eine fehlende Grenze schließt das Paar aus. Getrennte Intervalle zählen als null Prozent Überlappung.
 - **Veränderung zum Vortag** steht je Messgröße unter `daily_changes`. Nur zwei direkt aufeinanderfolgende Kalendertage mit gültigen Wertepaaren derselben Gerätefamilie und Algorithmusversion bilden ein Intervall. Gleiche Richtung, Gegenrichtung, beidseitiger Stillstand und einseitiger Stillstand werden getrennt gezählt. Der mittlere absolute Unterschied der Tagesänderungen ergänzt den Vergleich der Werte. Ein gleichbleibender Abstand von fünf Punkten ergibt beispielsweise fünf Punkte Abweichung im Niveau und null Punkte bei der Veränderung.
 - **Vergleichsgrenzen** sind unterschiedliche Tagesfenster, überlappende Kalibrierungshistorien und verschiedene Definitionen von Erholung und Belastung. Das Datum allein beweist kein identisches Schlaf- oder Aktivitätsfenster. Stress 0–3 und Nachtstress 0–100, SpO₂ und Abfallindex sowie Schlafleistung und Effizienz sind keine austauschbaren Paare.
 - **Echte Validierung** verlangt unabhängig erhobene Referenzen, vorab definierte Toleranzen und getrennte Kalibrierungs- und Prüftage. Ruhepuls und RMSSD mit zeitgleichen Referenzintervallen, Schlafphasen mit annotierten Nächten und Belastung mit standardisierten Einheiten prüfen. Ausfälle und Abdeckung neben dem Fehler ausweisen.
