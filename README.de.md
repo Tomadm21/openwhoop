@@ -2,9 +2,14 @@
 <h1 align="center">Pulshain</h1>
 <p align="center"><strong>Open-Source-Fitness-App für iPhone und Android.</strong><br>
 Verbinde dein kompatibles WHOOP-Band per Bluetooth. Verfolge Schlaf, Erholung und Krafttraining lokal auf dem Smartphone, ohne Pulshain-Konto.</p>
-<p align="center"><a href="guides/MEIN_IPHONE.md#iphone-vorschau">iPhone</a> &nbsp;·&nbsp; <a href="guides/MEIN_IPHONE.md#aus-dem-quellcode-installieren">Android</a> &nbsp;·&nbsp; <a href="README.md#whoop-firmware-compatibility">Kompatibilität</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Datenschutz</a> &nbsp;·&nbsp; <a href="README.md">English</a></p>
+<p align="center"><a href="guides/MEIN_IPHONE.md#iphone-vorschau">iPhone</a> &nbsp;·&nbsp; <a href="guides/ANDROID_PREVIEW.md">Android</a> &nbsp;·&nbsp; <a href="README.md#whoop-firmware-compatibility">Kompatibilität</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Datenschutz</a> &nbsp;·&nbsp; <a href="README.md">English</a></p>
 
-![Heute, Training, Ernährung und Statistiken in Pulshain mit Demodaten](docs/brand/dashboard-de.png)
+[Demo ausprobieren](https://tomadm21.github.io/pulshain/) · [20-Sekunden-Video](https://tomadm21.github.io/pulshain/tour.mp4) · [Downloads](https://github.com/Tomadm21/pulshain/releases) · [Roadmap](ROADMAP.md) · [Diskussionen](https://github.com/Tomadm21/pulshain/discussions)
+
+[![Vier Ansichten mit Beispieldaten](docs/brand/tour.webp)](https://tomadm21.github.io/pulshain/)
+
+**[Experimentelle Vorschau · Bekannte Einschränkungen](CHANGELOG.md)**
+
 
 > [!IMPORTANT]
 > **Prüfe vor dem Koppeln die Firmware.** Bei WHOOP 5.0 und MG mit 50.43.1.0 oder 50.43.2.0 wurden fehlende Verlaufsdaten oder Live-Messungen gemeldet. Die offizielle App kann Updates automatisch installieren. [Details zu den betroffenen Versionen](README.md#whoop-firmware-compatibility)
@@ -21,7 +26,7 @@ Verbinde dein kompatibles WHOOP-Band per Bluetooth. Verfolge Schlaf, Erholung un
 
 ## Installation und Kompatibilität
 
-[iPhone-Vorschau herunterladen und selbst signieren](guides/MEIN_IPHONE.md#iphone-vorschau). Du brauchst ein GitHub-Konto und einen Mac oder Windows-PC. Für die Apple Watch nutze den [Build mit Xcode](guides/IOS_INSTALLATION.md).
+[iPhone-Vorschau herunterladen und selbst signieren](guides/MEIN_IPHONE.md#iphone-vorschau). Zum Signieren brauchst du einen Mac oder Windows-PC. Für die Apple Watch nutze den [Build mit Xcode](guides/IOS_INSTALLATION.md).
 
 Pulshain richtet sich vor allem an Nutzer von WHOOP 4.0, 5.0 und MG. Für die [Installation aus dem Quellcode](guides/MEIN_IPHONE.md) benötigst du Flutter 3.41.6 und ein Smartphone. Für iOS brauchst du zusätzlich einen Mac mit Xcode.
 

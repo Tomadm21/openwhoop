@@ -18,3 +18,11 @@ git diff --stat
 ```
 
 The renderer reads the SVG, Android densities and Apple icon catalogs. Android masks crop the foreground, so it has extra space around the mark. The iOS primary and monochrome icons have opaque backgrounds.
+
+## Website and preview video
+
+Run `node tool/render_tour.cjs` with the same sharp dependency, DejaVu Sans and
+FFmpeg to generate the silent 20-second video. The README uses an animated WebP
+with one frame per dashboard. Export the website with
+`bash tool/package_site.sh /path/to/empty-directory`. The published branch
+`gh-pages` contains only the exported static files.

@@ -2,6 +2,8 @@
 
 ## iPhone-Vorschau
 
+Das iPhone-ZIP findest du unter [Releases](https://github.com/Tomadm21/pulshain/releases). Für öffentliche Releases brauchst du kein GitHub-Konto. Entpacke das ZIP und prüfe auf dem Mac mit `shasum -a 256 -c *.sha256` im entpackten Ordner die IPA. Fahre mit Schritt 3 fort. Für unveröffentlichte Testversionen beginne mit Schritt 1.
+
 1. Melde dich auf einem Mac oder Windows-PC bei GitHub an. Öffne die [erfolgreichen iPhone-Builds](https://github.com/Tomadm21/pulshain/actions/workflows/iphone.yml?query=branch%3Amain+is%3Asuccess) und wähle den neuesten Lauf auf `main` mit verfügbarem Download.
 2. Lade unter **Artifacts** das ZIP `Pulshain-…-unsigned` herunter. Entpacke die IPA und die SHA-256-Prüfsumme.
 3. Sichere vorhandene Daten vor dem Update. Behalte deine bisherige Installation. Verwende möglichst dasselbe Apple-Konto, dieselbe App-ID und dasselbe Signierwerkzeug wie zuvor.

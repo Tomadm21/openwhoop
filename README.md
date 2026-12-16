@@ -4,7 +4,12 @@
 Sync a compatible WHOOP band over Bluetooth. Track sleep, recovery and strength training on your phone without a Pulshain account.</p>
 <p align="center"><a href="guides/IOS_SIDELOAD.md">iPhone preview</a> &nbsp;·&nbsp; <a href="#build-from-source">Build from source</a> &nbsp;·&nbsp; <a href="#whoop-firmware-compatibility">Device compatibility</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Privacy</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a></p>
 
-![Today, Activity, Nutrition and Statistics in Pulshain with demo data](docs/brand/dashboard-en.png)
+[Try the demo](https://tomadm21.github.io/pulshain/) · [20-second video](https://tomadm21.github.io/pulshain/tour.mp4) · [Downloads](https://github.com/Tomadm21/pulshain/releases) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/Tomadm21/pulshain/discussions)
+
+[![Four dashboards with sample data](docs/brand/tour.webp)](https://tomadm21.github.io/pulshain/)
+
+**[Experimental preview · Known limitations](CHANGELOG.md)**
+
 
 > [!IMPORTANT]
 > **Check your firmware before pairing.** Users report missing history or live readings on some WHOOP 5.0 and MG bands running 50.43.1.0 or 50.43.2.0. The official app can install updates automatically. [Read the evidence and limitations](#whoop-firmware-compatibility).
@@ -26,9 +31,9 @@ Back up existing data before switching apps or signing identities. The default a
 
 | Platform | Installation |
 | --- | --- |
-| **iPhone · preview** | [Download and sign an unsigned IPA](guides/IOS_SIDELOAD.md) with a Mac or Windows PC. Requires GitHub sign-in for the download. The preview omits the Watch app. |
+| **iPhone · preview** | [Download and sign an unsigned IPA](guides/IOS_SIDELOAD.md) with a Mac or Windows PC. Get the ZIP from [Releases](https://github.com/Tomadm21/pulshain/releases). The preview omits the Watch app. |
 | **iPhone + Apple Watch** | [Configure signing in Xcode](guides/IOS_INSTALLATION.md) on a Mac with CocoaPods, then [set up the Watch](guides/WATCH_SETUP.md). |
-| **Android** | Install the Android SDK, enable USB debugging and connect your phone. Use the commands below. |
+| **Android** | Use the [signed APK installation guide](guides/ANDROID_PREVIEW.md), or build from source below. Never install a CI package marked for offline signing. |
 
 ### Build from source
 

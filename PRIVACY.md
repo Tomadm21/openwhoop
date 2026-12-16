@@ -5,6 +5,17 @@ _Last updated: December 16, 2026_
 Pulshain ("the App") is an independent, open-source project. It is not affiliated
 with, sponsored by, or endorsed by WHOOP, Inc.
 
+## Dashboard tour and website
+
+The in-app tour displays bundled example screenshots. Opening it does not
+pair a band, create health records or send the example values to a server.
+
+The [project website](https://tomadm21.github.io/pulshain/) serves static
+files from GitHub Pages. It includes no analytics script, tracking pixels
+or data-entry forms. GitHub handles hosting requests under its
+[privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+External links open the linked services.
+
 ## What the iPhone preview includes
 
 The [unsigned iPhone preview](guides/IOS_SIDELOAD.md) and a standard [source build](README.md#get-started) use local storage. The preview has no Firebase project, health database contribution or automatic update checks configured. The [build workflow](.github/workflows/iphone.yml) and [source](https://github.com/Tomadm21/pulshain) are public.

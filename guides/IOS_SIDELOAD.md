@@ -4,6 +4,8 @@ The preview is an **unsigned IPA**. You sign it for your device using a Mac or W
 
 ## Download
 
+Download the unsigned iPhone ZIP from [Releases](https://github.com/Tomadm21/pulshain/releases). You can download public releases without a GitHub account. Extract the archive and check the IPA as described in step 3 below. For an unreleased test build, follow all four steps.
+
 1. Sign in to GitHub and open [iPhone preview builds](https://github.com/Tomadm21/pulshain/actions/workflows/iphone.yml?query=branch%3Amain+is%3Asuccess).
 2. Open a successful run on `main`. Under **Artifacts**, download the `Pulshain-…-unsigned` ZIP. If the artifact has expired, use a newer successful run or build from source.
 3. Extract the ZIP. It contains the IPA and its SHA-256 checksum. On macOS, run `shasum -a 256 -c *.sha256` in the extracted folder.

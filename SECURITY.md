@@ -27,21 +27,25 @@ disclosing the vulnerability or personal information.
   model, documented in the README.
 - Metric accuracy. Wrong numbers are bugs — open a normal issue.
 
-## Where your data actually is
+## Data handling
 
-Worth knowing before you go looking: Pulshain computes and stores your health
-data on-device, and there's no account or server holding it. Two qualifications,
-so the boundary is exact:
+Preview 112 stores health history locally. Its offline tour reads bundled sample
+screens without importing records or requesting band permissions. The preview
+has no Firebase project or health database contribution endpoint configured.
 
-- **Anonymous diagnostics** (Firebase crash/performance, never health data) are
-  **off by default in every build** — nothing is collected until you turn it on
-  in-app, and switching it back off stops collection immediately.
-- **Health-data contribution** uploads the local database, but is opt-in, off by
-  default, and compiled out of store builds entirely.
+Some features contact external services. Barcode lookups send product codes.
+If you enable AI coaching, the provider can receive messages and selected health
+context. Calendar access can add event details. Other integrations and builds
+have different data flows, including optional full database contribution.
 
-Everything else the companion worker does — legacy import, an update pointer —
-is optional and carries no health data. See [PRIVACY.md](PRIVACY.md).
+Diagnostic ZIP files are unencrypted and may contain sensitive records. Keep
+them out of public issues and discussions. Read [PRIVACY.md](PRIVACY.md) before
+enabling integrations or sharing files.
 
-That means the realistic attack surface is the phone, the Bluetooth link, and
-the local database — not a cloud backend. Reports focused there are the most
-useful.
+## Preview downloads
+
+Use [GitHub Releases](https://github.com/Tomadm21/pulshain/releases) and compare
+SHA-256 hashes before installation. Android build artifacts named
+`android-for-offline-signing` are intermediate files with a temporary
+certificate. Only install the maintainer-signed APK. The iPhone preview must
+be signed for your device. Back up your data before changing signing identities.
