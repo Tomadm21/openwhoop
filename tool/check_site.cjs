@@ -59,6 +59,11 @@ assert.equal(new Set(urls).size,20);
         assert.equal(await p.getAttribute('#screen','src'),other+'-statistics.png');
       }
       if(url.endsWith('/demo/')){
+        assert.equal(await p.locator('.hero header .brand svg').count(),1);
+        assert.equal(await p.locator('.hero .orbit ellipse').count(),30);
+        assert.equal(await p.locator('footer .signature').count(),1);
+        await p.setViewportSize({width:320,height:844});
+        assert(await p.locator('.sandbox').evaluate(el=>el.scrollWidth<=el.clientWidth));
         await p.fill('[name=kg]','50');
         await p.click('#log button');
         assert.match(await p.innerText('#volume'),/^700 /);
@@ -69,6 +74,11 @@ assert.equal(new Set(urls).size,20);
         assert.equal(await p.innerText('#protein'),'18 / 30 g Protein');
         await p.click('#restart');
         assert.equal(await p.innerText('#protein'),'0 / 30 g Protein');
+        const other = url.endsWith('/de/demo/') ? 'en':'de';
+        const alternate = await p.locator('#lang').evaluate(a=>a.href);
+        await p.goto(alternate+'index.html');
+        assert.equal(await p.getAttribute('html','lang'),other);
+        assert.equal(await p.locator('#log').count(),1);
       }
     }
     assert.deepEqual(errors,[]);

@@ -63,7 +63,7 @@ ${Object.entries(alternates).map(([code, href]) => `<link rel="alternate" hrefla
   ['Today', 'Activity', 'Nutrition', 'Statistics'].forEach((view, i) => {
     page = page.replace('alt="' + view + '"', 'alt="' + alt[i] + '"');
   });
-  const section = guide(process.argv[2], root, lang, alt);
+  const section = guide(process.argv[2], root, lang, alt, page);
   guideUrls.push(...section.urls);
   page = page.replace('<!-- guides -->',section.links).replace('DEMO_LINK',section.demo);
   write(de ? 'de.html' : 'index.html', page);
