@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const views = [...document.querySelectorAll('.views button')];
-const screenImage = $('#screen');
+const slides = [...document.querySelectorAll('[data-view]')];
 const translations = [...document.querySelectorAll('[data-de]')];
 const language = $('#lang');
 const query = new URL(location.href);
@@ -22,20 +22,25 @@ function show(index) {
   });
   const button = views[current];
   const id = button.getAttribute('aria-controls');
-  screenImage.src = locale + '-' + id + '.png';
-  $('figure').style.setProperty('--tint', tint[current]);
+  slides.forEach((slide, i) => {
+    const offset = (i - current + slides.length) % slides.length;
+    const position = offset === slides.length - 1 ? -1 : offset;
+    slide.dataset.position = position;
+    slide.inert = position === 2;
+    slide.classList.toggle('phone', position === 0);
+    slide.querySelector('img').id = position === 0 ? 'screen' : '';
+    const action = position === 0
+      ? (locale === 'de' ? ' vergrößern' : ' — enlarge')
+      : (locale === 'de' ? ' ansehen' : ' — preview');
+    slide.setAttribute('aria-label', views[i].textContent + action);
+  });
+  $('.hero').style.setProperty('--tint', tint[current]);
   if (change && motion.matches) {
-    const step = Math.sign(change);
-    screenImage.animate([
-      { opacity: .35, transform: 'translateX(' + step * 12 + '%)' },
-      { opacity: 1, transform: 'none' }
-    ], { duration: 450, easing: ease });
     document.getElementById(id).animate([
       { opacity: 0, transform: 'translateY(8px)' },
       { opacity: 1, transform: 'none' }
     ], { duration: 380, easing: ease });
   }
-  screenImage.alt = 'Pulshain · ' + button.textContent;
   $('#index').textContent = '0' + (current + 1) + ' / 04';
 }
 
@@ -52,18 +57,13 @@ function translate(code) {
   document.querySelectorAll('dialog button').forEach(button => {
     button.setAttribute('aria-label', german ? 'Schließen' : 'Close');
   });
-  $('.phone').setAttribute('aria-label', german ? 'Ansicht vergrößern' : 'Enlarge preview');
-  previews.forEach((link, index) => {
-    const image = link.querySelector('img');
-    image.src = locale + '-' + link.dataset.view + '.png';
-    image.alt = views[index].textContent + (german ? ' erkunden' : ' preview');
+  slides.forEach((slide, i) => {
+    const image = slide.querySelector('img');
+    image.src = locale + '-' + slide.dataset.view + '.png';
+    image.alt = views[i].textContent;
   });
   show(current);
 }
-const previews = document.querySelectorAll('[data-view]');
-previews.forEach((link, index) => {
-  link.onclick = () => show(index);
-});
 translate(locale);
 language.onclick = () => {
   translate(locale === 'de' ? 'en' : 'de');
@@ -74,7 +74,7 @@ language.onclick = () => {
 views.forEach((button, i) => {
   button.onclick = () => show(i);
   button.onkeydown = event => {
-    const delta = {ArrowDown: 1, ArrowUp: -1}[event.key];
+    const delta = {ArrowRight: 1, ArrowLeft: -1}[event.key];
     if (!delta) return;
     event.preventDefault();
     show(i + delta);
@@ -85,11 +85,11 @@ $('#prev').onclick = () => show(current - 1);
 $('#next').onclick = () => show(current + 1);
 let start;
 let swiped = false;
-screenImage.ontouchstart = event => {
+$('.stage').ontouchstart = event => {
   swiped = false;
   start = event.touches.length === 1 ? event.touches[0] : null;
 };
-screenImage.ontouchend = event => {
+$('.stage').ontouchend = event => {
   if (!start) return;
   const end = event.changedTouches[0];
   const dx = end.clientX - start.clientX;
@@ -98,14 +98,20 @@ screenImage.ontouchend = event => {
   start = null;
 };
 const viewer = $('#viewer');
-$('.phone').onclick = event => {
-  if (swiped && event.pointerType === 'touch') return;
-  const image = viewer.querySelector('img');
-  image.src = screenImage.src;
-  image.alt = screenImage.alt;
-  viewer.showModal();
-  viewer.querySelector('.detail').scrollTop = 0;
-};
+slides.forEach((slide, i) => {
+  slide.onclick = event => {
+    if (swiped && event.pointerType === 'touch') return;
+    if (i !== current) {
+      show(i);
+      return;
+    }
+    const image = viewer.querySelector('img');
+    image.src = slide.querySelector('img').src;
+    image.alt = views[i].textContent;
+    viewer.showModal();
+    viewer.querySelector('.detail').scrollTop = 0;
+  };
+});
 const dialog = $('#movie');
 const video = $('video');
 $('.tour').onclick = event => {
@@ -118,21 +124,6 @@ for (const modal of [dialog, viewer]) {
   modal.onclick = event => { if (event.target === modal) modal.close(); };
 }
 dialog.onclose = () => { video.pause(); video.currentTime = 0; };
-
-// Draw a single flowing ribbon with an offset between adjacent curves.
-const ribbon = $('.trace g');
-for (let line = 0; line < 42; line++) {
-  const t = line / 41;
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('pathLength', '1');
-  path.setAttribute('d', [
-    'M -10 ' + (605 + t * 170),
-    'C 360 ' + (870 - t * 170) + ' 625 ' + (864 - t * 148) + ' 836 ' + (522 + t * 135),
-    'S 1240 ' + (84 + t * 620) + ' 1620 ' + (180 + t * 212)
-  ].join(' '));
-  path.style.animationDelay = line * 10 + 'ms';
-  ribbon.append(path);
-}
 
 if ('IntersectionObserver' in window && motion.matches) {
   const reveal = new IntersectionObserver(entries => {

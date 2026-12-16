@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulshain — Open-source fitness tracking</title>
 <meta name="description" content="Track sleep, recovery, strength training and nutrition on your phone. Explore the open-source fitness app for iPhone and Android.">
-<meta name="theme-color" content="#10110f">
+<meta name="theme-color" content="#f8f9f6">
 <meta property="og:title" content="Pulshain — Your training. Your data.">
 <meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="tempo.png">
 <link rel="preload" href="Manrope-700.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=gallery1">
+<script defer src="app.js?v=gallery1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -24,22 +24,10 @@
 </svg>
 <main>
 <section class="hero" id="top">
-  <svg class="trace" aria-hidden="true" viewBox="0 0 1600 800" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="silk" x1="0" x2="1">
-        <stop stop-color="#bff5a9" stop-opacity=".2"/>
-        <stop offset=".22" stop-color="#a8e8d4" stop-opacity=".04"/>
-        <stop offset=".5" stop-color="#bcfca3" stop-opacity=".54"/>
-        <stop offset=".8" stop-color="#9ebfae" stop-opacity=".1"/>
-        <stop offset="1" stop-color="#d6ffb1" stop-opacity=".6"/>
-      </linearGradient>
-    </defs>
-    <g stroke="url(#silk)"></g>
-  </svg>
   <header class="wrap">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#runner"/></svg>Pulshain</a>
     <nav>
-      <a href="#app" data-de="Die App">The app</a>
+      <a href="#app" data-de="App erkunden">Explore</a>
       <a href="#privacy" data-de="Datenschutz">Privacy</a>
       <a href="#install" data-de="Installation">Install</a>
     </nav>
@@ -50,43 +38,40 @@
   </header>
   <div class="intro wrap">
   <div class="headline">
-    <div class="tag"><i></i><span data-de="Open Source für iPhone &amp; Android">Open source for iPhone &amp; Android</span></div>
-    <h1><span data-de="Dein Training.">Your training.</span><span data-de="Deine Daten.">Your data.</span></h1>
-    <p data-de="Sieh, wie du geschlafen hast, plane dein Training und halte jeden Satz fest. Pulshain speichert dein Training lokal.">Review your sleep, plan your workout and log every set. Pulshain saves your training history on your phone.</p>
+    <h1>Pulshain</h1>
+    <p data-de="Schlaf, Training und Ernährung in einer App.">Sleep, training and nutrition in one app.</p>
     <div class="actions">
       <a class="button" href="#install"><span data-de="App holen">Get Pulshain</span><svg aria-hidden="true"><use href="#down"/></svg></a>
       <a class="tour" href="tour.mp4"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span data-de="Tour ansehen">Watch tour</span><small>0:20</small></a>
     </div>
   </div>
-  <div class="showcase">
-    <a href="#app" data-view="today"><img src="en-today.png" width="804" height="1748" alt="Today" fetchpriority="high"></a>
-    <a href="#app" data-view="activity"><img src="en-activity.png" width="804" height="1748" alt="Activity" fetchpriority="high"></a>
-    <small data-de="App-Vorschau mit Beispieldaten">App preview with sample data</small>
   </div>
-  </div>
-</section>
-<section class="demo" id="app">
-  <div class="wrap split">
-    <div class="copy">
-      <div class="tag" data-de="In der App">Inside Pulshain</div>
-      <h2 data-de="Dein Tag im Blick.">A day in Pulshain.</h2>
-      <div class="views">
-        <article><h3><button aria-expanded="true" aria-controls="today"><span data-de="Heute">Today</span></button></h3>
-        <p id="today" data-de="Sieh nach dem Aufwachen, wie du geschlafen hast. Vergleiche deine Erholung mit der Belastung des Tages.">Check how you slept when you wake up. See your recovery alongside the strain you build through the day.</p></article>
-        <article><h3><button aria-expanded="false" aria-controls="activity"><span data-de="Aktivität">Activity</span></button></h3>
-        <p id="activity" data-de="Öffne deinen Trainingsplan im Studio. Beim nächsten Satz siehst du, welches Gewicht du zuletzt bewegt hast.">Open your strength plan at the gym. Check what you lifted last time, then log each set as you go.</p></article>
-        <article><h3><button aria-expanded="false" aria-controls="nutrition"><span data-de="Ernährung">Nutrition</span></button></h3>
-        <p id="nutrition" data-de="Halte deine Mahlzeiten fest und sieh vor dem Abendessen, wie viel dir noch bis zu deinem Proteinziel fehlt.">Log your meals and check how much protein you still need before you make dinner.</p></article>
-        <article><h3><button aria-expanded="false" aria-controls="statistics"><span data-de="Statistik">Statistics</span></button></h3>
-        <p id="statistics" data-de="Vergleiche deine Trainingswochen. Erkenne, wie sich Schlaf und Erholung in intensiven Phasen verändern.">Compare training weeks. See how your sleep and recovery change when your sessions get harder.</p></article>
-      </div>
+  <div id="app">
+    <div class="views" role="group" aria-label="Pulshain">
+      <button aria-expanded="true" aria-controls="today"><span data-de="Heute">Today</span></button>
+      <button aria-expanded="false" aria-controls="activity"><span data-de="Aktivität">Activity</span></button>
+      <button aria-expanded="false" aria-controls="nutrition"><span data-de="Ernährung">Nutrition</span></button>
+      <button aria-expanded="false" aria-controls="statistics"><span data-de="Statistik">Statistics</span></button>
     </div>
     <figure>
-      <button class="phone" aria-haspopup="dialog"><img id="screen" src="en-today.png" width="804" height="1748" alt="Today" draggable="false"></button>
-      <figcaption><button id="prev" aria-label="Previous"><svg><use href="#down"/></svg></button>
-      <span aria-live="polite"><strong id="index">01 / 04</strong> · <span data-de="Beispieldaten">Sample data</span></span>
-      <button id="next" aria-label="Next"><svg><use href="#down"/></svg></button></figcaption>
+      <div class="stage">
+        <button data-view="today" data-position="0"><img src="en-today.png" width="804" height="1748" alt="Today" draggable="false"></button>
+        <button data-view="activity" data-position="1"><img src="en-activity.png" width="804" height="1748" alt="Activity" draggable="false"></button>
+        <button data-view="nutrition" data-position="2"><img src="en-nutrition.png" width="804" height="1748" alt="Nutrition" draggable="false"></button>
+        <button data-view="statistics" data-position="-1"><img src="en-statistics.png" width="804" height="1748" alt="Statistics" draggable="false"></button>
+      </div>
+      <figcaption>
+        <button id="prev" aria-label="Previous"><svg><use href="#down"/></svg></button>
+        <span aria-live="polite"><strong id="index">01 / 04</strong> · <span data-de="Beispieldaten">Sample data</span></span>
+        <button id="next" aria-label="Next"><svg><use href="#down"/></svg></button>
+      </figcaption>
     </figure>
+    <div class="descriptions" aria-live="polite">
+      <p id="today" data-de="Sieh nach dem Aufwachen, wie du geschlafen hast. Vergleiche deine Erholung mit der Belastung des Tages.">Check how you slept when you wake up. See your recovery alongside the strain you build through the day.</p>
+      <p id="activity" data-de="Öffne deinen Trainingsplan im Studio. Beim nächsten Satz siehst du, welches Gewicht du zuletzt bewegt hast.">Open your strength plan at the gym. Check what you lifted last time, then log each set as you go.</p>
+      <p id="nutrition" data-de="Halte deine Mahlzeiten fest und sieh vor dem Abendessen, wie viel dir noch bis zu deinem Proteinziel fehlt.">Log your meals and check how much protein you still need before you make dinner.</p>
+      <p id="statistics" data-de="Vergleiche deine Trainingswochen. Erkenne, wie sich Schlaf und Erholung in intensiven Phasen verändern.">Compare training weeks. See how your sleep and recovery change when your sessions get harder.</p>
+    </div>
   </div>
 </section>
 <section class="privacy" id="privacy">
@@ -105,7 +90,7 @@
 <section class="install" id="install">
   <div class="split wrap">
     <div>
-      <div class="tag" data-de="Testversion">Preview release</div>
+      <div class="tag" data-de="Open Source für iPhone &amp; Android">Open source for iPhone &amp; Android</div>
       <h2 data-de="Pulshain testen.">Get Pulshain.</h2>
       <p data-de="Wähle auf dem Startbildschirm „Demo ohne Band ansehen“ und probiere die App mit Beispieldaten aus.">Choose “Explore without a band” on the welcome screen to try the dashboards with sample data.</p>
       <a class="button" href="https://github.com/Tomadm21/pulshain/releases"><span data-de="Zu den Downloads">View downloads</span><svg><use href="#out"/></svg></a>
