@@ -12,7 +12,7 @@ pair a band, create health records or send the example values to a server.
 
 The [project website](https://tomadm21.github.io/pulshain/) serves static
 files from GitHub Pages. It includes no analytics script or tracking pixels.
-The interactive demo handles sets and meals in page memory. It does not send
+The interactive demo handles sets, meals and the sample calorie goal in page memory. It does not send
 entries to a server or write them to browser storage. Reload to reset the demo. GitHub handles hosting requests under its
 [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 External links open the linked services.

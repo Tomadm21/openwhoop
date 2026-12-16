@@ -20,7 +20,7 @@ Source and limitations https://github.com/Tomadm21/pulshain
 
 **I’m building an open-source workout diary. Could you try logging one set?**
 
-I maintain Pulshain. I’m testing whether the workout log makes sense on a small screen. Open https://tomadm21.github.io/pulshain/demo/ on your phone, add a second bench press set, then remove the first one. Did the result match what you expected?
+I maintain Pulshain. I’m testing whether the workout log makes sense on a small screen. Open https://tomadm21.github.io/pulshain/demo/ on your phone, open Activity, log two bench press sets, then remove the first one. Did the result match what you expected?
 
 This is a small web demo with sample data. The mobile app also has meals, trends and sensor-based sleep views. It grew out of OpenStrap Edge. The code, install steps and firmware limitations are at https://github.com/Tomadm21/pulshain. Feedback about your phone model and where you got stuck is enough. Please keep health data private.
 

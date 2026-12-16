@@ -7,6 +7,7 @@ The [English](dashboard-en.png) and [German](dashboard-de.png) README images sho
 ## Rebuild icons and previews
 
 The [source captures](dashboard/) show the Flutter app with demo data. To update the screens, replace the matching 804 × 1748 PNGs in both languages. Keep the entire screen and use demo data only.
+The interactive diary uses the three exercise illustrations from the Activity capture. When its layout changes, check the .pose positions in [demo.css](../../site/demo.css) in both languages.
 
 From the repository root with Node.js 22 and npm installed, run
 

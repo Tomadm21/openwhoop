@@ -17,7 +17,7 @@ module.exports = function guide(out, root, lang, alt, landing) {
     const isDemo = item === demo;
     const url = root + href(item);
     const [title, description, heading, body, question, answer] = isDemo ?
-      [t('Try a workout','Training testen'), t('Log a set, add a meal and see your totals change. Sample data only. Reload to clear everything.', 'Trage einen Satz ein, ergänze eine Mahlzeit und beobachte die Summen. Nur Beispieldaten. Neuladen löscht alle Eingaben.')] : item[de ? 4 : 3];
+      [t('Interactive fitness diary','Interaktives Fitnesstagebuch'), t('Explore four dashboards with sample data. Your changes stay in this tab until you reload.', 'Teste vier Ansichten mit Beispieldaten. Deine Änderungen bleiben bis zum Neuladen in diesem Tab.')] : item[de ? 4 : 3];
     const view = item[2];
     const screenshot = lang + '-' + view + '.png';
     const more = item[0] === 'privacy' ? 'blob/main/PRIVACY.md' : '';
@@ -32,7 +32,8 @@ module.exports = function guide(out, root, lang, alt, landing) {
 <link rel="alternate" hreflang="x-default" href="${root + href(item,false)}">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${title} · Pulshain">
 <meta property="og:description" content="${description}"><meta property="og:image" content="${root}pulshain.png">
-<link rel="icon" href="${prefix}tempo.png"><link rel="stylesheet" href="${prefix}style.css?v=studio3">
+<link rel="icon" href="${prefix}tempo.png"><link rel="stylesheet" href="${prefix}style.css?v=studio4">
+${isDemo ? `<link rel="stylesheet" href="${prefix}demo.css?v=studio4">` : ''}
 </head>`;
     const content = isDemo ? studio({landing,lang,prefix,home,other:href(item,!de),t,description,links}) :
       `<body class="field">
@@ -70,47 +71,34 @@ function studio({landing,lang,prefix,home,other,t,description,links}) {
   const footer = part('<footer>', '</footer>')
     .replace('href="#faq"', `href="${prefix+home}#faq"`)
     .replace('href="sitemap.xml"', `href="${prefix}sitemap.xml"`);
+  const views = ['today','activity','nutrition','statistics'];
+  const labels = t(['Today','Activity','Nutrition','Statistics'],['Heute','Training','Ernährung','Statistiken']);
   return `${top}
   <div class="intro wrap"><div class="headline">
     <h1>Pulshain <em>Demo</em></h1>
-    <p>${t('Log a set. Build your breakfast.','Trag einen Satz ein. Stell dein Frühstück zusammen.')}</p>
+    <p>${t('Try the app with sample data.','Teste die App mit Beispieldaten.')}</p>
   </div></div>
   <div id="app">
     <div class="choices views" role="group" aria-label="Demo">
-      <button aria-pressed="true" aria-controls="lift">${t('Activity','Aktivität')}</button>
-      <button aria-pressed="false" aria-controls="food">${t('Nutrition','Ernährung')}</button>
+      ${views.map((v,i)=>`<button data-screen="${v}" aria-pressed="${i===0}">${labels[i]}</button>`).join('')}
     </div>
     <figure>
       ${part('<svg class="orbit"', '</svg>')}
       <div class="desk">
-        <img class="wing" alt="" src="${prefix+lang}-today.png" width="804" height="1748">
-        <img class="wing" alt="" src="${prefix+lang}-statistics.png" width="804" height="1748">
-        <section class="sandbox">
-          <div class="sample"><svg aria-hidden="true"><use href="#runner"/></svg>${t('Sample data','Beispieldaten')}</div>
-          <noscript>${t('Enable JavaScript to log a set.','Für die Demo bitte JavaScript aktivieren.')}</noscript>
-  <div id="lift">
-    <h2>${t('Bench press','Bankdrücken')}</h2>
-    <output id="volume" aria-live="polite"></output>
-    <form id="log" method="dialog" autocomplete="off"><label>kg<input name="kg" type="number" step=".5" min=".5" max="500" required value="40"></label>
-    <label>${t('Reps','Wdh.')}<input name="reps" type="number" min="1" max="100" required value="8"></label>
-    <button class="button">${t('Add set','Satz hinzufügen')} +</button></form>
-    <ol id="sets"></ol>
-  </div>
-  <div id="food" hidden>
-    <h2>${t('Breakfast','Frühstück')}</h2>
-    <output id="protein" aria-live="polite"></output>
-    <progress max="30" value="0" aria-label="Protein"></progress>
-    <div id="menu"><button data-protein="7">${t('Oats','Haferflocken')} · 7 g +</button>
-    <button data-protein="18">Skyr · 18 g +</button><button data-protein="5">${t('Nuts','Nüsse')} · 5 g +</button></div>
-    <ol id="meals"></ol>
-  </div>
-  <button id="restart">↺ ${t('Reset demo','Demo zurücksetzen')}</button>
+        <button class="side" aria-label="${labels[3]}"><img class="wing" alt="" src="${prefix+lang}-statistics.png" width="804" height="1748"></button>
+        <button class="side" aria-label="${labels[1]}"><img class="wing" alt="" src="${prefix+lang}-activity.png" width="804" height="1748"></button>
+        <section class="sandbox" data-view="today" aria-label="Pulshain">
+          <noscript><img src="${prefix+lang}-today.png" alt="${labels[0]}" width="804" height="1748"></noscript>
+          <div class="display" tabindex="0"></div>
+          <nav class="dock" aria-label="${t('App navigation','App-Navigation')}"></nav>
+          <div class="sheet" hidden><div class="panel" role="dialog" aria-labelledby="panel-title"></div></div>
+          <span class="announce" role="status"></span>
         </section>
       </div>
-      <figcaption class="wrap">${description}</figcaption>
+      <figcaption class="wrap"><button id="restart">↺ ${t('Reset demo','Demo zurücksetzen')}</button></figcaption>
     </figure>
     <a class="button" href="${prefix+home}#install">${t('Get Pulshain','App holen')} <svg aria-hidden="true"><use href="#down"/></svg></a>
   </div></section></main>
   ${links(prefix)}${footer}
-  <script src="${prefix}orbit.js" defer></script><script src="${prefix}demo.js?v=studio3" defer></script></body></html>`;
+  <script src="${prefix}orbit.js" defer></script><script src="${prefix}demo.js?v=studio4" defer></script></body></html>`;
 }
