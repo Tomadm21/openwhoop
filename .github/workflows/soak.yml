@@ -32,12 +32,12 @@ jobs:
       matrix:
         device: [gen4, mg]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
 
       # Same pin as test.yml, for the same reasons.
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@835556bdbcaad4a6dc140fd68af2662b10a53df4
         with:
           flutter-version: 3.41.6
           channel: stable
@@ -59,7 +59,7 @@ jobs:
 
       - name: Keep the size report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: db-growth-${{ matrix.device }}
           path: build/soak/db_growth.csv

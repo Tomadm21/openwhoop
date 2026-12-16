@@ -21,7 +21,7 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           # Don't leave GITHUB_TOKEN in .git/config where PR-authored test code
           # could read it. Nothing in this job pushes back to the repo.
@@ -44,7 +44,7 @@ jobs:
       # reviewed commit — the same reasoning as the commit-SHA pins for sibling
       # packages in pubspec.yaml. Bump this deliberately, with the phosphor
       # dependency sorted out in the same change.
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@835556bdbcaad4a6dc140fd68af2662b10a53df4
         with:
           flutter-version: 3.41.6
           channel: stable
@@ -97,12 +97,12 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
 
       # Same pin as `checks`; see the note there.
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@835556bdbcaad4a6dc140fd68af2662b10a53df4
         with:
           flutter-version: 3.41.6
           channel: stable

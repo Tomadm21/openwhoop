@@ -20,9 +20,11 @@ jobs:
   # `needs:` — carried on and published an IPA anyway. The iOS bundle guard
   # in particular was protecting a job it could not stop.
   preflight:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0   # all tags, so the versionCode guard can read prior releases' pubspec
           persist-credentials: false   # nothing here writes to the repo
@@ -174,7 +176,7 @@ jobs:
     needs: preflight
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           sparse-checkout: .github/scripts
           persist-credentials: false   # nothing here writes to the repo
@@ -226,7 +228,7 @@ jobs:
       # nothing in this job reads git. `generate_release_notes` builds its diff on
       # GitHub's side from the tag, not from local history — the ios job has always
       # run shallow and attaches to the same release without trouble.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false   # nothing here writes to the repo
 
@@ -236,12 +238,12 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: bash .github/scripts/assert_release_unpublished.sh "$TAG"
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@835556bdbcaad4a6dc140fd68af2662b10a53df4
         with:
           # Bump deliberately, not by drift.
           flutter-version: '3.41.6'
@@ -320,7 +322,7 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk "$apk"
           echo "apk=$apk" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: pulshain-apk-${{ matrix.variant }}
           path: ${{ steps.rename.outputs.apk }}
@@ -366,7 +368,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false   # nothing here writes to the repo
 
@@ -396,7 +398,7 @@ jobs:
           sudo xcode-select -s "$x/Contents/Developer"
           xcodebuild -version
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@835556bdbcaad4a6dc140fd68af2662b10a53df4
         with:
           # PINNED, not `channel: stable` — that floats forward every run and
           # has twice broken this exact release pipeline on version drift:
@@ -475,7 +477,7 @@ jobs:
           zip -qr -y "$IPA" Payload
           echo "ipa=pulshain-${GITHUB_REF_NAME}-unsigned.ipa" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: pulshain-ipa
           path: ${{ steps.ipa.outputs.ipa }}

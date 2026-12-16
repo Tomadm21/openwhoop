@@ -7,12 +7,12 @@ on:
 
 jobs:
   pr_agent_job:
-    if: github.event.sender.type != 'Bot'
+    if: github.event.sender.type != 'Bot' && (github.event_name == 'pull_request' || (github.event.issue.pull_request && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)))
     runs-on: ubuntu-latest
     permissions:
       issues: write
       pull-requests: write
-      contents: write
+      contents: read
     # Job-level so the step `if` below can see it: the `secrets` context is not
     # available in an `if` expression, but `env` is.
     env:
@@ -41,7 +41,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
       - name: PR Agent action step
         if: env.PR_AGENT_API_KEY != ''
-        # Pinned, not @main: this action runs with `contents: write` and a token
+        # Pinned, not @main: this action runs with PR write access and a token
         # on every PR, and a floating ref means whatever landed upstream today.
         uses: the-pr-agent/pr-agent@f6af7d77554ff8d26adffded077e6461329e92fa # v0.42.0
         env:
