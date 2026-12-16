@@ -1,16 +1,22 @@
 const $ = selector => document.querySelector(selector);
 const views = [...document.querySelectorAll('.views button')];
 const slides = [...document.querySelectorAll('[data-view]')];
-const translations = [...document.querySelectorAll('[data-de]')];
 const language = $('#lang');
-const query = new URL(location.href);
+const locale = document.documentElement.lang;
+const requested = new URL(location.href).searchParams.get('lang');
+if (['en', 'de'].includes(requested) && requested !== locale) {
+  location.replace(language.href + location.hash);
+}
 let current = 0;
-let locale = query.searchParams.get('lang') || navigator.language.split('-')[0];
-translations.forEach(el => { el.dataset.en = el.textContent; });
-
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const tint = ['#dcd5e9', '#f1d9cb', '#cfe4d2', '#ecd8c9'];
 const ease = 'cubic-bezier(.2,.72,.24,1)';
+
+function placeIndicator() {
+  const button = views[current];
+  $('.views').style.setProperty('--left', button.offsetLeft + 'px');
+  $('.views').style.setProperty('--width', button.offsetWidth + 'px');
+}
 
 function show(index) {
   const change = index - current;
@@ -35,6 +41,7 @@ function show(index) {
     slide.setAttribute('aria-label', views[i].textContent + action);
   });
   $('.hero').style.setProperty('--tint', tint[current]);
+  placeIndicator();
   if (change && motion.matches) {
     document.getElementById(id).animate([
       { opacity: 0, transform: 'translateY(8px)' },
@@ -44,32 +51,19 @@ function show(index) {
   $('#index').textContent = '0' + (current + 1) + ' / 04';
 }
 
-function translate(code) {
-  locale = code === 'de' ? 'de' : 'en';
-  const german = locale === 'de';
-  document.documentElement.lang = locale;
-  document.title = german ? 'Pulshain — Open-Source-Fitnessapp' : 'Pulshain — Open-source fitness tracking';
-  translations.forEach(el => { el.textContent = el.dataset[locale]; });
-  language.textContent = german ? 'EN' : 'DE';
-  language.setAttribute('aria-label', german ? 'English' : 'Deutsch');
-  $('#prev').setAttribute('aria-label', german ? 'Vorherige Ansicht' : 'Previous view');
-  $('#next').setAttribute('aria-label', german ? 'Nächste Ansicht' : 'Next view');
-  document.querySelectorAll('dialog button').forEach(button => {
-    button.setAttribute('aria-label', german ? 'Schließen' : 'Close');
-  });
-  slides.forEach((slide, i) => {
-    const image = slide.querySelector('img');
-    image.src = locale + '-' + slide.dataset.view + '.png';
-    image.alt = views[i].textContent;
-  });
-  show(current);
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(placeIndicator);
+  views.forEach(button => observer.observe(button));
+  observer.observe($('.views'));
 }
-translate(locale);
+const route = new URL(location.href);
+const selected = views.findIndex(button => button.getAttribute('aria-controls') === route.searchParams.get('view'));
+show(Math.max(0, selected));
 language.onclick = () => {
-  translate(locale === 'de' ? 'en' : 'de');
-  const url = new URL(location.href);
-  url.searchParams.set('lang', locale);
-  history.replaceState(null, '', url);
+  const target = new URL(language.href);
+  if (current) target.searchParams.set('view', views[current].getAttribute('aria-controls'));
+  target.hash = location.hash;
+  language.href = target.href;
 };
 views.forEach((button, i) => {
   button.onclick = () => show(i);
@@ -83,24 +77,46 @@ views.forEach((button, i) => {
 });
 $('#prev').onclick = () => show(current - 1);
 $('#next').onclick = () => show(current + 1);
-let start;
+// Keep vertical scrolling and pinch zoom native. Capture only horizontal drags.
+const stage = $('.stage');
+let drag;
 let swiped = false;
-$('.stage').ontouchstart = event => {
+function releaseDrag() {
+  drag = null;
+  stage.classList.remove('dragging');
+  stage.style.removeProperty('--drag');
+}
+stage.onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0) return releaseDrag();
   swiped = false;
-  start = event.touches.length === 1 ? event.touches[0] : null;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
 };
-$('.stage').ontouchend = event => {
-  if (!start) return;
-  const end = event.changedTouches[0];
-  const dx = end.clientX - start.clientX;
-  swiped = Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY));
-  if (swiped) show(current - Math.sign(dx));
-  start = null;
+stage.onpointermove = event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (!swiped) {
+    if (Math.abs(dx) < 8) return;
+    if (Math.abs(dx) <= Math.abs(dy)) return releaseDrag();
+    swiped = true;
+    stage.setPointerCapture(event.pointerId);
+    stage.classList.add('dragging');
+  }
+  if (motion.matches) stage.style.setProperty('--drag', Math.max(-65, Math.min(dx * .5, 65)) + 'px');
 };
+stage.onpointerup = event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x;
+  if (swiped && Math.abs(dx) > 40) show(current - Math.sign(dx));
+  releaseDrag();
+};
+stage.onpointercancel = releaseDrag;
+stage.onlostpointercapture = event => { if (event.target === stage) releaseDrag(); };
+stage.onpointerleave = () => { if (!swiped) releaseDrag(); };
 const viewer = $('#viewer');
 slides.forEach((slide, i) => {
   slide.onclick = event => {
-    if (swiped && event.pointerType === 'touch') return;
+    if (swiped && event.detail > 0) return;
     if (i !== current) {
       show(i);
       return;
@@ -124,6 +140,19 @@ for (const modal of [dialog, viewer]) {
   modal.onclick = event => { if (event.target === modal) modal.close(); };
 }
 dialog.onclose = () => { video.pause(); video.currentTime = 0; };
+
+const orbit = $('.orbit g');
+for (let i = 0; i < 30; i++) {
+  const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+  ellipse.setAttribute('cx', 800);
+  ellipse.setAttribute('cy', 320);
+  ellipse.setAttribute('rx', 795 - i * 7);
+  ellipse.setAttribute('ry', 80 + i * 6);
+  ellipse.setAttribute('transform', 'rotate(' + (i * .68 - 12) + ' 800 320)');
+  ellipse.setAttribute('pathLength', 1);
+  ellipse.style.animationDelay = i * 24 + 'ms';
+  orbit.append(ellipse);
+}
 
 if ('IntersectionObserver' in window && motion.matches) {
   const reveal = new IntersectionObserver(entries => {
