@@ -24,6 +24,18 @@ async function gallery(language, path, {width, height, screenWidth, gap, left, t
   await sharp({create: {width, height, channels: 3, background: '#000000'}})
     .composite(screens).png().toFile('docs/brand/' + path);
 }
+// Reserve space above the Flutter capture for the status bar and below
+// it for the home indicator. Render the thin frame at 3x before downsampling.
+async function iphone(screen) {
+  const {data, info} = await sharp(`docs/brand/dashboard/en-${screen}.png`)
+    .resize(246 * 3).extend({top: 30 * 3, extendWith: 'copy'})
+    .png().toBuffer({resolveWithObject: true});
+  const display = `<image x="15" y="12" width="246" height="${info.height / 3}"
+    xlink:href="data:image/png;base64,${data.toString('base64')}"/>`;
+  const frame = fs.readFileSync('docs/brand/iphone.svg', 'utf8')
+    .replace('<!-- Flutter capture -->', display);
+  return sharp(Buffer.from(frame)).resize(276).png().toBuffer();
+}
 // Use the same logo, typography and full screens as the app and README.
 async function socialPreview() {
   const logo = await sharp(Buffer.from(source)).resize(192).composite([{
@@ -45,8 +57,8 @@ async function socialPreview() {
   await label('training on your phone.', 33, 400, '#dedde7', 410);
   await label('iOS   /   Android     ·     Open source', 23, 700, '#87f2a4', 533);
   for (const [i, screen] of ['today','activity'].entries()) {
-    const input = await sharp(`docs/brand/dashboard/en-${screen}.png`).resize(264).png().toBuffer();
-    layers.push({input, left: 681 + i * 280, top: 33});
+    const input = await iphone(screen);
+    layers.push({input, left: 646 + i * 298, top: 20});
   }
   const base = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
     <defs><radialGradient id="wash" cx="0" cy="0" r="0.76">

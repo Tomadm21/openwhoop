@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="828" height="1800" viewBox="0 0 276 600">
+  <defs>
+    <linearGradient id="titanium" x2="0" y2="1">
+      <stop stop-color="#f2f1f5"/><stop offset=".04" stop-color="#777784"/>
+      <stop offset=".1" stop-color="#c5c6cf"/><stop offset=".36" stop-color="#73747f"/>
+      <stop offset=".8" stop-color="#494b56"/><stop offset=".96" stop-color="#acadb8"/>
+      <stop offset="1" stop-color="#4f505b"/>
+    </linearGradient>
+    <linearGradient id="keys">
+      <stop stop-color="#494852"/><stop offset=".5" stop-color="#d5d4db"/><stop offset="1" stop-color="#62636b"/>
+    </linearGradient>
+    <clipPath id="screen"><rect x="15" y="12" width="246" height="576" rx="36"/></clipPath>
+  </defs>
+  <g fill="url(#keys)">
+    <rect x="2" y="106" width="5" height="22" rx="2"/>
+    <rect x="2" y="151" width="5" height="42" rx="2"/>
+    <rect x="2" y="206" width="5" height="42" rx="2"/>
+    <rect x="269" y="173" width="5" height="68" rx="2"/>
+  </g>
+  <rect x="5" y="2" width="266" height="596" rx="46" fill="url(#titanium)" stroke="#888995" stroke-width=".6"/>
+  <rect x="7.6" y="4.6" width="260.8" height="590.8" rx="43.4" fill="#060608" stroke="#28282d" stroke-width="1.2"/>
+  <rect x="111" y="5" width="54" height="1.6" rx=".8" fill="#36363a"/>
+  <g clip-path="url(#screen)">
+    <rect x="15" y="12" width="246" height="576" fill="#0e0e0e"/>
+    <!-- Flutter capture -->
+    <rect x="15" y="569" width="246" height="19" fill="#0e0e0e"/>
+  </g>
+  <rect x="100" y="17" width="76" height="22" rx="11" fill="#020204"/>
+  <circle cx="165" cy="28" r="4.7" fill="#0c0d15"/>
+  <circle cx="165" cy="28" r="2.6" fill="#171c2b"/>
+  <circle cx="164.3" cy="27.3" r="1.1" fill="#323956"/>
+  <g fill="white">
+    <text x="44" y="31.5" font-family="DejaVu Sans" font-size="10" font-weight="bold">9:41</text>
+    <path d="M189 31v-3h2v3zm3 0v-5h2v5zm3 0v-7h2v7zm3 0v-9h2v9z"/>
+    <path d="M203 25q6-5 12 0l-1.3 1.4q-4.7-3.8-9.4 0zm2.2 2.4q3.8-3.1 7.6 0l-1.3 1.4q-2.5-2-5 0zm2.2 2.4q1.6-1.4 3.2 0l-1.6 1.9z"/>
+    <rect x="218" y="23.4" width="14" height="7.4" rx="2" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".7"/>
+    <rect x="219" y="24.4" width="12" height="5.4" rx="1.2"/>
+    <rect x="233" y="25.6" width="1" height="3" rx=".5"/>
+    <rect x="96" y="580" width="84" height="3.5" rx="1.75"/>
+  </g>
+</svg>
