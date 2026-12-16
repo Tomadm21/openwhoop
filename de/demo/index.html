@@ -9,21 +9,57 @@
 <link rel="alternate" hreflang="x-default" href="https://tomadm21.github.io/pulshain/demo/">
 <meta property="og:url" content="https://tomadm21.github.io/pulshain/de/demo/"><meta property="og:title" content="Training testen · Pulshain">
 <meta property="og:description" content="Trage einen Satz ein, ergänze eine Mahlzeit und beobachte die Summen. Nur Beispieldaten. Neuladen löscht alle Eingaben."><meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
-<link rel="icon" href="../../tempo.png"><link rel="stylesheet" href="../../style.css?v=guide1">
-</head><body class="field">
-<header class="wrap"><a class="brand" href="../../de.html"><img width="34" height="34" src="../../tempo.png" alt="">Pulshain</a>
-<a href="../../demo/" lang="en">English</a></header>
-<main class="wrap spread">
-<article><div class="tag">Interaktive Demo</div>
-<h1>Training testen</h1><p>Trage einen Satz ein, ergänze eine Mahlzeit und beobachte die Summen. Nur Beispieldaten. Neuladen löscht alle Eingaben.</p>
-
-<div class="actions">
-<a class="button" href="../../de.html#install">App holen ↓</a></div>
-</article>
-<section class="sandbox">
-  <noscript>Für die Demo bitte JavaScript aktivieren.</noscript>
-  <div class="choices"><button aria-pressed="true" aria-controls="lift">Aktivität</button>
-  <button aria-pressed="false" aria-controls="food">Ernährung</button></div>
+<link rel="icon" href="../../tempo.png"><link rel="stylesheet" href="../../style.css?v=studio3">
+</head><body class="studio">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="runner" viewBox="32 36 190 176"><circle cx="181" cy="68" r="22"/><path d="M44 145Q82 91 127 91Q144 91 170 107L213 134Q175 141 148 128L106 178Q86 202 45 199L109 125Q84 124 44 145Z"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v18M4 12l8 8 8-8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.2 5 1.4 7.1L12 18l-6.2 3.5 1.4-7.1-5.2-5 7-.9z"/></symbol>
+</svg>
+<main>
+<section class="hero" id="top">
+  <header class="wrap">
+    <a class="brand" href="../../de.html"><svg aria-hidden="true"><use href="#runner"/></svg>Pulshain</a>
+    <nav>
+      <a href="#app">App erkunden</a>
+      <a href="../../de.html#privacy">Datenschutz</a>
+      <a href="../../de.html#faq">FAQ</a>
+      <a href="../../de.html#install">Installation</a>
+    </nav>
+    <div class="tools">
+      <a id="lang" href="../../demo/" lang="en" hreflang="en" aria-label="English">EN</a>
+      <a class="github" href="https://github.com/Tomadm21/pulshain"><svg aria-hidden="true"><use href="#star"/></svg>GitHub</a>
+    </div>
+  </header>
+  <div class="intro wrap"><div class="headline">
+    <h1>Pulshain <em>Demo</em></h1>
+    <p>Trag einen Satz ein. Stell dein Frühstück zusammen.</p>
+  </div></div>
+  <div id="app">
+    <div class="choices views" role="group" aria-label="Demo">
+      <button aria-pressed="true" aria-controls="lift">Aktivität</button>
+      <button aria-pressed="false" aria-controls="food">Ernährung</button>
+    </div>
+    <figure>
+      <svg class="orbit" aria-hidden="true" viewBox="0 0 1600 650" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="edge">
+            <stop stop-color="currentColor" stop-opacity="0"/>
+            <stop offset=".15" stop-color="currentColor"/>
+            <stop offset=".85" stop-color="currentColor"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#edge)"></g>
+      </svg>
+      <div class="desk">
+        <img class="wing" alt="" src="../../de-today.png" width="804" height="1748">
+        <img class="wing" alt="" src="../../de-statistics.png" width="804" height="1748">
+        <section class="sandbox">
+          <div class="sample"><svg aria-hidden="true"><use href="#runner"/></svg>Beispieldaten</div>
+          <noscript>Für die Demo bitte JavaScript aktivieren.</noscript>
   <div id="lift">
     <h2>Bankdrücken</h2>
     <output id="volume" aria-live="polite"></output>
@@ -41,5 +77,16 @@
     <ol id="meals"></ol>
   </div>
   <button id="restart">↺ Demo zurücksetzen</button>
-  </section><script src="../../demo.js" defer></script>
-</main><div class="reads wrap"><h2>Pulshain entdecken</h2><div><a href="../../de/open-source-fitness-app/">Open-Source-Fitnessapp <span>↗</span></a><a href="../../de/datenschutz/">Datenschutz in Pulshain <span>↗</span></a><a href="../../de/schlaftracking/">Schlaftracking <span>↗</span></a><a href="../../de/krafttraining/">Krafttraining protokollieren <span>↗</span></a><a href="../../de/herzfrequenzvariabilitaet/">Herzfrequenzvariabilität (HRV) <span>↗</span></a><a href="../../de/ernaehrung/">Ernährungstagebuch <span>↗</span></a><a href="../../de/erholung/">Erholung im Verlauf <span>↗</span></a><a href="../../de/so-funktioniert-es/">So funktioniert Pulshain <span>↗</span></a></div></div></body></html>
+        </section>
+      </div>
+      <figcaption class="wrap">Trage einen Satz ein, ergänze eine Mahlzeit und beobachte die Summen. Nur Beispieldaten. Neuladen löscht alle Eingaben.</figcaption>
+    </figure>
+    <a class="button" href="../../de.html#install">App holen <svg aria-hidden="true"><use href="#down"/></svg></a>
+  </div></section></main>
+  <div class="reads wrap"><h2>Pulshain entdecken</h2><div><a href="../../de/open-source-fitness-app/">Open-Source-Fitnessapp <span>↗</span></a><a href="../../de/datenschutz/">Datenschutz in Pulshain <span>↗</span></a><a href="../../de/schlaftracking/">Schlaftracking <span>↗</span></a><a href="../../de/krafttraining/">Krafttraining protokollieren <span>↗</span></a><a href="../../de/herzfrequenzvariabilitaet/">Herzfrequenzvariabilität (HRV) <span>↗</span></a><a href="../../de/ernaehrung/">Ernährungstagebuch <span>↗</span></a><a href="../../de/erholung/">Erholung im Verlauf <span>↗</span></a><a href="../../de/so-funktioniert-es/">So funktioniert Pulshain <span>↗</span></a></div></div><footer><div class="wrap">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#runner"/></svg>Pulshain</a>
+  <nav><a href="../../de.html#faq">FAQ</a><a href="../../sitemap.xml">Sitemap</a><a href="https://github.com/Tomadm21/pulshain">GitHub</a><a href="https://github.com/Tomadm21/pulshain/discussions">Diskussionen</a><a href="https://github.com/Tomadm21/pulshain/blob/main/LICENSE">AGPL-3.0</a><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a></nav>
+  <a class="signature" href="#top" aria-label="Pulshain">Pulshain<svg><use href="#down"/></svg></a>
+  <small>Unabhängiges Projekt auf Basis von OpenStrap Edge. Keine Verbindung zu WHOOP oder OpenStrap. Nur für Fitnesszwecke.</small>
+</div></footer>
+  <script src="../../orbit.js" defer></script><script src="../../demo.js?v=studio3" defer></script></body></html>
