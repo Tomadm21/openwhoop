@@ -43,7 +43,7 @@ jobs:
         if: env.PR_AGENT_API_KEY != ''
         # Pinned, not @main: this action runs with PR write access and a token
         # on every PR, and a floating ref means whatever landed upstream today.
-        uses: the-pr-agent/pr-agent@f6af7d77554ff8d26adffded077e6461329e92fa # v0.42.0
+        uses: the-pr-agent/pr-agent@e34269a5faca6de7c5ef29b0a8eee417ee3019d0 # v0.51.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Credentials only. The model chain lives in .pr_agent.toml so it is
