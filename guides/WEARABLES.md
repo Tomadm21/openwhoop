@@ -12,6 +12,16 @@ Start with the data you need. A watch can support one path without supporting th
 
 For a Garmin, Polar, Fitbit, Samsung, Amazfit or similar device, check the exact model and companion app for the options above. A brand name alone does not establish support. A Bluetooth connection to the vendor app does not guarantee open broadcasting.
 
+## Choose one source in build 113
+
+In Activity → History, tap **Watch** (German **Uhr**). Select an app for a single import. This does not change automatic import. Turn off the hourly check mark if you want to use only manual imports. Refresh and hourly import still cover all writers.
+
+- **Apple Watch** uses HealthKit on iPhone. Only workouts carrying a Watch product type qualify. Manually entered sessions and copies rewritten by a phone app may be absent. The Watch app itself is optional for this path.
+- **Garmin Connect**, **Google Health (Fitbit)** and **Samsung Health** match the original app identifier in Health Connect or Apple Health. First confirm that a workout is actually visible there under that source. Support varies by app, platform and region. A bridge writing under its own name requires the general refresh.
+- **Garmin via Bluetooth** opens the existing sensor picker. Select Garmin and follow the pairing instructions. This experimental connection reads supported monitoring files and is separate from the Garmin Connect workout import. Hardware validation is pending.
+
+These selections do not sign in to a manufacturer account. Use TCX for an exportable workout when the app cannot share it with the phone's health store.
+
 ## Check a new device
 
 1. Record a short walk. Note the local start and end time. Use only one import path.

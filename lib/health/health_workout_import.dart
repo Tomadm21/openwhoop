@@ -42,6 +42,7 @@
 
 import 'dart:io' show Platform;
 
+import 'workout_source.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -369,7 +370,11 @@ class HealthWorkoutImporter {
   /// [prompt] is true only from the manual Import tap: it lets the route
   /// fetch ask for the separate workoutRoute grant. The auto path leaves it
   /// false so a cadence pass never pops a HealthKit sheet.
-  Future<WorkoutImportResult> sync({DateTime? now, bool prompt = false}) async {
+  Future<WorkoutImportResult> sync({
+    DateTime? now,
+    bool prompt = false,
+    WorkoutSource? source,
+  }) async {
     final end = now ?? DateTime.now();
     final start = end.subtract(Duration(
       days: _isApple ? kImportWindowDaysApple : kImportWindowDaysAndroid,
@@ -386,7 +391,26 @@ class HealthWorkoutImporter {
     try {
       ownApp = (await PackageInfo.fromPlatform()).packageName;
     } catch (_) {}
-    rows = workoutsFrom(points, ownApp: ownApp);
+    // A one-off selection must never reconcile another writer's history.
+    // Use HealthKit hardware metadata for Watch workouts. A display name
+    // such as "Alex’s Watch" is neither stable nor evidence of its origin.
+    var selected = points;
+    if (source == WorkoutSource.appleWatch) {
+      final ids = _isApple && points.isNotEmpty
+          ? await kHealthRoutesChannel.invokeListMethod<String>(
+              'watchWorkoutIds', {
+                'fromMs': start.millisecondsSinceEpoch,
+                'toMs': end.millisecondsSinceEpoch,
+              })
+          : null;
+      final watch = ids?.toSet() ?? <String>{};
+      selected = points.where((p) => watch.contains(p.uuid)).toList();
+    } else if (source != null) {
+      selected = points.where((p) => _isApple
+          ? p.sourceId == source.appleBundle
+          : p.sourceName == source.androidPackage).toList();
+    }
+    rows = workoutsFrom(selected, ownApp: ownApp);
     for (final p in points) {
       if (p.type != HealthDataType.WORKOUT || !_isOwn(p, ownApp)) continue;
       ownSources.add(p.sourceName);
@@ -394,7 +418,7 @@ class HealthWorkoutImporter {
     // Imports from before the own-app filter stored one copy of every band
     // session per export pass, each under a uuid the store no longer has, so
     // they can only be found by the source name our own workouts carry.
-    await LocalDb.deleteImportedWorkoutsFrom(ownSources);
+    if (source == null) await LocalDb.deleteImportedWorkoutsFrom(ownSources);
     if (rows.isEmpty) {
       return WorkoutImportResult(routesSupported: routesSupported);
     }
@@ -412,14 +436,16 @@ class HealthWorkoutImporter {
     // read no longer returns goes. Only reached on a read that returned
     // workouts: a denied HealthKit read is an empty list, and must not wipe
     // the history.
-    await LocalDb.deleteImportedWorkoutsMissing(
-      start.millisecondsSinceEpoch ~/ 1000,
-      end.millisecondsSinceEpoch ~/ 1000,
-      {
-        for (final p in points)
-          if (p.type == HealthDataType.WORKOUT) p.uuid,
-      },
-    );
+    if (source == null) {
+      await LocalDb.deleteImportedWorkoutsMissing(
+        start.millisecondsSinceEpoch ~/ 1000,
+        end.millisecondsSinceEpoch ~/ 1000,
+        {
+          for (final p in points)
+            if (p.type == HealthDataType.WORKOUT) p.uuid,
+        },
+      );
+    }
     // A route can still be filling in shortly after a workout ends (watch
     // sync), so only older workouts count as final.
     final settledBefore =
@@ -486,6 +512,7 @@ class HealthWorkoutImporter {
           'toMs': end.millisecondsSinceEpoch,
           'prompt': prompt,
           'skip': skip.toList(),
+          'include': want.toList(),
         },
       );
       payload = res ?? const [];

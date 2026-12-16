@@ -19,6 +19,13 @@ External links open the linked services.
 
 ## Local imports and sharing in build 113
 
+The Watch menu reads workouts from Apple Health or Health Connect after
+permission. It filters the returned records on the phone by the writing app
+or by Apple Watch hardware metadata. Only matching sessions are imported by
+that action. On iPhone the separate route read is restricted to the requested
+workout IDs. The general refresh and optional hourly import still process all
+eligible sources. This selection makes no request to a manufacturer cloud.
+
 Selecting a TCX file opens it on your device. The importer keeps a summary
 of each workout including timestamps, sport, and available distance and energy
 totals. It discards the track coordinates and heart-rate samples. These rows

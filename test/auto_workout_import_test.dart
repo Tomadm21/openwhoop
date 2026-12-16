@@ -7,6 +7,7 @@ import 'package:health/health.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:openstrap_edge/health/auto_workout_import.dart';
+import 'package:openstrap_edge/health/workout_source.dart';
 import 'package:openstrap_edge/health/health_import_state.dart';
 import 'package:openstrap_edge/health/health_workout_import.dart';
 
@@ -22,7 +23,8 @@ class _FakeImporter implements HealthWorkoutImporter {
   Future<bool> hasReadPermission() async => granted;
 
   @override
-  Future<WorkoutImportResult> sync({DateTime? now, bool prompt = false}) async {
+  Future<WorkoutImportResult> sync({DateTime? now, bool prompt = false, WorkoutSource? source}) async {
+    expect(source, isNull);
     syncCalls++;
     prompts.add(prompt);
     return WorkoutImportResult(

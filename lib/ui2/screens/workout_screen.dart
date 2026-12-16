@@ -15,12 +15,15 @@ import '../../l10n/display_text.dart';
 
 import 'dart:async' show unawaited;
 import 'dart:isolate' show Isolate;
+import 'dart:io' show Platform;
 import 'dart:convert' show utf8;
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../health/tcx_import.dart';
+import '../../health/workout_source.dart';
+import '../profile/devices.dart' show addSensor;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 
@@ -831,24 +834,9 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
                 onPressed: _importing ? null : _pickTcx,
                 child: Text(de ? 'TCX-Datei importieren' : 'Import TCX file'),
               ),
-              IconButton(
-                tooltip: de ? 'Andere Uhr verwenden' : 'Use another watch',
-                icon: HealthIcon(LucideIcons.info, color: p.ink2, size: 18),
-                onPressed: () => showDialog<void>(
-                  context: c,
-                  builder: (dialog) => AlertDialog(
-                    title: Text(de ? 'Andere Uhr verwenden' : 'Use another watch'),
-                    content: Text(de
-                        ? 'Aktiviere in der Hersteller-App den Trainingsexport nach $storeName. ↻ lädt einmal, der Haken aktiviert den stündlichen Import. Alternativ kannst du eine TCX-Datei bis 6 MiB auswählen.'
-                        : 'Enable workout export to $storeName in the watch app. ↻ imports once. The check mark enables hourly imports. You can also choose a TCX activity file up to 6 MiB.'),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(dialog),
-                        child: Text(MaterialLocalizations.of(dialog).okButtonLabel),
-                      ),
-                    ],
-                  ),
-                ),
+              TextButton(
+                onPressed: _importing ? null : _chooseWatch,
+                child: Text(de ? 'Uhr' : 'Watch'),
               ),
             ],
           ),
@@ -863,6 +851,52 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
         ]),
       ),
     ];
+  }
+
+  Future<void> _chooseWatch() async {
+    final de = Localizations.localeOf(context).languageCode == 'de';
+    final apple = Platform.isIOS;
+    final choice = await showModalBottomSheet<Object>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      builder: (sheet) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(S.x4),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(de ? 'Von der Uhr importieren' : 'Import from a watch', style: F.t2),
+              const SizedBox(height: S.x3),
+              Text(de
+                  ? 'Einmaliger Import aus $storeName. Die gewählte App muss dort Trainings speichern. Der stündliche Import und ↻ berücksichtigen weiterhin alle Quellen.'
+                  : 'One-time import from $storeName. The selected app must write workouts there. Hourly import and ↻ still cover all sources.'),
+              for (final source in WorkoutSource.values)
+                if (apple || source != WorkoutSource.appleWatch)
+                  ListTile(
+                    title: Text(source.label),
+                    subtitle: Text(storeName),
+                    onTap: () => Navigator.pop(sheet, source),
+                  ),
+              ListTile(
+                title: Text(de ? 'Garmin per Bluetooth' : 'Garmin via Bluetooth'),
+                subtitle: Text(de
+                    ? 'Experimentell · Wähle im Gerätemenü Garmin.'
+                    : 'Experimental · Choose Garmin in the device picker.'),
+                onTap: () => Navigator.pop(sheet, 'bluetooth'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (choice is WorkoutSource) {
+      await _importWorkouts(source: choice);
+    } else if (choice == 'bluetooth') {
+      await addSensor(context);
+    }
   }
 
   Future<void> _pickTcx() async {
@@ -947,13 +981,11 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
   /// a second pass over the same run updates that one row instead of stacking
   /// a copy. It also picks up a workout the source app edited or back-dated
   /// after the fact, which a "since last time" cursor would miss forever.
-  Future<void> _importWorkouts({bool silent = false}) async {
+  Future<void> _importWorkouts({WorkoutSource? source}) async {
     if (_importing) return;
     setState(() {
       _importing = true;
-      // The auto path shares this body but must not speak over it: no note
-      // clearing, and its outcomes are silent by design.
-      if (!silent) _importNote = null;
+      _importNote = null;
     });
     final importer = HealthWorkoutImporter();
     try {
@@ -970,12 +1002,16 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
         });
         return;
       }
-      final res = await importer.sync(prompt: true);
+      final res = await importer.sync(prompt: true, source: source);
       if (res.workouts == 0) {
         if (!mounted) return;
         final loc = AppLocalizations.of(context);
         setState(() {
-          _importNote = loc?.workoutImportEmpty(storeName) ??
+          _importNote = source != null
+              ? (Localizations.localeOf(context).languageCode == 'de'
+                  ? '${source.label} · Keine passenden Trainings. Prüfe den Export nach $storeName und die Leserechte.'
+                  : '${source.label} · No matching workouts. Check export to $storeName and read access.')
+              : loc?.workoutImportEmpty(storeName) ??
               'Nothing came back. $storeName holds no workouts '
                   'inside the window it will share.';
           _importFailed = false;
@@ -1000,7 +1036,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
                   ' ${res.withRoutes} came with a route.');
       if (!mounted) return;
       setState(() {
-        _importNote = (loc?.workoutImportBroughtIn(res.workouts) ??
+        _importNote = (source == null ? '' : '${source.label} · ') +
+            (loc?.workoutImportBroughtIn(res.workouts) ??
                 '${res.workouts} workout'
                     '${res.workouts == 1 ? '' : 's'} brought in.') +
             route;

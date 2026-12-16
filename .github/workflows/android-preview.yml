@@ -1,5 +1,12 @@
 name: Android preview
 on:
+  pull_request:
+    paths:
+      - 'android/**'
+      - 'lib/health/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/android-preview.yml'
   workflow_dispatch:
   push:
     branches: [main]

@@ -35,6 +35,16 @@ void main() { setUpAll(() async { sqfliteFfiInit();
           w is Pressable && w.semanticLabel == l.workoutFetchNowLabel);
       expect(t.widget<Pressable>(refresh).onTap, isNotNull,
           reason: 'One-shot refresh works with hourly import off');
+      final watch = find.text('Uhr');
+      await t.ensureVisible(watch);
+      await t.pumpAndSettle();
+      await t.tap(watch);
+      await t.pumpAndSettle();
+      for (final name in ['Google Health (Fitbit)', 'Garmin Connect', 'Samsung Health', 'Garmin per Bluetooth']) {
+        expect(find.text(name), findsOneWidget);
+      }
+      Navigator.pop(t.element(find.text('Garmin Connect')));
+      await t.pumpAndSettle();
       final retime = find.byWidgetPredicate((w) =>
           w is Pressable && w.semanticLabel == l.workoutFixTimesOnSessionLabel); await t.ensureVisible(retime); await t.pumpAndSettle();
       expect(retime.hitTestable(), findsOneWidget); final label = find.text(l.workoutFixTimes); expect(label, findsOneWidget);

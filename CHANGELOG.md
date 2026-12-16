@@ -2,6 +2,7 @@
 
 ## 0.13.0 · build 113 · unreleased
 
+- Choose a single workout source from Activity → History → Watch. Filter by Garmin Connect, Google Health (Fitbit), Samsung Health or Apple Watch on iPhone. The experimental Garmin Bluetooth picker is also available there.
 - Refresh workouts from Apple Health or Health Connect with hourly import off.
 - In Activity → History, select a TCX activity file up to 6 MiB. Confirm the summary import. Running, cycling and other activities require a lap start and a final trackpoint time with time zones. Duration spans the first lap start to the last recorded point including pauses. History shows the last 31 days. Reimporting the same sport and start second updates its row. Avoid importing the same workout through a health store and a file.
 - Preview a seven-day step card from My week, then share it or just the app link. Missing days stay blank.

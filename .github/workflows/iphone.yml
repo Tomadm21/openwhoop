@@ -1,6 +1,13 @@
 name: iPhone preview
 
 on:
+  pull_request:
+    paths:
+      - 'ios/**'
+      - 'lib/health/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/iphone.yml'
   workflow_dispatch:
   push:
     branches: [main]

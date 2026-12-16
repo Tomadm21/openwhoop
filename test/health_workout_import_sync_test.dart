@@ -7,6 +7,7 @@
 // workout was just re-added. See health_workout_import.dart sync().
 
 import 'dart:io';
+import 'package:openstrap_edge/health/workout_source.dart';
 import 'package:openstrap_edge/health/tcx_import.dart';
 
 import 'package:flutter/services.dart';
@@ -129,6 +130,44 @@ void main() {
   tearDown(() async {
     await LocalDb.close();
     await databaseFactory.deleteDatabase(p.join(dir.path, LocalDb.dbName));
+  });
+
+  test('one-off writer filter keeps unrelated history and matches exact IDs', () async {
+    final date = DateTime(2026, 8, 2);
+    await HealthWorkoutImporter(health: _FakeHealth([_w('old')]), isApple: false)
+        .sync(now: date);
+    for (final source in [WorkoutSource.fitbit, WorkoutSource.garmin, WorkoutSource.samsung]) {
+      final importer = HealthWorkoutImporter(health: _FakeHealth([
+        _w(source.name, sourceName: source.androidPackage!),
+        _w('fake', sourceName: source.label),
+        _w('suffix', sourceName: '${source.androidPackage}.other'),
+      ]), isApple: false);
+      expect((await importer.sync(now: date, source: source)).workouts, 1);
+    }
+    expect((await LocalDb.importedWorkouts()).map((r) => r['uuid']),
+        unorderedEquals(['old', 'fitbit', 'samsung', 'garmin']));
+  });
+
+  test('Watch uses native origin IDs, Apple apps use bundle IDs, routes stay scoped', () async {
+    final channel = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final includes = <Object?>[];
+    channel.setMockMethodCallHandler(kHealthRoutesChannel, (call) async {
+      if (call.method == 'watchWorkoutIds') return ['watch'];
+      includes.add(call.arguments['include']);
+      return [];
+    });
+    addTearDown(() => channel.setMockMethodCallHandler(kHealthRoutesChannel, null));
+    final importer = HealthWorkoutImporter(health: _FakeHealth([
+      _w('watch', sourceName: 'Personal device'),
+      _w('phone', sourceName: 'Apple Watch'),
+      _w('garmin', sourceId: 'com.garmin.connect.mobile'),
+    ]), isApple: true);
+    for (final s in [WorkoutSource.appleWatch, WorkoutSource.garmin]) {
+      expect((await importer.sync(source: s, prompt: true)).workouts, 1);
+    }
+    expect(includes, [['watch'], ['garmin']]);
+    expect((await LocalDb.importedWorkouts()).map((r) => r['uuid']),
+        unorderedEquals(['watch', 'garmin']));
   });
 
   test('the beta walkthrough imports one location-free TCX run', () async {
