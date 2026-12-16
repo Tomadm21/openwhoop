@@ -4,5 +4,7 @@ set -euo pipefail
 out=${1:?Pass an empty output directory}
 mkdir -p "$out"
 test -z "$(ls -A "$out")"
-cp site/{index.html,tour.mp4} docs/brand/{tempo,pulshain}.png docs/brand/dashboard/en-*.png "$out/"
+cp site/{index.html,style.css,app.js,stride.webp,wrist.webp,tour.mp4} \
+  docs/brand/{tempo,pulshain}.png docs/brand/dashboard/{en,de}-*.png \
+  docs/brand/fonts/{Manrope-400.ttf,Manrope-700.ttf,OFL.txt} "$out/"
 touch "$out/.nojekyll"

@@ -1,52 +1,110 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pulshain · Your day, on your phone</title>
-<meta name="description" content="Try Pulshain’s four dashboards. Open-source sleep, recovery, strength and nutrition tracking for iPhone and Android.">
+<title>Pulshain — Open-source fitness tracking</title>
+<meta name="description" content="Track sleep, recovery, strength training and nutrition on your phone. Explore the independent open-source app for compatible WHOOP bands on iPhone and Android.">
+<meta name="theme-color" content="#10110f">
+<meta property="og:title" content="Pulshain — Your training. Your data.">
 <meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="tempo.png">
-<style>
-*{box-sizing:border-box}html{background:#0b0c0d;color:#fafafa;font:17px/1.5 system-ui,sans-serif;--accent:#92efbd;--glow:#563982}body{margin:auto;max-width:1180px;padding:0 5vw}body:before{content:"";position:absolute;inset:0 0 auto;height:850px;background:radial-gradient(ellipse at 75% 34%,var(--glow),transparent 50%);opacity:.52;z-index:-1}a{color:inherit;text-underline-offset:5px}a:hover{color:var(--accent)}header,footer,nav,.row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:26px 0;font-size:15px}.brand{display:flex;align-items:center;gap:9px;font-weight:720;font-size:22px;letter-spacing:-1px}.brand img{border-radius:11px}header a,nav a,.cta{text-decoration:none}main{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:40px;padding:30px 0 66px}h1,h2,p{margin:0}h1{font-size:clamp(54px,6.1vw,90px);line-height:1.02;letter-spacing:-.068em}h2{font-size:clamp(30px,4vw,47px);letter-spacing:-.05em;line-height:1.1}em{color:var(--accent);font-style:normal}p{color:#bfbfc5;max-width:49ch;margin:22px 0;font-size:18px}.cta,button{background:#f8f8f8;border-radius:40px;color:#0c0c0c;padding:14px 23px;font:inherit;font-weight:600;cursor:pointer;border:none}.cta:hover{background:var(--accent);color:black}.label{font-size:12px;letter-spacing:.15em;font-weight:700;color:var(--accent);margin-bottom:20px}.phone{margin:auto;width:min(295px,78vw);padding:11px 8px;background:#030304;border-radius:45px;box-shadow:0 0 0 2px #878789,0 0 0 4px #262628,0 32px 70px #0007}.phone img{display:block;width:100%;height:auto;border-radius:36px}.demo{margin-top:42px;border-top:1px solid #ffffff25;padding-top:24px}.demo div{display:flex;gap:6px;flex-wrap:wrap}button{background:#ffffff0b;color:#eee;font-size:14px;padding:10px 15px;border:1px solid #ffffff1f}button[aria-pressed=true]{background:var(--accent);color:#111}.demo p{font-size:16px;min-height:3em;margin:15px 0 0}section,footer{border-top:1px solid #ffffff25;padding:50px 0}section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}video{width:100%;border-radius:20px;display:block}footer{color:#b4b4ba;font-size:14px}small{display:block;max-width:68ch}a:focus-visible,button:focus-visible{outline:3px solid #ffa475;outline-offset:4px}
-@media(max-width:780px){main,section{grid-template-columns:1fr;gap:28px}body{padding:0 6vw}main{padding-top:18px}nav{gap:14px}header{gap:8px;font-size:14px}header nav a:first-child{display:none}.demo{margin-top:30px}button{padding:9px 11px;font-size:13px}.phone{width:min(270px,72vw)}p{font-size:16px}.row{font-size:15px;gap:15px}section{padding:36px 0}.brand{font-size:19px}}
-</style>
-<header><div class="brand"><img width="42" height="42" src="tempo.png" alt="">Pulshain</div><nav><a href="#install">Install</a><a href="https://github.com/Tomadm21/pulshain/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/Tomadm21/pulshain">GitHub ↗</a></nav></header>
-<main><div>
-<div class="label">OPEN SOURCE &nbsp; / &nbsp; iPHONE + ANDROID</div>
-<h1>Last night’s sleep.<br><em>Today’s workout.</em></h1>
-<p>Sync a compatible WHOOP band over Bluetooth. Review recovery, plan strength sessions and log meals. Pulshain computes your metrics on your phone, without a Pulshain account.</p>
-<div class="row"><a class="cta" href="#install">Get the preview ↓</a><a href="https://github.com/Tomadm21/pulshain">Star on GitHub ↗</a></div>
-<div class="demo"><div class="label">EXPLORE THE APP &nbsp; / &nbsp; SAMPLE DATA</div>
-<div role="group" aria-label="Dashboard previews">
-<button aria-pressed="true">Today</button><button aria-pressed="false">Activity</button><button aria-pressed="false">Nutrition</button><button aria-pressed="false">Statistics</button>
-</div><p aria-live="polite" id="detail">See sleep, recovery and strain together before you decide how hard to train.</p></div></div>
-<div class="phone"><img id="screen" src="en-today.png" width="804" height="1748" alt="Today dashboard with sample recovery and strain"></div></main>
-<section id="install"><div><h2>Try it without a band.</h2><p>Choose “Explore without a band” on the welcome screen in build 112. Swipe between four example screens or pinch to zoom.</p>
-<div class="row"><a href="https://github.com/Tomadm21/pulshain/releases">Preview downloads ↗</a><a href="https://github.com/Tomadm21/pulshain#build-from-source">Build from source</a></div>
-<p>iPhone requires personal signing on a computer. Check <a href="https://github.com/Tomadm21/pulshain#whoop-firmware-compatibility">firmware compatibility</a> before pairing.</p></div>
-<video controls playsinline preload="none" poster="pulshain.png" aria-label="Silent 20-second tour of the four dashboards with example data" src="tour.mp4"></video></section>
-<footer><small>Independent project based on OpenStrap Edge. Unaffiliated with WHOOP or OpenStrap. For fitness use only. Hosted on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>.</small>
-<nav><a href="https://github.com/Tomadm21/pulshain/discussions">Discussions</a><a href="https://github.com/Tomadm21/pulshain/blob/main/LICENSE">AGPL-3.0</a></nav></footer>
-<script>
-const views=[
-['#563982','See sleep, recovery and strain together before you decide how hard to train.'],
-['#914528','Open your strength plan, check the exercises and log each set.'],
-['#235a34','Review calorie targets and add meals to your daily log.'],
-['#964623','Compare training and recovery across a week. Missing readings stay empty.']];
-const buttons=[...document.querySelectorAll('button')],screenImage=document.querySelector('#screen');
-function show(i){
-  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
-  document.documentElement.style.setProperty('--glow',views[i][0]);
-  document.querySelector('#detail').textContent=views[i][1];
-  screenImage.src='en-'+buttons[i].textContent.toLowerCase()+'.png';
-  screenImage.alt=buttons[i].textContent+' dashboard with sample data';
-}
-buttons.forEach((b,i)=>b.onclick=()=>show(i));
-let start;
-screenImage.ontouchstart=e=>{start=e.touches[0].clientX};
-screenImage.ontouchend=e=>{
- const dx=e.changedTouches[0].clientX-start;
- if(Math.abs(dx)>55)show((buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')+4-Math.sign(dx))%4);
-};
-</script>
+<link rel="preload" href="Manrope-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="runner" viewBox="32 36 190 176"><circle cx="181" cy="68" r="22"/><path d="M44 145Q82 91 127 91Q144 91 170 107L213 134Q175 141 148 128L106 178Q86 202 45 199L109 125Q84 124 44 145Z"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v18M4 12l8 8 8-8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.2 5 1.4 7.1L12 18l-6.2 3.5 1.4-7.1-5.2-5 7-.9z"/></symbol>
+</svg>
+<main>
+<section class="hero" id="top">
+  <img class="runner" src="stride.webp" fetchpriority="high" alt="">
+  <header class="wrap">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#runner"/></svg>Pulshain</a>
+    <nav>
+      <a href="#app" data-de="Die App">The app</a>
+      <a href="#privacy" data-de="Datenschutz">Privacy</a>
+      <a href="#install" data-de="Installation">Install</a>
+    </nav>
+    <div class="tools">
+      <button id="lang" aria-label="Deutsch">DE</button>
+      <a class="github" href="https://github.com/Tomadm21/pulshain"><svg aria-hidden="true"><use href="#star"/></svg>GitHub</a>
+    </div>
+  </header>
+  <div class="intro wrap">
+    <div class="tag"><i></i><span data-de="Open Source für iPhone &amp; Android">Open source for iPhone &amp; Android</span></div>
+    <h1><span data-de="Dein Training.">Your training.</span><br><span data-de="Deine Daten">Your data</span><b>.</b></h1>
+    <p data-de="Verbinde dein WHOOP-Band und sieh, wie Schlaf, Erholung und Training zusammenhängen. Direkt auf deinem Smartphone.">Connect your WHOOP band and see how sleep, recovery and training fit together. All on your phone.</p>
+    <div class="actions">
+      <a class="button" href="#install"><span data-de="App holen">Get Pulshain</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+      <a class="tour" href="tour.mp4"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span data-de="Tour ansehen">Watch tour</span><small>0:20</small></a>
+    </div>
+  </div>
+</section>
+<section class="demo" id="app">
+  <div class="wrap split">
+    <div class="copy">
+      <div class="tag" data-de="In der App">Inside Pulshain</div>
+      <h2 data-de="Dein Tag im Blick.">A day in Pulshain.</h2>
+      <div class="views">
+        <article><h3><button aria-expanded="true" aria-controls="today"><span data-de="Heute">Today</span></button></h3>
+        <p id="today" data-de="Sieh nach dem Aufwachen, wie du geschlafen hast. Vergleiche deine Erholung mit der Belastung des Tages.">Check how you slept when you wake up. See your recovery alongside the strain you build through the day.</p></article>
+        <article><h3><button aria-expanded="false" aria-controls="activity"><span data-de="Aktivität">Activity</span></button></h3>
+        <p id="activity" data-de="Öffne deinen Trainingsplan im Studio. Beim nächsten Satz siehst du, welches Gewicht du zuletzt bewegt hast.">Open your strength plan at the gym. Check what you lifted last time, then log each set as you go.</p></article>
+        <article><h3><button aria-expanded="false" aria-controls="nutrition"><span data-de="Ernährung">Nutrition</span></button></h3>
+        <p id="nutrition" data-de="Halte deine Mahlzeiten fest und sieh vor dem Abendessen, wie viel dir noch bis zu deinem Proteinziel fehlt.">Log your meals and check how much protein you still need before you make dinner.</p></article>
+        <article><h3><button aria-expanded="false" aria-controls="statistics"><span data-de="Statistik">Statistics</span></button></h3>
+        <p id="statistics" data-de="Vergleiche deine Trainingswochen. Erkenne, wie sich Schlaf und Erholung in intensiven Phasen verändern.">Compare training weeks. See how your sleep and recovery change when your sessions get harder.</p></article>
+      </div>
+    </div>
+    <figure>
+      <div class="phone"><img id="screen" src="en-today.png" width="804" height="1748" alt="Today" draggable="false"></div>
+      <figcaption><button id="prev" aria-label="Previous"><svg><use href="#down"/></svg></button>
+      <span aria-live="polite"><strong id="index">01 / 04</strong> · <span data-de="Beispieldaten">Sample data</span></span>
+      <button id="next" aria-label="Next"><svg><use href="#down"/></svg></button></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="privacy" id="privacy">
+  <img src="wrist.webp" alt="" loading="lazy" width="1200" height="800">
+  <div class="copy">
+    <div class="tag" data-de="Datenschutz">Privacy</div>
+    <h2 data-de="Vom Band aufs Smartphone.">From wrist to phone.</h2>
+    <p data-de="Dein Band überträgt Messwerte per Bluetooth. Pulshain berechnet und speichert deine Werte auf dem Smartphone. Dafür brauchst du kein Pulshain-Konto.">Your band syncs over Bluetooth. Pulshain calculates and stores your metrics on your phone. You don’t need a Pulshain account.</p>
+    <p data-de="Optionale Funktionen wie der KI-Coach können Daten an andere Dienste senden. Im Datenschutztext steht, welche Daten wann übertragen werden.">Optional features like the AI coach can share data with other services. Read what leaves your device and when.</p>
+    <a class="link" href="https://github.com/Tomadm21/pulshain/blob/main/PRIVACY.md"><span data-de="Datenschutzhinweise">Read the privacy policy</span><svg><use href="#out"/></svg></a>
+  </div>
+</section>
+<section class="install" id="install">
+  <div class="split wrap">
+    <div>
+      <div class="tag" data-de="Testversion">Preview release</div>
+      <h2 data-de="Pulshain testen.">Get Pulshain.</h2>
+      <p data-de="Noch kein Band? Wähle auf dem Startbildschirm „Demo ohne Band ansehen“ und probiere die App mit Beispieldaten aus.">No band yet? Choose “Explore without a band” on the welcome screen to try the dashboards with sample data.</p>
+      <a class="button" href="https://github.com/Tomadm21/pulshain/releases"><span data-de="Zu den Downloads">View downloads</span><svg><use href="#out"/></svg></a>
+    </div>
+    <div class="paths">
+      <a href="https://github.com/Tomadm21/pulshain/blob/main/guides/IOS_SIDELOAD.md"><strong>iPhone</strong><span data-de="IPA am Mac oder Windows-PC selbst signieren.">Sign the IPA yourself on a Mac or Windows PC.</span><svg><use href="#out"/></svg></a>
+      <a href="https://github.com/Tomadm21/pulshain/blob/main/guides/ANDROID_PREVIEW.md"><strong>Android</strong><span data-de="Signierte APK prüfen und installieren.">Verify and install the signed APK.</span><svg><use href="#out"/></svg></a>
+      <a href="https://github.com/Tomadm21/pulshain#build-from-source"><strong data-de="Quellcode">Source code</strong><span data-de="App mit Flutter selbst bauen.">Build the app yourself with Flutter.</span><svg><use href="#out"/></svg></a>
+    </div>
+  </div>
+  <aside class="wrap"><a class="link" href="https://github.com/Tomadm21/pulshain#whoop-firmware-compatibility"><span data-de="Vor dem Koppeln Firmware prüfen">Check firmware before pairing</span><svg><use href="#out"/></svg></a>
+  <span data-de="Bei einigen WHOOP 5.0- und MG-Bändern fehlen mit bestimmten Firmwareversionen Live- oder Verlaufsdaten.">Some WHOOP 5.0 and MG firmware versions may prevent live readings or history sync.</span></aside>
+</section>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#runner"/></svg>Pulshain</a>
+  <nav><a href="https://github.com/Tomadm21/pulshain">GitHub</a><a href="https://github.com/Tomadm21/pulshain/discussions" data-de="Diskussionen">Discussions</a><a href="https://github.com/Tomadm21/pulshain/blob/main/LICENSE">AGPL-3.0</a><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a></nav>
+  <small data-de="Unabhängiges Projekt auf Basis von OpenStrap Edge. Keine Verbindung zu WHOOP oder OpenStrap. Nur für Fitnesszwecke.">Independent project based on OpenStrap Edge. Unaffiliated with WHOOP or OpenStrap. For fitness use only.</small>
+</div></footer>
+<dialog aria-label="Pulshain"><form method="dialog"><button aria-label="Close">×</button></form>
+<video playsinline controls preload="none" poster="pulshain.png" src="tour.mp4" aria-label="Pulshain"></video></dialog>
+</body>
 </html>
