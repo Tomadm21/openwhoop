@@ -1,6 +1,6 @@
 # OpenWhoop artwork
 
-The [logo](openwhoop.svg) forms a W from a folded wristband in the violet of the Today dashboard. The [app icon](../../assets/images/icon.png) is 1024 × 1024.
+The [logo](openwhoop.svg) shows a runner in a lime-to-mint gradient on a dark background. The [app icon](../../assets/images/icon.png) is 1024 × 1024.
 
 The [English](dashboard-en.png) and [German](dashboard-de.png) README images show Today, Activity, Nutrition and Statistics. The [social preview](openwhoop.png) uses the same English captures at 1280 × 640.
 
