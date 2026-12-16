@@ -30,13 +30,19 @@ Widget _profileHost(Widget home, {AppState? app}) => MultiProvider( providers: [
           ChangeNotifierProvider(create: (_) => ClockFormatController.seed(ClockFormat.h24)), ], ], child: MaterialApp(
         theme: buildTheme(Brightness.light), localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: home, ), );
 void main() { setUp(() => SharedPreferences.setMockInitialValues({}));
-  group('the Profile row', () { testWidgets('Help follows AI coach in Quick access, outside Your data', (t) async {
+  group('the Profile row', () { testWidgets('Help follows Connected apps in Quick access, outside Your data', (t) async {
       // why: the owner chose Quick access; a row-order assertion alone misses a misplaced group.
       skTallView(t, w: 390, h: 3000); await t.pumpWidget(_profileHost(const ProfileHomeView(stats: ProfileStats())));
       await t.pumpAndSettle(); final l = lookupAppLocalizations(const Locale('en'));
       Finder group(String title) => find.byWidgetPredicate((w) => w is Section && w.title == title);
       final quickRows = t.widgetList<SetRow>(find.descendant(of: group(l.profileQuickAccessGroup), matching: find.byType(SetRow))).toList();
-      expect(quickRows.map((r) => r.title), [l.profileMyDevices, l.profileSettingsRow, l.profileEditProfile, 'Connected apps', l.profileHelpRow, l.profileLanguage]);
+      // Devices and Settings are shortcuts above the Quick access rows.
+      for (final title in [l.profileMyDevices, l.profileSettingsRow]) {
+        final shortcut = find.widgetWithText(Pressable, title);
+        expect(shortcut, findsOneWidget);
+        expect(t.getTopLeft(shortcut).dy, lessThan(t.getTopLeft(group(l.profileQuickAccessGroup)).dy));
+      }
+      expect(quickRows.map((r) => r.title), [l.profileEditProfile, 'Connected apps', l.profileHelpRow, l.profileLanguage]);
       final help = quickRows.singleWhere((r) => r.title == l.profileHelpRow);
       expect(help.icon, LucideIcons.circleHelp); expect(help.color, C.blue);
       expect(find.descendant(of: group(l.profileYourDataGroup), matching: find.text(l.profileHelpRow)), findsNothing);

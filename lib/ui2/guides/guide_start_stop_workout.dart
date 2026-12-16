@@ -10,6 +10,8 @@
 // taps start and stop the real session; the guide itself writes nothing. The
 // live screen runs a periodic timer, so checks pump frames and never settle.
 
+import 'package:flutter/widgets.dart' show ValueKey;
+
 import 'guide.dart';
 import 'guide_navigation.dart';
 import 'guide_content.dart';
@@ -33,7 +35,9 @@ Guide get startStopWorkoutGuide => Guide(
             id: 'start-card',
             node: GuideNode.activityOverview,
             target: _startCard,
-            anchor: _startCard,
+            // The session card can be below the lazy viewport in longer
+            // translations. The training calendar identifies For you on entry.
+            anchor: GuideTarget.key(const ValueKey('training-calendar-actions')),
             action: GuideAction.tap,
             caption: GuideCopy.startWorkoutCaptionStartCard,
           ),
