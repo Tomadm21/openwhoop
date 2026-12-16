@@ -4,7 +4,7 @@ set -euo pipefail
 out=${1:?Pass an empty output directory}
 mkdir -p "$out"
 test -z "$(ls -A "$out")"
-cp site/{style.css,app.js,tour.mp4} \
+cp site/{style.css,demo.js,app.js,tour.mp4} \
   docs/brand/{tempo,pulshain}.png docs/brand/dashboard/{en,de}-*.png \
   docs/brand/fonts/{Manrope-400.ttf,Manrope-700.ttf,OFL.txt} "$out/"
 node tool/render_site.cjs "$out"

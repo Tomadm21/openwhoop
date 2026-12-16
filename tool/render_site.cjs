@@ -4,6 +4,8 @@ const path = require('node:path');
 const root = 'https://tomadm21.github.io/pulshain/';
 const template = fs.readFileSync('site/index.html', 'utf8');
 const write = (file, data) => fs.writeFileSync(path.join(process.argv[2], file), data);
+const guide = require('./field_guide.cjs');
+const guideUrls = [];
 const pages = {
   en: {
     url: root, locale: 'en_US',
@@ -61,10 +63,13 @@ ${Object.entries(alternates).map(([code, href]) => `<link rel="alternate" hrefla
   ['Today', 'Activity', 'Nutrition', 'Statistics'].forEach((view, i) => {
     page = page.replace('alt="' + view + '"', 'alt="' + alt[i] + '"');
   });
+  const section = guide(process.argv[2], root, lang, alt);
+  guideUrls.push(...section.urls);
+  page = page.replace('<!-- guides -->',section.links).replace('DEMO_LINK',section.demo);
   write(de ? 'de.html' : 'index.html', page);
 }
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.values(pages).map(page => '  <url><loc>' + page.url + '</loc></url>').join('\n')}
+${[...Object.values(pages).map(p=>p.url), ...guideUrls].map(url => '  <url><loc>' + url + '</loc></url>').join('\n')}
 </urlset>
 `);
