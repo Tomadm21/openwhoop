@@ -1,0 +1,59 @@
+name: iPhone preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/iphone.yml
+      - ios/Runner/Assets.xcassets/AppIcon.appiconset/**
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+      - name: Check package pins and app icon
+        run: |
+          bash .github/scripts/check_sibling_pins.sh
+          cmp assets/images/icon.png ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png
+          flutter pub get --enforce-lockfile
+      - name: Build for physical iPhones without signing or Firebase credentials
+        run: flutter build ios --release --no-codesign --no-pub
+      - name: Check bundle and package for personal signing
+        id: package
+        run: |
+          set -euo pipefail
+          app=build/ios/iphoneos/Runner.app
+          version=$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")
+          build=$(plutil -extract CFBundleVersion raw "$app/Info.plist")
+          grep -Fx "version: $version+$build" pubspec.yaml
+          test -s "$app/Assets.car"
+          test -s "$app/Runner"
+          # A personal re-sign changes the phone ID referenced by the Watch app.
+          mkdir Payload
+          mv "$app" Payload/Runner.app
+          rm -rf Payload/Runner.app/Watch
+          name="OpenWhoop-$version-$build-unsigned"
+          zip -qry "$name.ipa" Payload
+          unzip -tq "$name.ipa"
+          shasum -a 256 "$name.ipa" | tee "$name.sha256" >> "$GITHUB_STEP_SUMMARY"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: |
+            ${{ steps.package.outputs.name }}.ipa
+            ${{ steps.package.outputs.name }}.sha256
+          if-no-files-found: error
+          compression-level: 0
