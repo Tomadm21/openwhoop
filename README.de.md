@@ -4,9 +4,9 @@
 Verbinde dein kompatibles WHOOP-Band per Bluetooth. Verfolge Schlaf, Erholung und Krafttraining lokal auf dem Smartphone, ohne Pulshain-Konto.</p>
 <p align="center"><a href="guides/MEIN_IPHONE.md#iphone-vorschau">iPhone</a> &nbsp;·&nbsp; <a href="guides/ANDROID_PREVIEW.md">Android</a> &nbsp;·&nbsp; <a href="README.md#whoop-firmware-compatibility">Kompatibilität</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Datenschutz</a> &nbsp;·&nbsp; <a href="README.md">English</a></p>
 
-[Demo ausprobieren](https://tomadm21.github.io/pulshain/) · [20-Sekunden-Video](https://tomadm21.github.io/pulshain/tour.mp4) · [Downloads](https://github.com/Tomadm21/pulshain/releases) · [Roadmap](ROADMAP.md) · [Diskussionen](https://github.com/Tomadm21/pulshain/discussions)
+[Demo ausprobieren](https://tomadm21.github.io/pulshain/de.html) · [20-Sekunden-Video](https://tomadm21.github.io/pulshain/tour.mp4) · [Downloads](https://github.com/Tomadm21/pulshain/releases) · [Roadmap](ROADMAP.md) · [Diskussionen](https://github.com/Tomadm21/pulshain/discussions)
 
-[![Vier Ansichten mit Beispieldaten](docs/brand/tour.webp)](https://tomadm21.github.io/pulshain/)
+[![Vier Ansichten mit Beispieldaten](docs/brand/tour.webp)](https://tomadm21.github.io/pulshain/de.html)
 
 **[Experimentelle Vorschau · Bekannte Einschränkungen](CHANGELOG.md)**
 

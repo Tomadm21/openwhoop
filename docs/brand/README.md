@@ -26,3 +26,9 @@ FFmpeg to generate the silent 20-second video. The README uses an animated WebP
 with one frame per dashboard. Export the website with
 `bash tool/package_site.sh /path/to/empty-directory`. The published branch
 `gh-pages` contains only the exported static files.
+
+The export script uses Node.js to render English at the project root and German
+at `de.html`. Edit the English copy and its `data-de` translation together in
+`site/index.html`. Put translations on elements containing plain text. Page
+metadata, language alternates and the sitemap come from `tool/render_site.cjs`.
+Check both exported pages with JavaScript disabled when changing the template.

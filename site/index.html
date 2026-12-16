@@ -3,16 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pulshain — Open-source fitness tracking</title>
-<meta name="description" content="Track sleep, recovery, strength training and nutrition on your phone. Explore the open-source fitness app for iPhone and Android.">
+<!-- page metadata -->
 <meta name="theme-color" content="#f8f9f6">
-<meta property="og:title" content="Pulshain — Your training. Your data.">
-<meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="tempo.png">
 <link rel="preload" href="Manrope-700.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=gallery1">
-<script defer src="app.js?v=gallery1"></script>
+<link rel="stylesheet" href="style.css?v=studio2">
+<script defer src="app.js?v=studio2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -29,10 +25,11 @@
     <nav>
       <a href="#app" data-de="App erkunden">Explore</a>
       <a href="#privacy" data-de="Datenschutz">Privacy</a>
+      <a href="#faq">FAQ</a>
       <a href="#install" data-de="Installation">Install</a>
     </nav>
     <div class="tools">
-      <button id="lang" aria-label="Deutsch">DE</button>
+      <a id="lang" href="de.html" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
       <a class="github" href="https://github.com/Tomadm21/pulshain"><svg aria-hidden="true"><use href="#star"/></svg>GitHub</a>
     </div>
   </header>
@@ -54,6 +51,17 @@
       <button aria-expanded="false" aria-controls="statistics"><span data-de="Statistik">Statistics</span></button>
     </div>
     <figure>
+      <svg class="orbit" aria-hidden="true" viewBox="0 0 1600 650" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="edge">
+            <stop stop-color="currentColor" stop-opacity="0"/>
+            <stop offset=".15" stop-color="currentColor"/>
+            <stop offset=".85" stop-color="currentColor"/>
+            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#edge)"></g>
+      </svg>
       <div class="stage">
         <button data-view="today" data-position="0"><img src="en-today.png" width="804" height="1748" alt="Today" draggable="false"></button>
         <button data-view="activity" data-position="1"><img src="en-activity.png" width="804" height="1748" alt="Activity" draggable="false"></button>
@@ -77,6 +85,15 @@
 <section class="privacy" id="privacy">
   <div class="wrap split">
   <div class="copy">
+    <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <g fill="none" stroke-linecap="round">
+        <path d="M17 25Q49 -7 82 24M8 53C10 4 90 3 92 54"/>
+        <path d="M11 70C25 55 10 43 33 31C56 18 82 32 82 55Q82 68 88 71"/>
+        <path d="M18 78C36 58 20 53 38 40C51 31 72 39 72 55Q72 74 80 81"/>
+        <path d="M26 85C45 63 32 56 43 49C54 43 62 49 62 58Q62 75 70 88"/>
+        <path d="M37 91Q52 72 51 56M49 94L55 83L59 93"/>
+      </g>
+    </svg>
     <div class="tag" data-de="Datenschutz">Privacy</div>
     <h2 data-de="Lokal berechnet.">On your phone.</h2>
   </div>
@@ -104,10 +121,43 @@
   <aside class="wrap"><a class="link" href="https://github.com/Tomadm21/pulshain#whoop-firmware-compatibility"><span data-de="Vor dem Koppeln Firmware prüfen">Check firmware before pairing</span><svg><use href="#out"/></svg></a>
   <span data-de="Bei einigen WHOOP 5.0- und MG-Bändern fehlen mit bestimmten Firmwareversionen Live- oder Verlaufsdaten.">Some WHOOP 5.0 and MG firmware versions may prevent live readings or history sync.</span></aside>
 </section>
+<section class="faq" id="faq">
+  <div class="wrap split">
+    <div>
+      <div class="tag">FAQ</div>
+      <h2 data-de="Fragen zu Pulshain">About Pulshain</h2>
+    </div>
+    <div class="answers">
+      <details>
+        <summary data-de="Was kann ich mit Pulshain aufzeichnen?">What can I track with Pulshain?</summary>
+        <p data-de="Im Krafttraining kannst du Übungen, Gewichte und Wiederholungen festhalten. Im Ernährungstagebuch siehst du Kalorien und Protein. Mit passenden Sensordaten wertet die App auch Schlaf und Erholung aus.">Log exercises, weights and reps during strength training. The food diary tracks calories and protein. With compatible sensor data, the app also analyzes sleep and recovery.</p>
+      </details>
+      <details>
+        <summary data-de="Brauche ich ein Konto?">Do I need an account?</summary>
+        <p data-de="Für dein Trainingstagebuch und die lokale Auswertung brauchst du kein Pulshain-Konto. Bei optionalen Diensten wie dem KI-Coach kann eine separate Anmeldung erforderlich sein.">Your training log and on-device analysis work without a Pulshain account. Optional services such as the AI coach may require a separate sign-in.</p>
+      </details>
+      <details>
+        <summary data-de="Warum sehe ich noch keinen Erholungswert?">Why is my recovery score still missing?</summary>
+        <p data-de="Pulshain vergleicht deine aktuellen Messwerte mit deinen persönlichen Vergleichswerten. Bis genügend Nächte erfasst sind, zeigt die App den Kalibrierungsstatus an.">Pulshain compares your current readings with your personal baseline. You’ll see a calibration message until the app has enough nights of data.</p>
+      </details>
+      <details>
+        <summary data-de="Wie installiere ich die Testversion?">How do I install the preview?</summary>
+        <p data-de="Für Android gibt es eine signierte APK. Auf dem iPhone musst du die IPA mit einem Mac oder Windows-PC selbst signieren. Die Anleitung für dein System findest du oben.">Android uses a signed APK. For iPhone, sign the IPA yourself using a Mac or Windows PC. The setup guides above cover both platforms.</p>
+        <a class="link" href="#install" data-de="Zur Installation">Installation guides</a>
+      </details>
+      <details>
+        <summary data-de="Ist die App Open Source?">Is the app open source?</summary>
+        <p data-de="Ja. Pulshain steht unter der AGPL-3.0. Auf GitHub kannst du den Quellcode prüfen, Änderungen vorschlagen und die App mit Flutter selbst bauen.">Yes. Pulshain is licensed under AGPL-3.0. You can inspect the code on GitHub, propose changes and build the app yourself with Flutter.</p>
+        <a class="link" href="https://github.com/Tomadm21/pulshain" data-de="Quellcode ansehen">Browse the source</a>
+      </details>
+    </div>
+  </div>
+</section>
 </main>
 <footer><div class="wrap">
   <a class="brand" href="#top"><svg aria-hidden="true"><use href="#runner"/></svg>Pulshain</a>
-  <nav><a href="https://github.com/Tomadm21/pulshain">GitHub</a><a href="https://github.com/Tomadm21/pulshain/discussions" data-de="Diskussionen">Discussions</a><a href="https://github.com/Tomadm21/pulshain/blob/main/LICENSE">AGPL-3.0</a><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a></nav>
+  <nav><a href="#faq">FAQ</a><a href="sitemap.xml">Sitemap</a><a href="https://github.com/Tomadm21/pulshain">GitHub</a><a href="https://github.com/Tomadm21/pulshain/discussions" data-de="Diskussionen">Discussions</a><a href="https://github.com/Tomadm21/pulshain/blob/main/LICENSE">AGPL-3.0</a><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a></nav>
+  <a class="signature" href="#top" aria-label="Pulshain">Pulshain<svg><use href="#down"/></svg></a>
   <small data-de="Unabhängiges Projekt auf Basis von OpenStrap Edge. Keine Verbindung zu WHOOP oder OpenStrap. Nur für Fitnesszwecke.">Independent project based on OpenStrap Edge. Unaffiliated with WHOOP or OpenStrap. For fitness use only.</small>
 </div></footer>
 <dialog id="movie" aria-label="Pulshain"><form method="dialog"><button aria-label="Close">×</button></form>
