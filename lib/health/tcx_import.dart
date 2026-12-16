@@ -27,11 +27,13 @@ int _seconds(String? value) {
 }
 
 List<ImportedWorkoutRow> parseTcx(String text) {
-  if (text.contains('<!DOCTYPE') || text.contains('<!ENTITY'))
+  if (text.contains('<!DOCTYPE') || text.contains('<!ENTITY')) {
     throw const FormatException();
+  }
   final root = XmlDocument.parse(text).rootElement;
-  if (root.name.local != 'TrainingCenterDatabase')
+  if (root.name.local != 'TrainingCenterDatabase') {
     throw const FormatException();
+  }
   final rows = <String, ImportedWorkoutRow>{};
   for (final activity
       in root
@@ -59,8 +61,10 @@ List<ImportedWorkoutRow> parseTcx(String text) {
         final raw = lap.getElement(field, namespace: '*')?.innerText;
         if (raw == null) return null;
         final n = double.tryParse(raw);
-        if (n == null || n < 0 || !(sum += n).isFinite)
+        if (n == null || n < 0 || !(sum + n).isFinite) {
           throw const FormatException();
+        }
+        sum += n;
       }
       return sum;
     }

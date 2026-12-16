@@ -131,6 +131,15 @@ void main() {
     await databaseFactory.deleteDatabase(p.join(dir.path, LocalDb.dbName));
   });
 
+  test('the beta walkthrough imports one location-free TCX run', () async {
+    final row = (await readTcx('test/fixtures/pulshain-demo.tcx')).single;
+    expect(row.kind, 'RUNNING');
+    expect(row.endTs - row.startTs, 600);
+    expect(row.distanceM, 1500);
+    expect(row.energyKcal, 100);
+    expect(row.steps, isNull);
+  });
+
   const tcx = """<TrainingCenterDatabase xmlns="urn:tcx"><Activities>
   <Activity Sport="Running"><Lap StartTime="2026-01-02T11:00:00+01:00">
   <DistanceMeters>321</DistanceMeters></Lap><Lap StartTime="2026-01-02T10:01:00Z">

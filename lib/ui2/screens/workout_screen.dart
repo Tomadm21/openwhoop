@@ -824,13 +824,34 @@ class _WorkoutScreenState extends State<WorkoutScreen> with RevisionReload {
               ),
             ],
           ),
-          Text(de
-              ? 'Deine Uhr fehlt? Aktiviere in der Hersteller-App den Export nach $storeName. ↻ lädt einmal, der Haken aktiviert den stündlichen Import.'
-              : 'Watch missing? Enable workout export to $storeName in its app. ↻ imports once. The check mark enables hourly imports.',
-              style: F.cap.copyWith(color: p.ink2)),
-          const SizedBox(height: S.x3),
-          BigButton(de ? 'TCX-Datei importieren' : 'Import TCX file',
-              soft: true, color: C.blue, onTap: _importing ? null : _pickTcx),
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              TextButton(
+                onPressed: _importing ? null : _pickTcx,
+                child: Text(de ? 'TCX-Datei importieren' : 'Import TCX file'),
+              ),
+              IconButton(
+                tooltip: de ? 'Andere Uhr verwenden' : 'Use another watch',
+                icon: HealthIcon(LucideIcons.info, color: p.ink2, size: 18),
+                onPressed: () => showDialog<void>(
+                  context: c,
+                  builder: (dialog) => AlertDialog(
+                    title: Text(de ? 'Andere Uhr verwenden' : 'Use another watch'),
+                    content: Text(de
+                        ? 'Aktiviere in der Hersteller-App den Trainingsexport nach $storeName. ↻ lädt einmal, der Haken aktiviert den stündlichen Import. Alternativ kannst du eine TCX-Datei bis 6 MiB auswählen.'
+                        : 'Enable workout export to $storeName in the watch app. ↻ imports once. The check mark enables hourly imports. You can also choose a TCX activity file up to 6 MiB.'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(dialog),
+                        child: Text(MaterialLocalizations.of(dialog).okButtonLabel),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
           if (_importNote != null) ...[
             const SizedBox(height: S.x3),
             Text(

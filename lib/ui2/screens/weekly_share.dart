@@ -51,12 +51,13 @@ Future<void> previewStepCard(BuildContext context, List<WeekDayLog> days) {
             image.dispose();
           }
         } catch (_) {
-          if (c.mounted)
+          if (c.mounted) {
             ScaffoldMessenger.of(c).showSnackBar(
               SnackBar(
                 content: Text(de ? 'Teilen fehlgeschlagen' : 'Could not share'),
               ),
             );
+          }
         } finally {
           busy = false;
         }
