@@ -279,7 +279,7 @@ phone.addEventListener('click',event=>{
     default: openPanel(action);
   }
 });
-sheet.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();});
+document.addEventListener('keydown',e=>{if(!sheet.hidden && e.key==='Escape')closePanel();});
 tabs.forEach((b,i)=>b.onclick=()=>{closePanel();go(i);});
 document.getElementById('restart').onclick=reset;
 let start;
