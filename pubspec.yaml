@@ -6,7 +6,7 @@ publish_to: 'none'
 # Watch App" targets in ios/Runner.xcodeproj/project.pbxproj — they aren't wired
 # to FLUTTER_BUILD_NAME/FLUTTER_BUILD_NUMBER. See guides/IOS_INSTALLATION.md
 # "Version Numbers".
-version: 0.13.0+111
+version: 0.13.0+112
 
 environment:
   sdk: ^3.11.4
@@ -744,6 +744,7 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
+    - docs/brand/dashboard/
     - assets/images/
     - assets/images/2.0x/
     - assets/images/3.0x/

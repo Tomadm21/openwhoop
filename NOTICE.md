@@ -16,3 +16,10 @@ CC BY-SA 3.0, CC BY-SA 4.0 or CC0, and each row keeps its source UUID and the
 author/license credits of its base data and translations. This data stays under
 those licenses, separate from the AGPL-licensed code. Refresh with
 `dart run tool/update_wger_exercises.dart`.
+
+## Preview build 112 · 2026-12-16
+
+This revision adds an offline dashboard tour using demo screenshots, updates the
+report worker tooling, changes the inert iOS configuration placeholder and adds
+a separate Android packaging step for offline signing. The tour makes no changes
+to the user's health history. Release notes link to the exact source revision.

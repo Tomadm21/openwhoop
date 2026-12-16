@@ -2053,6 +2053,9 @@
   "@welcomeSubhead": {
     "description": "Welcome screen subhead."
   },
+  "welcomeDemo": "Explore without a band",
+  "demoTitle": "Demo · Sample data",
+  "demoStatistics": "Statistics",
   "welcomeSetUpMyBand": "Set up my band",
   "@welcomeSetUpMyBand": {
     "description": "Button label."

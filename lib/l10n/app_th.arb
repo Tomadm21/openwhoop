@@ -1555,6 +1555,9 @@
   "@welcomeSubhead": {
     "description": "Welcome screen subhead."
   },
+  "welcomeDemo": "สำรวจโดยไม่ใช้สายรัด",
+  "demoTitle": "สาธิต · ข้อมูลตัวอย่าง",
+  "demoStatistics": "สถิติ",
   "welcomeSetUpMyBand": "ตั้งค่าสายรัดของฉัน",
   "@welcomeSetUpMyBand": {
     "description": "Button label."

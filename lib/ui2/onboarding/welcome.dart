@@ -28,6 +28,7 @@ import '../../import/whoop_import.dart' show UnrecognisedWhoopColumns;
 import '../../l10n/app_localizations.dart';
 import '../../state/app_state.dart';
 import '../ui2.dart';
+import 'demo.dart';
 
 typedef ImportRowIssue = ({String? file, RejectedRow row});
 
@@ -776,6 +777,17 @@ class WelcomeView extends StatelessWidget {
                     onTap: busy ? null : onNew),
                 const SizedBox(height: S.x3),
               ],
+              if (l != null && !busy && onContinue == null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => Navigator.of(c).push<void>(
+                      MaterialPageRoute(builder: (_) => const DashboardDemo()),
+                    ),
+                    icon: const Icon(Icons.play_circle_outline),
+                    label: Text(l.welcomeDemo),
+                  ),
+                ),
               // One primary path. Importing first is a real choice but a rarer
               // one, so it is a text link rather than a second button of equal
               // weight beside "Set up my band".

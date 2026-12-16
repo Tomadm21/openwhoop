@@ -15,3 +15,10 @@ updates:
     ignore:
       - dependency-name: openstrap_protocol
       - dependency-name: openstrap_analytics
+  - package-ecosystem: npm
+    directory: /server/report-worker
+    schedule:
+      interval: weekly
+    groups:
+      worker-tools:
+        patterns: ["*"]

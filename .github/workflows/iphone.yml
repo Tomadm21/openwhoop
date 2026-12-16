@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths:
+      - pubspec.yaml
       - .github/workflows/iphone.yml
       - ios/Runner/Assets.xcassets/AppIcon.appiconset/**
 
