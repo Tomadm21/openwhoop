@@ -9,9 +9,19 @@ a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipula
 button{font:inherit;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid #5997eb;outline-offset:5px}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;flex:none}
-.hero{min-height:clamp(695px,56vw,1000px);position:relative;isolation:isolate;display:flex;flex-direction:column;background:#080906}
-.runner,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:68% 50%}
-.hero:after{content:'';background:linear-gradient(180deg,#050403ad,transparent 23%,transparent 73%,#08080555),linear-gradient(90deg,#02040388,#02040333 44%,transparent 69%)}
+.hero{background:radial-gradient(ellipse 29% 56% at 63% 38%,#51387980,transparent),radial-gradient(ellipse 26% 50% at 88% 52%,#a8512b55,transparent),#0b0b0c}
+.intro{display:grid;grid-template-columns:49% 47%;gap:4%;align-items:center;padding:clamp(54px,5vw,95px) 0}
+h1{font-size:min(6.75vw,112px);margin:29px 0 27px -.048em}
+.intro p{color:#e6e5df;max-width:38ch;text-wrap:pretty}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:0 5%;align-items:start}
+.showcase a{display:block;border-radius:11% / 5%;box-shadow:0 20px 52px #0007;transition:transform .35s}
+.showcase a:hover{transform:translateY(-6px)}
+.showcase a:nth-child(2){margin-top:22%}
+.showcase img{display:block;width:100%;height:auto;border-radius:inherit;outline:1px solid #ffffff30}
+.showcase small{grid-column:1/-1;text-align:center;color:#bbb9be;margin-top:24px}
+.privacy{padding-block:var(--space)}
+.privacy .split{align-items:start}
+.privacy h2{max-width:12ch;margin-bottom:0}
 header,.brand,nav,.tools,.github,.tag,.actions,.button,.tour,.play,.link,figcaption,figcaption button{display:flex;align-items:center}
 header.wrap{margin-block:0;justify-content:space-between;height:100px;border-bottom:1px solid #ffffff36;font-weight:700;font-size:15px}
 .brand{font-size:29px;font-weight:700;letter-spacing:-.065em;gap:8px;line-height:1}
@@ -21,14 +31,11 @@ nav{gap:clamp(24px,3vw,60px)}
 .github{gap:9px;border-radius:32px;padding:11px 20px;background:#131410c9;backdrop-filter:blur(16px);border:1px solid #ffffff61}
 #lang{padding:10px;font-size:14px;text-shadow:0 1px 5px #000}
 nav a:hover,.tools a:hover,.tools button:hover,.tour:hover,.privacy a:hover{color:var(--lime)}
-.intro{padding:90px 0 110px}
 .tag{gap:12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
 .tag i{width:26px;height:3px;background:var(--lime)}
 h1,h2{font-weight:700;line-height:1.015;letter-spacing:-.062em;word-spacing:.04em;text-wrap:balance}
-h1{font-size:clamp(74px,7.35vw,126px);margin:29px 0 27px -.048em}
 b,.privacy .tag{color:var(--lime)}
 p{font-size:clamp(17px,1.35vw,22px);letter-spacing:-.009em;max-width:45ch;line-height:1.55}
-.intro p{color:#e6e5df;max-width:min(43%,44ch);text-wrap:pretty}
 .actions{gap:34px;margin-top:40px;font-weight:700}
 .button,.tour,.link{display:inline-flex;font-weight:700}
 .button{background:var(--lime);color:#101509;padding:19px 29px;border-radius:40px;gap:22px;transition:background .25s,transform .25s}
@@ -57,9 +64,6 @@ figcaption button,.paths svg{border-radius:50%;border:1px solid #bcc0b6;width:43
 #prev svg{transform:rotate(90deg)}
 #next svg{transform:rotate(-90deg)}
 figcaption button:hover,.paths a:hover svg{background:var(--lime);border-color:transparent}
-.privacy{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
-.privacy img{width:100%;height:100%;object-fit:cover}
-.privacy .copy{padding:var(--space) max(6.5vw,50vw - 720px) var(--space) 6vw}
 .privacy p{color:#cccdc8;margin-bottom:18px}
 .link{gap:10px;border-bottom:1px solid;padding-block:5px}
 .privacy .link,.install .button{margin-top:22px}
@@ -77,16 +81,18 @@ dialog button{position:absolute;right:0;top:-50px;width:48px;height:48px;font-si
 video{display:block;width:100%;max-height:75svh}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:1050px){
-  .runner{object-position:74% 50%}
-  .hero:after{background:linear-gradient(#0009,transparent 27%),linear-gradient(90deg,#0009,#0006 43%,transparent 70%)}
-  h1{font-size:7.35vw}
-  .intro p{max-width:47%}
-  .actions{gap:20px}
+  .actions{gap:14px;font-size:14px}
+  .button{padding:16px 18px;gap:12px}
+  .tour{gap:8px}
+  .tour small{display:none}
   .split{gap:6%}
-  .privacy{grid-template-columns:42% 58%}
-  .privacy h2{font-size:48px}
 }
 @media(max-width:780px){
+  .hero{background:radial-gradient(ellipse 60% 36% at 22% 68%,#51387977,transparent),radial-gradient(ellipse 55% 36% at 84% 74%,#a8512b55,transparent),#0b0b0c}
+  .intro{grid-template-columns:100%;gap:42px;padding:42px 0}
+  h1{font-size:min(13.1vw,85px);margin:19px 0 21px;line-height:1.05}
+  .intro p{max-width:43ch;font-size:16px}
+  .showcase{width:min(100%,520px);margin:auto}
   header nav{display:none}
   header.wrap{height:76px;font-size:14px;border:0}
   .brand{font-size:24px;gap:5px}
@@ -94,22 +100,13 @@ body:has(dialog[open]){overflow:hidden}
   .github{padding:8px 13px;gap:6px}
   .github svg{width:16px}
   .tools{gap:6px}
-  .hero{min-height:0}
-  .runner{height:clamp(370px,104vw,560px);object-position:88% 50%}
-  .hero:after{height:clamp(370px,104vw,560px);background:linear-gradient(#0009,transparent 30%,transparent 52%,#080906 100%)}
-  .intro{padding:clamp(190px,52vw,310px) 0 56px}
-  h1{font-size:min(13.1vw,85px);margin:19px 0 21px;line-height:1.05}
   .tag{font-size:10px;letter-spacing:.11em}
-  .intro p{max-width:43ch;font-size:16px}
   .actions{margin-top:28px;gap:22px;font-size:14px;flex-wrap:wrap}
   .button{padding:15px 20px;gap:12px}
   .tour{gap:8px}
   .tour small{display:none}
   .play{width:34px;height:34px}
-  .split,.privacy{grid-template-columns:1fr;gap:42px}
-  .privacy{gap:0}
-  .privacy img{height:68vw;max-height:420px}
-  .privacy .copy{padding:60px 6.5%}
+  .split{grid-template-columns:1fr;gap:42px}
   h2,.privacy h2{font-size:clamp(40px,10.7vw,61px);margin:14px 0 25px}
   .views{margin-top:26px}
   h3 button{padding:12px 0;font-size:21px}

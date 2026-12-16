@@ -32,8 +32,17 @@ function translate(code) {
   $('#prev').setAttribute('aria-label', german ? 'Vorherige Ansicht' : 'Previous view');
   $('#next').setAttribute('aria-label', german ? 'Nächste Ansicht' : 'Next view');
   $('dialog button').setAttribute('aria-label', german ? 'Schließen' : 'Close');
+  previews.forEach((link, index) => {
+    const image = link.querySelector('img');
+    image.src = locale + '-' + link.dataset.view + '.png';
+    image.alt = views[index].textContent + (german ? ' erkunden' : ' preview');
+  });
   show(current);
 }
+const previews = document.querySelectorAll('[data-view]');
+previews.forEach((link, index) => {
+  link.onclick = () => show(index);
+});
 translate(locale);
 language.onclick = () => {
   translate(locale === 'de' ? 'en' : 'de');

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulshain — Open-source fitness tracking</title>
-<meta name="description" content="Track sleep, recovery, strength training and nutrition on your phone. Explore the independent open-source app for compatible WHOOP bands on iPhone and Android.">
+<meta name="description" content="Track sleep, recovery, strength training and nutrition on your phone. Explore the open-source fitness app for iPhone and Android.">
 <meta name="theme-color" content="#10110f">
 <meta property="og:title" content="Pulshain — Your training. Your data.">
 <meta property="og:image" content="https://tomadm21.github.io/pulshain/pulshain.png">
@@ -24,7 +24,6 @@
 </svg>
 <main>
 <section class="hero" id="top">
-  <img class="runner" src="stride.webp" fetchpriority="high" alt="">
   <header class="wrap">
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#runner"/></svg>Pulshain</a>
     <nav>
@@ -38,13 +37,20 @@
     </div>
   </header>
   <div class="intro wrap">
+  <div class="headline">
     <div class="tag"><i></i><span data-de="Open Source für iPhone &amp; Android">Open source for iPhone &amp; Android</span></div>
     <h1><span data-de="Dein Training.">Your training.</span><br><span data-de="Deine Daten">Your data</span><b>.</b></h1>
-    <p data-de="Verbinde dein WHOOP-Band und sieh, wie Schlaf, Erholung und Training zusammenhängen. Direkt auf deinem Smartphone.">Connect your WHOOP band and see how sleep, recovery and training fit together. All on your phone.</p>
+    <p data-de="Plane dein Training, protokolliere Mahlzeiten und sieh, wie du dich erholst. Pulshain bringt alles in einer App zusammen.">Plan your workouts, log meals and see how you recover. Pulshain brings it all together in one app.</p>
     <div class="actions">
       <a class="button" href="#install"><span data-de="App holen">Get Pulshain</span><svg aria-hidden="true"><use href="#down"/></svg></a>
       <a class="tour" href="tour.mp4"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span data-de="Tour ansehen">Watch tour</span><small>0:20</small></a>
     </div>
+  </div>
+  <div class="showcase">
+    <a href="#app" data-view="today"><img src="en-today.png" width="804" height="1748" alt="Today" fetchpriority="high"></a>
+    <a href="#app" data-view="activity"><img src="en-activity.png" width="804" height="1748" alt="Activity" fetchpriority="high"></a>
+    <small data-de="App-Vorschau · Beispieldaten">App preview · Sample data</small>
+  </div>
   </div>
 </section>
 <section class="demo" id="app">
@@ -72,13 +78,16 @@
   </div>
 </section>
 <section class="privacy" id="privacy">
-  <img src="wrist.webp" alt="" loading="lazy" width="1200" height="800">
+  <div class="wrap split">
   <div class="copy">
     <div class="tag" data-de="Datenschutz">Privacy</div>
-    <h2 data-de="Vom Band aufs Smartphone.">From wrist to phone.</h2>
-    <p data-de="Dein Band überträgt Messwerte per Bluetooth. Pulshain berechnet und speichert deine Werte auf dem Smartphone. Dafür brauchst du kein Pulshain-Konto.">Your band syncs over Bluetooth. Pulshain calculates and stores your metrics on your phone. You don’t need a Pulshain account.</p>
+    <h2 data-de="Auswertung direkt auf deinem Gerät.">On-device analytics.</h2>
+  </div>
+  <div>
+    <p data-de="Pulshain berechnet und speichert deine Werte auf dem Smartphone. Dafür brauchst du kein Pulshain-Konto.">Pulshain calculates and stores your metrics on your phone. You don’t need a Pulshain account.</p>
     <p data-de="Optionale Funktionen wie der KI-Coach können Daten an andere Dienste senden. Im Datenschutztext steht, welche Daten wann übertragen werden.">Optional features like the AI coach can share data with other services. Read what leaves your device and when.</p>
     <a class="link" href="https://github.com/Tomadm21/pulshain/blob/main/PRIVACY.md"><span data-de="Datenschutzhinweise">Read the privacy policy</span><svg><use href="#out"/></svg></a>
+  </div>
   </div>
 </section>
 <section class="install" id="install">
@@ -86,7 +95,7 @@
     <div>
       <div class="tag" data-de="Testversion">Preview release</div>
       <h2 data-de="Pulshain testen.">Get Pulshain.</h2>
-      <p data-de="Noch kein Band? Wähle auf dem Startbildschirm „Demo ohne Band ansehen“ und probiere die App mit Beispieldaten aus.">No band yet? Choose “Explore without a band” on the welcome screen to try the dashboards with sample data.</p>
+      <p data-de="Wähle auf dem Startbildschirm „Demo ohne Band ansehen“ und probiere die App mit Beispieldaten aus.">Choose “Explore without a band” on the welcome screen to try the dashboards with sample data.</p>
       <a class="button" href="https://github.com/Tomadm21/pulshain/releases"><span data-de="Zu den Downloads">View downloads</span><svg><use href="#out"/></svg></a>
     </div>
     <div class="paths">
