@@ -60,7 +60,7 @@ void main() {
       var pair = 0;
       await pumpPair(t, view(const [], onPair: () => pair++, onAdd: () {}),
           size: const Size(412, 1400));
-      expect(find.text('Pair a device'), findsOneWidget);
+      expect(find.text('PAIR A DEVICE'), findsOneWidget);
       expect(find.byKey(const ValueKey('pair-band-card')), findsOneWidget);
       expect(find.byKey(const ValueKey('band-paired-card')), findsNothing);
       expect(inCard('pair-band-card', find.text('Your band')), findsOneWidget);
@@ -252,7 +252,7 @@ void main() {
 
     testWidgets('no callbacks, no band: no Pair a device section at all', (t) async {
       await pumpPair(t, const MyDevicesView(), size: const Size(412, 1400));
-      expect(find.text('Pair a device'), findsNothing);
+      expect(find.text('PAIR A DEVICE'), findsNothing);
       expect(find.byKey(const ValueKey('pair-band-card')), findsNothing);
     });
 

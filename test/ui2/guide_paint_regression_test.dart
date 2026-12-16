@@ -58,7 +58,7 @@ Map<String, String> _m1Painters() { final found = <String, String>{};
     await t.pumpWidget(GuideDimScope( controller: controller, child: MaterialApp( theme: buildTheme(Brightness.dark),
         home: Scaffold(body: RepaintBoundary(key: boundary, child: Column(key: root, children: [
           Surface(child: paint(_M1Unknown(unknown))), Surface(child: paint(_M1Decor(decoration))),
-          Surface(child: paint(_M1Wave(plot), key: waveBox)), Surface(key: surface, child: paint(_M1Dial(dial), key: ringBox)), ]))), ),
+          Surface(color: P(true).card, child: paint(_M1Wave(plot), key: waveBox)), Surface(key: surface, color: P(true).card, child: paint(_M1Dial(dial), key: ringBox)), ]))), ),
     )); for (final probe in [unknown, decoration, plot, dial]) { expect(probe.paints, greaterThan(0), reason: 'positive control: paints with no guide'); probe.paints = 0; }
     final page = t.element(find.byKey(root)); controller.setLooks(GuidePlan.from(page, planSkeleton(page, keep: const [], chrome: const [],
       dim: const DimPolicy(skeletonAll: true)), skeletonAll: true)); await t.pump(); expect(unknown.paints, 0, reason: 'unclassified: no data under the placeholder');

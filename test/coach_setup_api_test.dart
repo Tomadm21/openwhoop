@@ -64,6 +64,10 @@ Future<void> _preset(WidgetTester tester, String name) async {
 }
 
 Future<void> _enter(WidgetTester tester, String label, String value) async {
+  if (_textField(label).evaluate().isEmpty) {
+    await tester.scrollUntilVisible(_textField(label), 250,
+        scrollable: find.byType(Scrollable).first);
+  }
   await tester.ensureVisible(_textField(label));
   await tester.pumpAndSettle();
   await tester.enterText(_textField(label), value);

@@ -1,3 +1,4 @@
+import '../skeleton/guide_plot.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
@@ -420,7 +421,9 @@ class _BandStressState extends State<BandStressPage> with RevisionReload {
   }
 }
 
-class _Bars extends CustomPainter {
+class _Bars extends CustomPainter implements GuidePlot {
+  @override
+  Color get guideLineColor => tint;
   final List<BandWindow> points;
   final int selected;
   final P p;

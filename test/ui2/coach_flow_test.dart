@@ -276,7 +276,7 @@ void main() {
       await t.tap(_press('Ask the coach'));
       await settleLiveGuide(t);
       expect(find.byType(CoachScreen), findsOneWidget);
-      expect(find.text('Questions about your measurements'), findsOneWidget);
+      expect(find.text('QUESTIONS ABOUT YOUR MEASUREMENTS'), findsOneWidget);
       await _send(t, 'Can you assess my recovery?');
       expect(find.text('Can you assess my recovery?'), findsOneWidget);
       expect(
@@ -321,7 +321,7 @@ void main() {
         BriefingStore.read(BriefingPeriod.morning)?.oneLiner,
         'Your resting heart rate is 52 bpm.',
       );
-      await _reveal(t, find.text('What was sent'));
+      await _reveal(t, find.text('WHAT WAS SENT'));
       app.navigator.pop();
       await settleLiveGuide(t);
       fake.failNext = true;

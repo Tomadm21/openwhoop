@@ -6,6 +6,7 @@
 // was already on.
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:openstrap_edge/ui2/screens/cycle_screen.dart';
 import 'package:openstrap_edge/ui2/ui2.dart';
@@ -17,6 +18,7 @@ Widget _frame(Widget child) => MaterialApp(
 );
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   testWidgets('a failed read shows a retry card, not the opt-in card', (
     tester,
   ) async {

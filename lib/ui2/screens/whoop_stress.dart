@@ -1,3 +1,4 @@
+import '../skeleton/guide_plot.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -557,7 +558,9 @@ Color _stressColor(P p, StressBand? band) => p.on(switch (band) {
 });
 
 /// Explicit spans only. No line between isolated observations.
-class _StressPlot extends CustomPainter {
+class _StressPlot extends CustomPainter implements GuidePlot {
+  @override
+  Color get guideLineColor => _stressColor(p, selected.band);
   _StressPlot(this.rows, this.selected, this.start, this.span, this.p);
   final List<StressEntry> rows;
   final StressEntry selected;

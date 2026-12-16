@@ -79,7 +79,7 @@ class _Cover extends StatelessWidget {
       child: Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: R.rMd,
             child: Image.asset('assets/images/icon.png',
                 width: 80, height: 80, cacheWidth: 240, excludeFromSemantics: true),
           ),

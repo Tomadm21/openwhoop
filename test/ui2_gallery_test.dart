@@ -25,7 +25,7 @@ Widget _wrap(Widget child) => MaterialApp(
 /// bottom of the screen passes whether the row is there or not — including
 /// the one that has to fail if the gallery ever ships visible.
 void _tallPhone(WidgetTester tester) {
-  tester.view.physicalSize = const Size(390 * 3, 2400 * 3);
+  tester.view.physicalSize = const Size(390 * 3, 5000 * 3);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
 }
@@ -43,7 +43,7 @@ void main() {
     await tester.pumpWidget(_wrap(
         const MoreSettingsView(version: '0.9.26 (57)', devMode: false)));
     expect(find.text('Component gallery'), findsNothing);
-    expect(find.text('Developer'), findsNothing);
+    expect(find.text('DEVELOPER'), findsNothing);
     // …and the row that reveals it says nothing about what it does.
     expect(find.text('Version'), findsOneWidget);
   });
@@ -56,9 +56,9 @@ void main() {
       devMode: true,
       onGallery: () => opened = true,
     )));
-    await tester.scrollUntilVisible(find.text('Developer'), 300,
+    await tester.scrollUntilVisible(find.text('DEVELOPER'), 300,
         scrollable: find.byType(Scrollable).first);
-    expect(find.text('Developer'), findsOneWidget);
+    expect(find.text('DEVELOPER'), findsOneWidget);
     await tester.ensureVisible(find.text('Component gallery'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Component gallery'));

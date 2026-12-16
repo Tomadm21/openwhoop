@@ -63,7 +63,7 @@ void main() { group('what becomes a shape', () {
         final bar = p.skip(p.indexOf(e) + 1).firstWhere((s) => s.kind == SkeletonKind.bar,
             orElse: () => fail('no bar after erase ${e.rect}'));
         expect(skContains(e.rect, bar.rect), isTrue, reason: 'erase ${e.rect} must cover bar ${bar.rect}'); expect(e.section, bar.section);
-      } final texts = [for (final x in ['loose line', 'Sect', 'Act']) skLineRects(t, find.text(x), find.byKey(_root)).single];
+      } final texts = [for (final x in ['loose line', 'SECT', 'Act']) skLineRects(t, find.text(x), find.byKey(_root)).single];
       for (final line in texts) { expect(erases.any((e) => skContains(e.rect, line)), isTrue, reason: 'no erase over $line'); } });
     testWidgets('a block sits exactly on the chart / custom paint', (t) async {
       // why: visuals are blocks "at the exact rects"; a block at the card rect

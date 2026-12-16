@@ -387,7 +387,10 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.text('Синусовый ритм'), findsOneWidget);
           expect(find.textContaining('Это не диагноз'), findsOneWidget);
-          final explanation = find.text(ru.ecgWaveformLabel);
+          final explanation = find.descendant(
+            of: find.text(ru.ecgWaveformLabel.toUpperCase()),
+            matching: find.byType(RichText),
+          );
           expect(explanation, findsOneWidget);
           expect(
             tester.renderObject<RenderParagraph>(explanation).maxLines,

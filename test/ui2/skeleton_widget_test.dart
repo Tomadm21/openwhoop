@@ -104,7 +104,7 @@ void main() { group('SkeletonBar / SkeletonBlock', () { testWidgets('take exactl
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: const [
               Padding(padding: EdgeInsets.all(8), child: Text('loose line here', style: _ahem)),
               Section('Heading', SizedBox(height: 10), action: 'Act'), ]), ); await t.pumpWidget(app(0)); await t.pump(); final lines = [
-        for (final s in ['loose line here', 'Heading', 'Act']) _local(t, find.text(s)), ]; const white = [255, 255, 255, 255];
+        for (final s in ['loose line here', 'HEADING', 'Act']) _local(t, find.text(s)), ]; const white = [255, 255, 255, 255];
       final before = [for (final r in lines) await _pixels(t, r)]; final masks = [
         for (final px in before) [for (var i = 0; i < px.length; i++) if (!_same(px[i], white)) i], ];
       // positive control: each text really has foreground pixels at progress 0,

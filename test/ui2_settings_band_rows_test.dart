@@ -23,14 +23,14 @@ Future<void> _pump(WidgetTester t, {required bool hasBand}) async {
 void main() {
   testWidgets('no band: none of the band-only rows', (t) async {
     await _pump(t, hasBand: false);
-    for (final row in ['The band', 'Alarm', 'HR zone alert', 'Double-tap', 'Step calibration']) {
+    for (final row in ['THE BAND', 'Alarm', 'HR zone alert', 'Double-tap', 'Step calibration']) {
       expect(find.text(row, skipOffstage: false), findsNothing, reason: row);
     }
   });
 
   testWidgets('a band: the band rows are there', (t) async {
     await _pump(t, hasBand: true);
-    for (final row in ['The band', 'Alarm', 'HR zone alert', 'Double-tap', 'Step calibration']) {
+    for (final row in ['THE BAND', 'Alarm', 'HR zone alert', 'Double-tap', 'Step calibration']) {
       expect(find.text(row, skipOffstage: false), findsOneWidget, reason: row);
     }
   });

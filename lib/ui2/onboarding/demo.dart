@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../theme.dart' show P;
 
 /// Offline tour of the four dashboards. No repository, permissions or OS integrations.
 class DashboardDemo extends StatelessWidget {
@@ -20,7 +21,7 @@ class DashboardDemo extends StatelessWidget {
     return DefaultTabController(
       length: screens.length,
       child: Scaffold(
-        backgroundColor: const Color(0xff0e0e0e),
+        backgroundColor: P(true).bg,
         appBar: AppBar(
           title: FittedBox(child: Text(l.demoTitle)),
           bottom: TabBar(

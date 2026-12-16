@@ -21,6 +21,7 @@
 // independent "set one alarm" affordance would just be a second source of
 // truth that the schedule engine silently overwrites on the next sync.
 
+import '../guides/guide_alarm_schedule.dart' show alarmScheduleKey;
 import 'dart:async';
 
 import 'package:clock/clock.dart';
@@ -341,7 +342,7 @@ class AlarmScreenView extends StatelessWidget {
                     _TestBuzz(key: ValueKey(at), send: onTest),
                     const SizedBox(height: S.x3),
                   ],
-                  settingsGroup(c, l?.alarmScheduleGroup ?? 'Weekly schedule', [
+                  KeyedSubtree(key: alarmScheduleKey, child: settingsGroup(c, l?.alarmScheduleGroup ?? 'Weekly schedule', [
                     for (final day in schedule) ...[
                       SetRow(
                           LucideIcons.calendarDays,
@@ -375,7 +376,7 @@ class AlarmScreenView extends StatelessWidget {
                             onTap: () => _pickSmartWindow(c, day)),
                       ],
                     ],
-                  ]),
+                  ])),
                   const SizedBox(height: S.x3),
                   if (at != null || anyDayEnabled)
                     BigButton(l?.alarmCancelTheAlarm ?? 'Cancel the alarm',

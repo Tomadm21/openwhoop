@@ -53,7 +53,7 @@ void main() {
       expect(find.descendant(of: list, matching: find.text(label)),
           findsOneWidget, reason: '$label is not pinned above the tabs');
     }
-    expect(find.descendant(of: list, matching: find.text('Share')),
+    expect(find.descendant(of: list, matching: find.textContaining(RegExp(r'^(SHARE|Share)$'))),
         findsNWidgets(2)); // section header + row
   });
 
@@ -67,7 +67,7 @@ void main() {
     await _pump(t, _run());
     expect(find.text('Upload to Strava'), findsNothing);
     expect(find.text('Export GPX'), findsNothing);
-    expect(find.descendant(of: find.byType(ListView), matching: find.text('Share')),
+    expect(find.descendant(of: find.byType(ListView), matching: find.textContaining(RegExp(r'^(SHARE|Share)$'))),
         findsNWidgets(2));
   });
 
