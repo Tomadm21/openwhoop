@@ -6,9 +6,9 @@ import 'package:openstrap_edge/compute/derivation_engine.dart';
 void main() {
   // WHY: finalized days need a new version when the analytics pin changes outputs.
   test('ED-2b adoption and workout rest repin name their output changes', () {
-    expect(kAlgoVersion, 141);
+    expect(kAlgoVersion, 142);
     // The Edge estimates are on-demand only. Stored WHOOP results stay frozen.
-    expect(kAnalyticsPin, '70225090ea33bbf1a9b23086ab601c12fc386996');
+    expect(kAnalyticsPin, '8f5195358d51ab1399e3901e56a23cb16cbb839f');
     final src = File('lib/compute/derivation_engine.dart').readAsStringSync();
     final at = src.indexOf('// 121 → 122');
     expect(at, isNonNegative);

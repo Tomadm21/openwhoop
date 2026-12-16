@@ -2000,7 +2000,10 @@ import 'vendor_sleep.dart';
 // next midnight belongs to the next day only. Band days move through
 // active minutes when their floor was first frozen out of order; stored day
 // output only.
-const int kAlgoVersion = 141;
+// 141 → 142: use exclusive sleep ends for prepared, imported and candidate
+// nights. Analytics respects recording gaps at HR-led sleep boundaries,
+// reduces false wake on still wrists and rechecks low-HR RMSSD abstentions.
+const int kAlgoVersion = 142;
 /// The sibling SHAs this version was derived against, asserted against
 /// pubspec.yaml in test/db_serve_version_and_reads_test.dart.
 ///
@@ -2198,7 +2201,7 @@ const int kAlgoVersion = 141;
 // same.
 // REPIN @ 7022509: optional, on-demand Edge estimates on top of b92686a.
 // No persisted metric or daily derivation is changed by the new API.
-const String kAnalyticsPin = '70225090ea33bbf1a9b23086ab601c12fc386996';
+const String kAnalyticsPin = '8f5195358d51ab1399e3901e56a23cb16cbb839f';
 // Repinned to analytics main's tip, which carries BOTH PR #72 (hrv_freq
 // Welch gap guard) and PR #73 (overreachingConjunction rhr quantum guard) —
 // the two independent kAlgoVersion bumps above (93 and 94). Verified both
@@ -7035,10 +7038,11 @@ class DerivationEngine {
         : (win.onsetMs != null
               ? (win.onsetMs! / 1000).round()
               : (sleepSub.firstTs ?? 0));
+    // Window ends are exclusive. Only the last raw sample is inclusive.
     final offsetSec = win == null
         ? 0
         : (win.offsetMs != null
-              ? (win.offsetMs! / 1000).round() + 1
+              ? (win.offsetMs! / 1000).round()
               : ((sleepSub.lastTs ?? -1) + 1));
     final nextWin = next?.sleep.window;
     final tonight = tonightSleep(
