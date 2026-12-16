@@ -6,7 +6,7 @@ publish_to: 'none'
 # Watch App" targets in ios/Runner.xcodeproj/project.pbxproj — they aren't wired
 # to FLUTTER_BUILD_NAME/FLUTTER_BUILD_NUMBER. See guides/IOS_INSTALLATION.md
 # "Version Numbers".
-version: 0.13.0+112
+version: 0.13.0+113
 
 environment:
   sdk: ^3.11.4
@@ -642,6 +642,7 @@ dependencies:
 
   # File picker for data imports (NOOP raw CSV, Edge .db backup, WHOOP export CSV).
   file_picker: ^8.1.6
+  xml: ^6.6.1
 
   # Apple Health (HealthKit, iOS) + Google Health Connect (Android) — export each
   # day's derived metrics to the platform health store.

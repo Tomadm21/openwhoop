@@ -1,10 +1,10 @@
 <p align="center"><img src="docs/brand/tempo.png" width="88" height="88" alt=""></p>
 <h1 align="center">Pulshain</h1>
 <p align="center"><strong>Open-source fitness tracking for iPhone and Android.</strong><br>
-Sync a compatible WHOOP band over Bluetooth. Track sleep, recovery and strength training on your phone without a Pulshain account.</p>
-<p align="center"><a href="guides/IOS_SIDELOAD.md">iPhone preview</a> &nbsp;·&nbsp; <a href="#build-from-source">Build from source</a> &nbsp;·&nbsp; <a href="#whoop-firmware-compatibility">Device compatibility</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Privacy</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a></p>
+Log training and meals, import workouts and review sleep and recovery on your phone without a Pulshain account.</p>
+<p align="center"><a href="guides/IOS_SIDELOAD.md">iPhone preview</a> &nbsp;·&nbsp; <a href="#build-from-source">Build from source</a> &nbsp;·&nbsp; <a href="guides/WEARABLES.md">Device compatibility</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Privacy</a> &nbsp;·&nbsp; <a href="README.de.md">Deutsch</a></p>
 
-[Try the demo](https://tomadm21.github.io/pulshain/) · [20-second video](https://tomadm21.github.io/pulshain/tour.mp4) · [Downloads](https://github.com/Tomadm21/pulshain/releases) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/Tomadm21/pulshain/discussions)
+[Try the demo](https://tomadm21.github.io/pulshain/demo/) · [20-second video](https://tomadm21.github.io/pulshain/tour.mp4) · [Downloads](https://github.com/Tomadm21/pulshain/releases) · [Roadmap](ROADMAP.md) · [Discussions](https://github.com/Tomadm21/pulshain/discussions)
 
 [![Four dashboards with sample data](docs/brand/tour.webp)](https://tomadm21.github.io/pulshain/)
 

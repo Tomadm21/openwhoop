@@ -7,6 +7,8 @@
 // workout was just re-added. See health_workout_import.dart sync().
 
 import 'dart:io';
+import 'package:openstrap_edge/health/workout_source.dart';
+import 'package:openstrap_edge/health/tcx_import.dart';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -128,6 +130,92 @@ void main() {
   tearDown(() async {
     await LocalDb.close();
     await databaseFactory.deleteDatabase(p.join(dir.path, LocalDb.dbName));
+  });
+
+  test('one-off writer filter keeps unrelated history and matches exact IDs', () async {
+    final date = DateTime(2026, 8, 2);
+    await HealthWorkoutImporter(health: _FakeHealth([_w('old')]), isApple: false)
+        .sync(now: date);
+    for (final source in [WorkoutSource.fitbit, WorkoutSource.garmin, WorkoutSource.samsung]) {
+      final importer = HealthWorkoutImporter(health: _FakeHealth([
+        _w(source.name, sourceName: source.androidPackage!),
+        _w('fake', sourceName: source.label),
+        _w('suffix', sourceName: '${source.androidPackage}.other'),
+      ]), isApple: false);
+      expect((await importer.sync(now: date, source: source)).workouts, 1);
+    }
+    expect((await LocalDb.importedWorkouts()).map((r) => r['uuid']),
+        unorderedEquals(['old', 'fitbit', 'samsung', 'garmin']));
+  });
+
+  test('Watch uses native origin IDs, Apple apps use bundle IDs, routes stay scoped', () async {
+    final channel = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final includes = <Object?>[];
+    channel.setMockMethodCallHandler(kHealthRoutesChannel, (call) async {
+      if (call.method == 'watchWorkoutIds') return ['watch'];
+      includes.add(call.arguments['include']);
+      return [];
+    });
+    addTearDown(() => channel.setMockMethodCallHandler(kHealthRoutesChannel, null));
+    final importer = HealthWorkoutImporter(health: _FakeHealth([
+      _w('watch', sourceName: 'Personal device'),
+      _w('phone', sourceName: 'Apple Watch'),
+      _w('garmin', sourceId: 'com.garmin.connect.mobile'),
+    ]), isApple: true);
+    for (final s in [WorkoutSource.appleWatch, WorkoutSource.garmin]) {
+      expect((await importer.sync(source: s, prompt: true)).workouts, 1);
+    }
+    expect(includes, [['watch'], ['garmin']]);
+    expect((await LocalDb.importedWorkouts()).map((r) => r['uuid']),
+        unorderedEquals(['watch', 'garmin']));
+  });
+
+  test('the beta walkthrough imports one location-free TCX run', () async {
+    final row = (await readTcx('test/fixtures/pulshain-demo.tcx')).single;
+    expect(row.kind, 'RUNNING');
+    expect(row.endTs - row.startTs, 600);
+    expect(row.distanceM, 1500);
+    expect(row.energyKcal, 100);
+    expect(row.steps, isNull);
+  });
+
+  const tcx = """<TrainingCenterDatabase xmlns="urn:tcx"><Activities>
+  <Activity Sport="Running"><Lap StartTime="2026-01-02T11:00:00+01:00">
+  <DistanceMeters>321</DistanceMeters></Lap><Lap StartTime="2026-01-02T10:01:00Z">
+  <DistanceMeters>123</DistanceMeters><Calories>42</Calories><Track><Trackpoint>
+  <Time>2026-01-02T10:03:00Z</Time></Trackpoint></Track></Lap></Activity>
+  </Activities></TrainingCenterDatabase>""";
+
+  test(
+    'TCX summaries survive health reconciliation and respect deletions',
+    () async {
+      final file = File(p.join(dir.path, 'run.tcx'));
+      await file.writeAsString(tcx);
+      final rows = await readTcx(file.path);
+      final row = rows.single;
+      expect(row.endTs - row.startTs, 180);
+      expect(row.energyKcal, isNull);
+      expect(row.distanceM, 444);
+      await saveTcx(rows);
+      await saveTcx(rows);
+      await LocalDb.deleteImportedWorkoutsMissing(row.startTs, row.endTs, {});
+      expect((await LocalDb.importedWorkouts()).single['uuid'], row.uuid);
+      await rememberDeletedUuid(row.uuid);
+      await LocalDb.deleteImportedWorkout(row.uuid);
+      expect(await saveTcx(rows), 0);
+      expect(await LocalDb.importedWorkouts(), isEmpty);
+    },
+  );
+
+  test('TCX rejects missing time zones, invalid values and DTDs', () {
+    for (final text in [
+      tcx.replaceFirst('+01:00', ''),
+      tcx.replaceFirst('321', 'NaN'),
+      '<!DOCTYPE a>$tcx',
+      tcx.replaceFirst('10:03', '09:59'),
+    ]) {
+      expect(() => parseTcx(text), throwsFormatException);
+    }
   });
 
   test('a fully-tombstoned read reports zero, not the pre-filter count',

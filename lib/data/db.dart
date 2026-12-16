@@ -4109,7 +4109,8 @@ class LocalDb {
       final rows = await txn.query(
         'imported_workout',
         columns: ['uuid'],
-        where: 'start_ts >= ? AND start_ts <= ?',
+        // File imports have no matching health-store record.
+        where: "start_ts >= ? AND start_ts <= ? AND uuid NOT GLOB 'tcx:*'",
         whereArgs: [startSec, endSec],
       );
       final gone = [

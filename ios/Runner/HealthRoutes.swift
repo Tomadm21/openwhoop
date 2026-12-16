@@ -6,9 +6,9 @@ import HealthKit
 // workouts but has no route API whatsoever (the string "route" does not appear
 // anywhere in health 11.1.1's lib/, ios/ or android/ sources), and a route is
 // the one thing in an imported workout that cannot be reconstructed from the
-// summary. So: the smallest possible channel — one method, coordinates only.
+// summary. So: the smallest possible channel — route coordinates and watch origin IDs.
 //
-// Workouts themselves are deliberately NOT read here. The plugin already does
+// Workout summaries stay in the plugin. The plugin already does
 // that correctly on both platforms, and duplicating it natively would mean two
 // definitions of "a workout" that could drift. This returns coordinates keyed
 // by the workout's uuid, and Dart joins them to the workouts it already has.
@@ -33,6 +33,33 @@ enum HealthRouteBridge {
     let channel = FlutterMethodChannel(name: channelName, binaryMessenger: messenger)
     channel.setMethodCallHandler { call, result in
       switch call.method {
+      case "watchWorkoutIds":
+        guard HKHealthStore.isHealthDataAvailable(),
+              let args = call.arguments as? [String: Any],
+              let from = args["fromMs"] as? Int, let to = args["toMs"] as? Int else {
+          result([])
+          return
+        }
+        let window = HKQuery.predicateForSamples(
+          withStart: Date(timeIntervalSince1970: Double(from) / 1000),
+          end: Date(timeIntervalSince1970: Double(to) / 1000), options: [])
+        let query = HKSampleQuery(sampleType: HKObjectType.workoutType(), predicate: window,
+                                  limit: HKObjectQueryNoLimit, sortDescriptors: nil) { _, samples, error in
+          let ids = (samples ?? []).compactMap { sample -> String? in
+            guard sample.sourceRevision.productType?.hasPrefix("Watch") == true,
+                  (sample.metadata?[HKMetadataKeyWasUserEntered] as? Bool) != true
+            else { return nil }
+            return sample.uuid.uuidString
+          }
+          DispatchQueue.main.async {
+            if error != nil {
+              result(FlutterError(code: "watch_origin", message: "HealthKit read failed", details: nil))
+            } else {
+              result(ids)
+            }
+          }
+        }
+        store.execute(query)
       case "routes":
         guard HKHealthStore.isHealthDataAvailable() else {
           result([])  // iPad and the simulator. Not an error, just no store.
@@ -47,6 +74,7 @@ enum HealthRouteBridge {
         let to = Date(timeIntervalSince1970: Double(toMs) / 1000)
         // Workouts whose route Dart already stored: not re-read or re-sent.
         let skip = Set(args["skip"] as? [String] ?? [])
+        let include = Set(args["include"] as? [String] ?? [])
         let reply: ([[String: Any]]) -> Void = { payload in
           DispatchQueue.main.async { result(payload) }
         }
@@ -54,7 +82,7 @@ enum HealthRouteBridge {
         // with whatever has already been decided; an undecided route grant
         // just reads empty there instead of popping a sheet with no tap.
         guard args["prompt"] as? Bool == true else {
-          routes(from: from, to: to, skip: skip, completion: reply)
+          routes(from: from, to: to, skip: skip, include: include, completion: reply)
           return
         }
         // `HKSeriesType.workoutRoute()` is a SEPARATE read authorization from
@@ -71,7 +99,7 @@ enum HealthRouteBridge {
         store.requestAuthorization(
           toShare: [], read: [HKSeriesType.workoutRoute(), HKObjectType.workoutType()]
         ) { _, _ in
-          routes(from: from, to: to, skip: skip, completion: reply)
+          routes(from: from, to: to, skip: skip, include: include, completion: reply)
         }
 
       default:
@@ -90,12 +118,12 @@ enum HealthRouteBridge {
   private static let routesGate = DispatchSemaphore(value: 1)
 
   private static func routes(
-    from: Date, to: Date, skip: Set<String>,
+    from: Date, to: Date, skip: Set<String>, include: Set<String>,
     completion: @escaping ([[String: Any]]) -> Void
   ) {
     DispatchQueue.global(qos: .utility).async {
       routesGate.wait()
-      routesUngated(from: from, to: to, skip: skip) { out in
+      routesUngated(from: from, to: to, skip: skip, include: include) { out in
         routesGate.signal()
         completion(out)
       }
@@ -103,7 +131,7 @@ enum HealthRouteBridge {
   }
 
   private static func routesUngated(
-    from: Date, to: Date, skip: Set<String>,
+    from: Date, to: Date, skip: Set<String>, include: Set<String>,
     completion: @escaping ([[String: Any]]) -> Void
   ) {
     let predicate = HKQuery.predicateForSamples(withStart: from, end: to, options: [])
@@ -115,7 +143,7 @@ enum HealthRouteBridge {
         completion([])
         return
       }
-      let workouts = all.filter { !skip.contains($0.uuid.uuidString) }
+      let workouts = all.filter { include.contains($0.uuid.uuidString) && !skip.contains($0.uuid.uuidString) }
       guard !workouts.isEmpty else {
         completion([])
         return

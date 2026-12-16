@@ -11,10 +11,32 @@ The in-app tour displays bundled example screenshots. Opening it does not
 pair a band, create health records or send the example values to a server.
 
 The [project website](https://tomadm21.github.io/pulshain/) serves static
-files from GitHub Pages. It includes no analytics script, tracking pixels
-or data-entry forms. GitHub handles hosting requests under its
+files from GitHub Pages. It includes no analytics script or tracking pixels.
+The interactive demo handles sets, meals and the sample calorie goal in page memory. It does not send
+entries to a server or write them to browser storage. Reload to reset the demo. GitHub handles hosting requests under its
 [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 External links open the linked services.
+
+## Local imports and sharing in build 113
+
+The Watch menu reads workouts from Apple Health or Health Connect after
+permission. It filters the returned records on the phone by the writing app
+or by Apple Watch hardware metadata. Only matching sessions are imported by
+that action. On iPhone the separate route read is restricted to the requested
+workout IDs. The general refresh and optional hourly import still process all
+eligible sources. This selection makes no request to a manufacturer cloud.
+
+Selecting a TCX file opens it on your device. The importer keeps a summary
+of each workout including timestamps, sport, and available distance and energy
+totals. It discards the track coordinates and heart-rate samples. These rows
+are part of the local database and can be included in database backups and
+optional full database contributions in builds that enable them. The original
+file stays wherever you selected it. The system file provider may cache a copy.
+
+The weekly card contains the seven weekday labels and available step counts.
+Review it before opening the system share sheet. Sharing just the app link
+sends the public website URL without the card. The destination you select
+can keep what you share.
 
 ## What the iPhone preview includes
 

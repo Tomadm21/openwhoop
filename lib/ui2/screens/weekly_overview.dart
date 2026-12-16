@@ -23,6 +23,7 @@ import 'weekly_data.dart';
 import 'weekly_goals.dart';
 import 'weekly_planner.dart';
 import 'weekly_schedule.dart';
+import 'weekly_share.dart';
 
 Future<void> openWeeklyOverview(BuildContext context, {DateTime? initialDay}) => Navigator.of(
   context,
@@ -205,6 +206,12 @@ class _WeekPageState extends State<_WeekPage>
               reload: reload,
             ),
             _progress(w),
+            if (w.days.any((d) => d.steps != null)) ...[
+              const SizedBox(height: S.x4),
+              BigButton(de ? 'Schrittkarte ansehen' : 'Preview step card',
+                soft: true, icon: LucideIcons.share2,
+                onTap: () => previewStepCard(context, w.days)),
+            ],
           ],
         ],
       ),
