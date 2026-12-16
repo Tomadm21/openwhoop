@@ -1,22 +1,27 @@
-# <img src="docs/brand/openwhoop.svg" width="40" height="40" align="absmiddle" alt=""> OpenWhoop
-
-**Deine WHOOP-Daten auf deinem Smartphone.** OpenWhoop synchronisiert dein Band per Bluetooth und berechnet Schlaf, Erholung und Belastung direkt auf Android oder iPhone. Für die Grundfunktionen brauchst du kein OpenWhoop-Konto.
-
-[Installation](guides/MEIN_IPHONE.md) · [English](README.md) · [Datenschutz](PRIVACY.md) · [Mitmachen](CONTRIBUTING.md)
+<p align="center"><img src="docs/brand/tempo.png" width="88" height="88" alt=""></p>
+<h1 align="center">OpenWhoop</h1>
+<p align="center"><strong>Die Open-Source-App für dein WHOOP auf iPhone und Android.</strong><br>
+Verfolge Schlaf, Erholung und Krafttraining. Dein Smartphone synchronisiert das Band per Bluetooth und berechnet deine Werte lokal. Du brauchst kein OpenWhoop-Konto.</p>
+<p align="center"><a href="guides/MEIN_IPHONE.md#iphone-vorschau">iPhone</a> &nbsp;·&nbsp; <a href="guides/MEIN_IPHONE.md#aus-dem-quellcode-installieren">Android</a> &nbsp;·&nbsp; <a href="README.md#whoop-firmware-compatibility">Kompatibilität</a> &nbsp;·&nbsp; <a href="PRIVACY.md">Datenschutz</a> &nbsp;·&nbsp; <a href="README.md">English</a></p>
 
 ![Heute, Training, Ernährung und Statistiken in OpenWhoop mit Demodaten](docs/brand/dashboard-de.png)
 
 > [!IMPORTANT]
 > **Prüfe vor dem Koppeln die Firmware.** Bei WHOOP 5.0 und MG mit 50.43.1.0 oder 50.43.2.0 wurden fehlende Verlaufsdaten oder Live-Messungen gemeldet. Die offizielle App kann Updates automatisch installieren. [Details zu den betroffenen Versionen](README.md#whoop-firmware-compatibility)
 
-## Was du mit OpenWhoop machen kannst
+[Alle Ansichten mit Demodaten in voller Größe](docs/brand/dashboard)
+
+## Von der letzten Nacht zum nächsten Training
 
 - **Schlaf verstehen.** Sieh dir Schlafphasen, Ruhepuls und Herzfrequenzvariabilität an. Die Erholung braucht zunächst genügend Nächte für deinen persönlichen Vergleichswert.
 - **Krafttraining planen.** Prüfe deine letzten sechs Wochen und entscheide selbst, welche vorgeschlagenen Änderungen du übernimmst.
 - **Training aufzeichnen.** Erfasse Sätze, beobachte Pulszonen oder exportiere eine Laufstrecke als GPX.
+- **Ernährung verfolgen.** Protokolliere Mahlzeiten und vergleiche Kalorien und Protein mit deinen Trainingszielen.
 - **Daten sichern.** Erstelle ein lokales Backup. Die [Datenschutzhinweise](PRIVACY.md) erklären, welche optionalen Funktionen externe Dienste nutzen.
 
 ## Installation und Kompatibilität
+
+[iPhone-Vorschau herunterladen und selbst signieren](guides/MEIN_IPHONE.md#iphone-vorschau). Du brauchst ein GitHub-Konto und einen Mac oder Windows-PC. Für die Apple Watch nutze den [Build mit Xcode](guides/IOS_INSTALLATION.md).
 
 OpenWhoop richtet sich vor allem an Nutzer von WHOOP 4.0, 5.0 und MG. Für die [Installation aus dem Quellcode](guides/MEIN_IPHONE.md) benötigst du Flutter 3.41.6 und ein Smartphone. Für iOS brauchst du zusätzlich einen Mac mit Xcode.
 

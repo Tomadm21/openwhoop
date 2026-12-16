@@ -1,13 +1,13 @@
 # iOS Installation
 
-This guide covers the iOS setup needed to build and run Edge from a public
+This guide covers the iOS setup needed to build and run OpenWhoop from a public
 checkout. The project uses widgets, Live Activities, and an App Group, so every
 developer needs Apple identifiers that belong to their own Apple Developer
 account.
 
 ## Prerequisites
 
-- Flutter installed and available on `PATH`.
+- Flutter 3.41.6 installed and available on `PATH`.
 - Xcode installed with iOS support.
 - CocoaPods installed.
 - An Apple Developer account or team that can create App IDs and App Groups.
@@ -26,18 +26,10 @@ flutter devices
 From the repository root:
 
 ```bash
-cp .env.example .env
-flutter pub get
+flutter pub get --enforce-lockfile
 ```
 
-Edit `.env` and set your backend URL:
-
-```text
-BACKEND_URL=https://your-backend.example
-```
-
-The app can ask for a backend URL during onboarding if no value is provided, but
-using `.env` keeps local builds repeatable.
+Local tracking works without a backend, a Firebase project or an `.env` file.
 
 ## Local iOS Signing Config
 
@@ -48,7 +40,7 @@ not depend on one developer's Apple account. Personal signing values belong in
 Create your local signing override:
 
 ```bash
-cp ios/Config/Signing.xcconfig.example ios/Config/Signing.xcconfig
+cp -n ios/Config/Signing.xcconfig.example ios/Config/Signing.xcconfig
 ```
 
 Edit `ios/Config/Signing.xcconfig`:
@@ -80,6 +72,7 @@ Create matching identifiers in Apple Developer:
 3. App Group for `APP_GROUP_IDENTIFIER`.
 4. Enable App Groups on both App IDs.
 5. Attach the same `APP_GROUP_IDENTIFIER` to both App IDs.
+6. Configure `$(APP_BUNDLE_IDENTIFIER).watchkitapp` for the [Watch target](WATCH_SETUP.md).
 
 The entitlement files use `$(APP_GROUP_IDENTIFIER)`, and the native widget reads
 the same value from its generated Info.plist. Dart reads the App Group value from
@@ -98,7 +91,7 @@ In Xcode:
 
 1. Select the `Runner` project.
 2. Verify signing for the `Runner` target.
-3. Verify signing for the `OpenStrapWidget` target.
+3. Verify signing for `OpenStrapWidgetExtension` and `OpenStrapWatch Watch App`.
 4. Confirm both targets show the same App Group capability.
 5. Select your physical iPhone as the run destination.
 
@@ -111,7 +104,7 @@ in `ios/Config/Signing.xcconfig` instead and revert the project file.
 For a normal development run attached to Flutter tooling:
 
 ```bash
-flutter run -d <device-id> --dart-define-from-file=.env
+flutter run -d <device-id>
 ```
 
 For a no-codesign build check:
@@ -123,7 +116,7 @@ flutter build ios --release --no-codesign
 For a signed release-style device install:
 
 ```bash
-flutter run --release -d <device-id> --dart-define-from-file=.env
+flutter run --release -d <device-id>
 ```
 
 ## Version Numbers
@@ -160,8 +153,8 @@ Use Debug when you are attached to Xcode or `flutter run`. Use Profile or Releas
 when you want to test normal home-screen launch, close, and relaunch behavior:
 
 ```bash
-flutter run --profile -d <device-id> --dart-define-from-file=.env
-flutter run --release -d <device-id> --dart-define-from-file=.env
+flutter run --profile -d <device-id>
+flutter run --release -d <device-id>
 ```
 
 In Xcode, keep the shared scheme's Run action on Debug for development. If you

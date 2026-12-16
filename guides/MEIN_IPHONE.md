@@ -1,4 +1,13 @@
-# Eigene Version installieren
+# OpenWhoop installieren
+
+## iPhone-Vorschau
+
+1. Melde dich auf einem Mac oder Windows-PC bei GitHub an. Öffne die [erfolgreichen iPhone-Builds](https://github.com/Tomadm21/openwhoop/actions/workflows/iphone.yml?query=branch%3Amain+is%3Asuccess) und wähle den neuesten Lauf auf `main` mit verfügbarem Download.
+2. Lade unter **Artifacts** das ZIP `OpenWhoop-…-unsigned` herunter. Entpacke die IPA und die SHA-256-Prüfsumme.
+3. Sichere vorhandene Daten vor dem Update. Behalte deine bisherige Installation. Verwende möglichst dasselbe Apple-Konto, dieselbe App-ID und dasselbe Signierwerkzeug wie zuvor.
+4. Verbinde das iPhone und signiere die IPA mit [Sideloadly oder AltStore](IOS_SIDELOAD.md). Die Vorschau enthält keine Watch-App. Für die Watch und die gemeinsame Datennutzung mit Widgets verwende Xcode.
+
+## Aus dem Quellcode installieren
 
 Für diese Version benötigst du den Quellcode, Flutter **3.41.6** und ein eigenes Gerät. Firebase und eine .env-Datei sind für die lokale Nutzung entbehrlich.
 

@@ -2,7 +2,7 @@
 
 The [logo](openwhoop.svg) shows a runner in a lime-to-mint gradient on a dark background. The [app icon](../../assets/images/icon.png) is 1024 × 1024.
 
-The [English](dashboard-en.png) and [German](dashboard-de.png) README images show Today, Activity, Nutrition and Statistics. The [social preview](openwhoop.png) uses the same English captures at 1280 × 640.
+The [English](dashboard-en.png) and [German](dashboard-de.png) README images show Today, Activity, Nutrition and Statistics. The [social preview](openwhoop.png) pairs the [Tempo icon](tempo.png) with the Today and Activity captures at 1280 × 640.
 
 ## Rebuild icons and previews
 

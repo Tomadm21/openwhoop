@@ -24,14 +24,44 @@ async function gallery(language, path, {width, height, screenWidth, gap, left, t
   await sharp({create: {width, height, channels: 3, background: '#000000'}})
     .composite(screens).png().toFile('docs/brand/' + path);
 }
+// Use the same logo, typography and full screens as the app and README.
+async function socialPreview() {
+  const logo = await sharp(Buffer.from(source)).resize(192).composite([{
+    input: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192"><rect width="192" height="192" rx="44" fill="white"/></svg>'),
+    blend: 'dest-in',
+  }]).png().toBuffer();
+  await sharp(logo).toFile('docs/brand/tempo.png');
+  const layers = [{input: await sharp(logo).resize(112).png().toBuffer(), left: 66, top: 85}];
+  async function label(text, size, weight, color, top) {
+    const font = weight === 700 ? 'Manrope Bold' : 'Manrope';
+    const input = await sharp({text: {
+      text: `<span foreground="${color}">${text}</span>`,
+      font: `${font} ${size}`, fontfile: `docs/brand/fonts/Manrope-${weight}.ttf`, rgba: true,
+    }}).png().toBuffer();
+    layers.push({input, top, left: 68});
+  }
+  await label('OpenWhoop', 80, 700, '#ffffff', 231);
+  await label('Sleep, recovery and strength', 33, 400, '#dedde7', 361);
+  await label('training with your WHOOP.', 33, 400, '#dedde7', 410);
+  await label('iOS   /   Android     ·     Open source', 23, 700, '#87f2a4', 533);
+  for (const [i, screen] of ['today','activity'].entries()) {
+    const input = await sharp(`docs/brand/dashboard/en-${screen}.png`).resize(264).png().toBuffer();
+    layers.push({input, left: 681 + i * 280, top: 33});
+  }
+  const base = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
+    <defs><radialGradient id="wash" cx="0" cy="0" r="0.76">
+      <stop stop-color="#443562"/><stop offset="1" stop-color="#101014"/>
+    </radialGradient></defs>
+    <rect width="1280" height="640" fill="url(#wash)"/>
+  </svg>`);
+  await sharp(base).composite(layers).png().toFile('docs/brand/openwhoop.png');
+}
 async function main() {
   const readme = {width: 1092, height: 580, screenWidth: 266, gap: 7, left: 0, top: 0};
   for (const language of ['en', 'de']) {
     await gallery(language, `dashboard-${language}.png`, readme);
   }
-  await gallery('en', 'openwhoop.png', {
-    width: 1280, height: 640, screenWidth: 288, gap: 12, left: 46, top: 7,
-  });
+  await socialPreview();
   await render('assets/images/icon.png', 1024);
   await render('assets/images/icon_bw.png', 1024, mono);
   await render('assets/launcher/icon_adaptive.png', 1024, adaptive);

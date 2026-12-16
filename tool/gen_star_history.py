@@ -1,22 +1,7 @@
 #!/usr/bin/env python3
-"""Generate a self-hosted star-history chart (docs/star-history.svg).
+"""Build a local star chart from GitHub stargazer timestamps.
 
-Why self-hosted rather than star-history.com or starchart.cc:
-
-  * star-history.com refuses these repos outright — it answers
-    "GitHub restricted starred-data access for openstrap/edge".
-  * starchart.cc rate-limits anonymous callers, so the image intermittently
-    renders as a broken graphic.
-  * Both would make every visitor's browser call a third party. GitHub proxies
-    README images through camo so it wouldn't leak there, but the landing page
-    has no such protection, and "your data stays on your phone" reads poorly
-    next to an analytics-capable third-party request on our own site.
-
-So: fetch the stargazer timestamps ourselves, emit a plain SVG with no scripts
-and no external references, and refresh it on a schedule
-(.github/workflows/star-history.yml).
-
-Usage:  GITHUB_TOKEN=... python3 tool/gen_star_history.py
+Run with an authenticated gh CLI or use the manual star-history workflow.
 """
 
 import json
@@ -25,21 +10,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-# Which repos to plot. Defaults to edge alone, and that default is load-bearing:
-# a workflow's built-in GITHUB_TOKEN is scoped to its OWN repository, so reading
-# OpenStrap/protocol from a job running in OpenStrap/edge returns
-# 403 "Resource not accessible by integration". Charting siblings needs a PAT
-# with read access to them, so it's opt-in rather than a default that fails:
-#
-#   STAR_HISTORY_REPOS="OpenStrap/edge,OpenStrap/protocol" python3 tool/gen_star_history.py
-#
-# Keep whatever CI uses identical to what you run locally. If the repo set
-# differs between the two, the committed SVG flip-flops and the workflow commits
-# a revision every week — the churn the fail-closed/no-change guards exist to
-# prevent.
-REPOS = [r.strip() for r in
-         os.environ.get("STAR_HISTORY_REPOS", "Tomadm21/openwhoop").split(",")
-         if r.strip()]
+REPOS = [os.environ.get("GITHUB_REPOSITORY", "Tomadm21/openwhoop")]
 OUT = "docs/star-history.svg"
 
 W, H = 760, 300
@@ -178,6 +149,11 @@ def main():
         series.append((repo.split("/")[1], dates))
         print(f"{repo}: {len(dates)} stars", file=sys.stderr)
 
+    if not any(dates for _, dates in series):
+        print("No stars yet. Skipping the chart.", file=sys.stderr)
+        if os.path.exists(OUT):
+            os.remove(OUT)
+        return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         f.write(build_svg(series) + "\n")

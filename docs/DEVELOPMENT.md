@@ -21,7 +21,7 @@ Close the device maker's own app before you pair. Bluetooth only lets one app ow
 device at a time.
 
 iOS signing and the App Group setup for the widget and Live Activity take a few more
-steps. See the [installation guide](../guides/MEIN_IPHONE.md).
+steps. See the [iOS signing guide](../guides/IOS_INSTALLATION.md).
 
 The protocol package lives on the separate [protocol branch](https://github.com/Tomadm21/openwhoop/tree/protocol).
 Keep this branch available. The app fetches its exact commit through Git.

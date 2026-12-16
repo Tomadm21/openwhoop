@@ -275,6 +275,7 @@ strong {
 .project .index-links a:nth-child(1) { --ring: #ab86fc; }
 .project .index-links a:nth-child(2) { --ring: #30d158; }
 .project .index-links a:nth-child(3) { --ring: #f78a58; }
+.project .index-links a:nth-child(4) { --ring: #49a5ff; }
 @media (prefers-color-scheme: dark) {
   body:not(.project) .index-links a { background: linear-gradient(#262626, var(--surface)); }
 }
@@ -283,5 +284,4 @@ strong {
 }
 @media (max-width: 480px) {
   .wrap { padding-inline: 16px; }
-
 }
